@@ -20,7 +20,7 @@ enableRobotsTXT = true
   ]
   # Nav groups and footer columns: a title (i18n key) and the pages it lists by path; "#contact" is the home page contact form
   footer = [
-    { title = "footerSolution", pages = ["/how-it-works", "/deployments"] },
+    { title = "footerSolution", pages = ["/how-it-works", "/deployments", "/faq"] },
     { title = "footerAssociation", pages = ["/about", "/open-approach", "/news"] },
     { title = "footerAct", pages = ["/support", "#contact"] },
   ]
@@ -73,3 +73,7 @@ layout = "news"
 [[cascade]]
 target = { path = "/about" }
 layout = "about"
+
+[[cascade]]
+target = { path = "/faq" }
+layout = "faq"
