@@ -56,14 +56,13 @@ service:
     title: "Millora contínua"
     text: "Són els comentaris dels usuaris els que guien cada evolució del sistema."
 network:
-  legend: "Departaments amb almenys una càmera, amb socis públics o privats."
+  legend: "Departaments i regions amb almenys una càmera, amb socis públics o privats."
   legendLink: "Veure els nostres socis"
   figures:
   - value: "150+"
     label: "càmeres desplegades"
   departments: "departaments francesos"
   countries: "països"
-  home: "França"
 partners:
   eyebrow: Col·laboració i Innovació
   title: Els Nostres Socis

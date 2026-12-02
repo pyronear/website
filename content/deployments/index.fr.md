@@ -56,14 +56,13 @@ service:
     title: "Amélioration continue"
     text: "Ce sont les retours des utilisateurs qui guident chaque évolution du système."
 network:
-  legend: "Départements avec au moins une caméra, chez des acteurs publics ou privés."
+  legend: "Départements et régions avec au moins une caméra, chez des acteurs publics ou privés."
   legendLink: "Voir nos partenaires"
   figures:
   - value: "150+"
     label: "caméras déployées"
   departments: "départements français"
   countries: "pays"
-  home: "France"
 partners:
   eyebrow: Collaboration & Innovation
   title: Nos Partenaires
