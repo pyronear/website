@@ -54,7 +54,7 @@ Languages: French (default, served at `/`), English (`/en/`), Spanish (`/es/`) a
 
 ### Deployment map
 
-The Deployments page shows one button per country. Each button shows a static map of that country, with the departments (France) or regions (elsewhere) where at least one camera runs shaded. Key figures sit next to the map. Everything comes from `data/deployments.yaml`:
+The Deployments page shows a static map of one country at a time, with the departments (France) or regions (elsewhere) where at least one camera runs shaded. Key figures sit next to the map, above the list of countries that picks which map is shown. Everything comes from `data/deployments.yaml`:
 
 - In France, an entry with `dept` (the department code, in quotes: `"07"`, `"2A"`) shades that department.
 - Elsewhere, an entry has `country` (the two-letter code of its map in `data/maps/`) and `region` (the code of the region in that map, e.g. `ES-B`). An entry with only `country` adds the country without shading anything.

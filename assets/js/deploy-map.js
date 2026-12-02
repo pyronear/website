@@ -14,3 +14,14 @@ document.querySelectorAll(".deploy-map").forEach(function (figure) {
     });
   });
 });
+
+// Country list: show the map of the picked country
+var pick = document.querySelector(".deploy-pick");
+if (pick) {
+  pick.hidden = false;
+  pick.addEventListener("change", function (event) {
+    document.querySelectorAll(".deploy-map").forEach(function (figure) {
+      figure.hidden = figure.dataset.country !== event.target.value;
+    });
+  });
+}

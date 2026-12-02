@@ -21,39 +21,46 @@
       {{- end }}
       {{- end }}
       <div class="deploy-where__grid">
-        <div>
-          {{- /* One radio button per country; the checked one shows the map right after its label (CSS only) */ -}}
-          <div class="deploy-maps" role="radiogroup" aria-label="{{ i18n "deployCountries" }}">
-            {{- range $i, $cc := $countries }}
-            {{- $name := i18n (printf "country_%s" $cc) }}
-            {{- $on := index $shaded $cc | default dict }}
-            <input type="radio" class="deploy-maps__radio" name="deploy-country" id="deploy-{{ $cc }}"{{ if eq $i 0 }} checked{{ end }}>
-            <label for="deploy-{{ $cc }}">{{ $name }}</label>
-            {{- with index hugo.Data.maps $cc }}
-            <figure class="deploy-map">
-              <svg viewBox="-1 -1 {{ .width }} {{ .height }}" role="img" aria-label="{{ $name }}{{ range $on }}, {{ . }}{{ end }}">
-                {{- range $code, $d := .paths }}
-                {{- with index $on $code }}
-                <path class="is-on" d="{{ $d }}" data-label="{{ . }}"/>
-                {{- else }}
-                <path d="{{ $d }}"/>
-                {{- end }}
-                {{- end }}
-              </svg>
-              <span class="deploy-map__tip" hidden></span>
-            </figure>
-            {{- end }}
-            {{- end }}
-          </div>
+        <div class="deploy-where__map">
+          {{- /* One map per country; deploy-map.js shows the one picked in the list beside it (France without JS) */ -}}
+          {{- range $i, $cc := $countries }}
+          {{- $name := i18n (printf "country_%s" $cc) }}
+          {{- $on := index $shaded $cc | default dict }}
+          {{- with index hugo.Data.maps $cc }}
+          <figure class="deploy-map" data-country="{{ $cc }}"{{ if ne $i 0 }} hidden{{ end }}>
+            <figcaption>{{ $name }}</figcaption>
+            <svg viewBox="-1 -1 {{ .width }} {{ .height }}" role="img" aria-label="{{ $name }}{{ range $on }}, {{ . }}{{ end }}">
+              {{- range $code, $d := .paths }}
+              {{- with index $on $code }}
+              <path class="is-on" d="{{ $d }}" data-label="{{ . }}"/>
+              {{- else }}
+              <path d="{{ $d }}"/>
+              {{- end }}
+              {{- end }}
+            </svg>
+            <span class="deploy-map__tip" hidden></span>
+          </figure>
+          {{- end }}
+          {{- end }}
           <p class="deploy-maps__legend">{{ .legend }} <a href="#partners">{{ .legendLink }}</a></p>
         </div>
-        <dl class="deploy-figures">
-          {{- range .figures }}
-          <div><dt>{{ .value }}</dt><dd>{{ .label }}</dd></div>
-          {{- end }}
-          <div><dt>{{ len (index $shaded "fr") }}</dt><dd>{{ .departments }}</dd></div>
-          <div><dt>{{ len $countries }}</dt><dd>{{ .countries }}</dd></div>
-        </dl>
+        <div class="deploy-where__side">
+          <dl class="deploy-figures">
+            {{- range .figures }}
+            <div><dt>{{ .value }}</dt><dd>{{ .label }}</dd></div>
+            {{- end }}
+            <div><dt>{{ len (index $shaded "fr") }}</dt><dd>{{ .departments }}</dd></div>
+            <div><dt>{{ len $countries }}</dt><dd>{{ .countries }}</dd></div>
+          </dl>
+          {{- /* Country list: native radios with their labels as pills; hidden until deploy-map.js can act on them */ -}}
+          <fieldset class="deploy-pick" hidden>
+            <legend>{{ i18n "deployCountries" }}</legend>
+            {{- range $i, $cc := $countries }}
+            <input type="radio" class="deploy-pick__radio" name="deploy-country" id="deploy-{{ $cc }}" value="{{ $cc }}"{{ if eq $i 0 }} checked{{ end }}>
+            <label for="deploy-{{ $cc }}">{{ i18n (printf "country_%s" $cc) }}</label>
+            {{- end }}
+          </fieldset>
+        </div>
       </div>
       {{- end }}
     </div>
