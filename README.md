@@ -23,8 +23,8 @@ hugo --gc --minify
 | Other pages (About, How it works, Deployments, Support us, News) | `content/<page>/index.<lang>.md` |
 | Buttons, form labels, short UI text | `i18n/<lang>.yaml` (`i18n/ca.yaml` for Catalan) |
 | Key figures (home and About) | `data/figures.yaml` |
-| Deployments map: shaded departments and countries | `data/deployments.yaml` |
-| Outlines of the French departments (generated, do not edit by hand) | `data/france_departments.json` |
+| Deployments map: shaded departments, regions and countries | `data/deployments.yaml` |
+| Outlines of each country's departments or regions (generated, do not edit by hand) | `data/maps/<country>.json` |
 | Partners | `data/partners.yaml` |
 | Supporters | `data/sponsors.yaml` |
 | News items | `data/news.yaml` |
@@ -54,23 +54,32 @@ Languages: French (default, served at `/`), English (`/en/`), Spanish (`/es/`) a
 
 ### Deployment map
 
-The Deployments page shows a static map of France with the departments where at least one camera runs, next to key figures and the list of countries. Everything comes from `data/deployments.yaml`:
+The Deployments page shows one button per country. Each button shows a static map of that country, with the departments (France) or regions (elsewhere) where at least one camera runs shaded. Key figures sit next to the map. Everything comes from `data/deployments.yaml`:
 
-- An entry with `dept` (the department code, in quotes: `"07"`, `"2A"`) shades that department. `name` is optional and shows when hovering the department.
-- An entry without `dept` is a country: it is added to the list of countries.
-- The number of departments and the number of countries on the page are counted from these entries. The "countries" figure of the home and About pages is separate: update it in `data/figures.yaml`.
+- In France, an entry with `dept` (the department code, in quotes: `"07"`, `"2A"`) shades that department.
+- Elsewhere, an entry has `country` (the two-letter code of its map in `data/maps/`) and `region` (the code of the region in that map, e.g. `ES-B`). An entry with only `country` adds the country without shading anything.
+- `name` is optional and shows with `place` when hovering the area.
+- The number of French departments and the number of countries on the page are counted from these entries. The "countries" figure of the home and About pages is separate: update it in `data/figures.yaml`.
 
 ```yaml
 - name: SDIS 07
   dept: "07"
-  lat: 44.73
-  lng: 4.60
   place: { fr: Ardèche, en: Ardèche, es: Ardèche, es-ct: Ardèche }
+- name: ADF Subirats
+  country: es
+  region: ES-B
+  place: { fr: Barcelone, en: Barcelona, es: Barcelona, es-ct: Barcelona }
 ```
 
-Keep `lat` and `lng` approximate (department or region level), never the exact position of a station.
+Stay at department or region level, never the exact position of a station. A new country also needs its name in `i18n/` (`country_<code>`) and its map.
 
-The department outlines in `data/france_departments.json` are simplified from IGN open data (Admin Express, Licence Ouverte 2.0).
+The French outlines (`data/maps/fr.json`) are simplified from IGN open data (Admin Express, Licence Ouverte 2.0). The others come from [Natural Earth](https://www.naturalearthdata.com/) admin-1 (10m, public domain), with the ISO 3166-2 codes (Italy merged into regions):
+
+```bash
+npx --yes mapshaper@0.6.102 ne_10m_admin_1_states_provinces.shp -filter "iso_a2 == 'ES'" -clip bbox=-10,35.5,5,44 \
+  -each "code = iso_3166_2" -dissolve code -simplify 10% keep-shapes -proj +proj=laea +lat_0=40 +lon_0=-3.5 \
+  -o es.geojson format=geojson && node scripts/region-map.mjs code 300 < es.geojson > data/maps/es.json
+```
 
 ### Adding a partner or supporter
 
