@@ -72,5 +72,6 @@
 - country: cl
   region: CL-MA
   place: { fr: Magallanes, en: Magallanes, es: Magallanes, es-ct: Magallanes }
-# Region to confirm: listed as a country, with its map and nothing shaded yet
 - country: ar
+  region: AR-U
+  place: { fr: Chubut, en: Chubut, es: Chubut, es-ct: Chubut }
