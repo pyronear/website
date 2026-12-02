@@ -1,6 +1,5 @@
-// Deployments map: show the name of a shaded department next to the pointer (labels come from data/deployments.yaml)
-var figure = document.querySelector(".deploy-map");
-if (figure) {
+// Deployments maps: show the name of a shaded department or region next to the pointer (labels come from data/deployments.yaml)
+document.querySelectorAll(".deploy-map").forEach(function (figure) {
   var tip = figure.querySelector(".deploy-map__tip");
   figure.querySelectorAll("path[data-label]").forEach(function (shape) {
     shape.addEventListener("pointermove", function (event) {
@@ -14,4 +13,4 @@ if (figure) {
       tip.hidden = true;
     });
   });
-}
+});
