@@ -33,6 +33,9 @@
   /* The identity kit: terrain contours and a conifer skyline (masks, so any colour), a hand-drawn stroke, a paper grain */
   --contours: url("/img/contours.svg");
   --treeline: url("/img/treeline.svg");
+  --ridge: url("/img/ridge.svg");
+  --ridge-soft: url("/img/ridge-soft.svg");
+  --canopy: #d5dfc7;
   --stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 176 12'%3E%3Cpath fill='%23fbb400' d='M2 7.500C20 3 42 3.500 64 4.500S118 4 150 2C158 1.500 166 2 174 3.500 150 7 118 9.500 84 9.500 52 9.500 24 10.500 2 7.500Z'/%3E%3C/svg%3E");
   --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .22 0 0 0 0 .12 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -231,6 +234,16 @@ h3 {
 .btn--go:hover::after,
 .text-link:hover::after {
   transform: translateX(3px);
+}
+
+/* Read by screen readers, not shown (the "opens a new tab" hint on outside links) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Navigation */
@@ -935,6 +948,63 @@ h3 {
   background: var(--haze) var(--grain);
 }
 
+/* ---- Section skins: a colour and an edge chosen by what the section says, not by alternation ----
+   paper / haze (cream): explanations, with a gentle swell at the top edge.
+   canopy (sage): "where" and "proof", the land itself: terrain contours and rolling hills.
+   The edge is drawn in the section's own colour and rises over the section above it. */
+.tone-paper { --bg: var(--paper); }
+.tone-haze { --bg: var(--haze); }
+.tone-canopy { --bg: var(--canopy); }
+
+.tone-paper,
+.tone-haze,
+.tone-canopy {
+  --edge: clamp(26px, 4vw, 56px);
+  --edge-mask: var(--ridge-soft);
+  position: relative;
+  isolation: isolate;
+  background: var(--bg) var(--grain);
+}
+
+.tone-canopy {
+  --edge: clamp(36px, 6vw, 80px);
+  --edge-mask: var(--ridge);
+}
+
+/* The edge wears the same grain as the section, or it reads as a flat strip */
+.tone-paper::after,
+.tone-haze::after,
+.tone-canopy::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: var(--edge);
+  background: var(--bg) var(--grain);
+  pointer-events: none;
+  -webkit-mask: var(--edge-mask) repeat-x left bottom / auto 100%;
+  mask: var(--edge-mask) repeat-x left bottom / auto 100%;
+}
+
+/* Contours run up into the edge: the mask is the contour lines, kept inside the edge shape plus the section */
+.tone-canopy::before {
+  content: "";
+  background: var(--teal);
+  opacity: 0.1;
+  position: absolute;
+  inset: calc(var(--edge) * -1) 0 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask: var(--contours) center / cover no-repeat, var(--edge-mask) left top / auto var(--edge) repeat-x,
+    linear-gradient(#000 0 0) left bottom / 100% calc(100% - var(--edge)) no-repeat;
+  -webkit-mask-composite: source-in, source-over;
+  mask: var(--contours) center / cover no-repeat, var(--edge-mask) left top / auto var(--edge) repeat-x,
+    linear-gradient(#000 0 0) left bottom / 100% calc(100% - var(--edge)) no-repeat;
+  mask-composite: intersect, add;
+}
+
 .eyebrow {
   margin: 0 0 var(--space-xs);
   color: var(--amber-ink);
@@ -1170,6 +1240,57 @@ h3 {
   color: var(--muted);
   font-size: clamp(1.05rem, 1.5vw, 1.2rem);
   opacity: 1;
+}
+
+/* The same opening with a visual of its own (page-hero.html): a larger title and lead beside it, stacked below 900px */
+.page-hero {
+  padding-top: clamp(3rem, 7vw, 5.5rem);
+}
+
+.page-hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.page-hero h1 {
+  margin-bottom: var(--space-m);
+  font-size: clamp(2.6rem, 5.6vw, 4.5rem);
+}
+
+.page-hero .lead {
+  max-width: 26ch;
+  color: var(--ink);
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+}
+
+/* Its visual: a card in the viewfinder corners, a line of caption under it */
+.visual {
+  margin: 0;
+}
+
+.visual figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin-top: var(--space-s);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 900px) {
+  .page-hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-l);
+  }
+}
+
+/* Long one-word titles ("Desplegaments") fit whole on the narrowest phones */
+@media (max-width: 360px) {
+  .page-hero h1 {
+    font-size: 2.2rem;
+  }
 }
 
 /* Viewfinder corners, the detection brackets, around a photo */
@@ -2039,6 +2160,88 @@ h3 {
   font-size: 0.92rem;
 }
 
+/* Proof: key figures on the deep forest colour, under a conifer skyline */
+.proof {
+  background: var(--deep);
+  color: #fff;
+}
+
+.proof__figures {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-block: 0;
+  padding-block: var(--space-l) var(--space-xl);
+}
+
+.proof__figures > div {
+  padding: 0 var(--space-m);
+  border-left: 1px solid rgb(255 255 255 / 16%);
+}
+
+.proof__figures > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.proof__figures dt {
+  font-size: clamp(2.1rem, 3.6vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.proof__figures dd {
+  max-width: 22ch;
+  margin: 0.6rem 0 0;
+  color: rgb(255 255 255 / 70%);
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.proof {
+  position: relative;
+  isolation: isolate;
+}
+
+.proof::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: clamp(46px, 6vw, 84px);
+  background: var(--deep);
+  pointer-events: none;
+  -webkit-mask: var(--treeline) repeat-x left bottom / auto 100%;
+  mask: var(--treeline) repeat-x left bottom / auto 100%;
+}
+
+/* Two portrait photos from install days, the second set lower */
+.snapshots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-s);
+  margin: 0;
+}
+
+.snapshots img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 7 / 9;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.snapshots img + img {
+  margin-top: var(--space-xl);
+}
+
+.snapshots figcaption {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+
 .logo-strip {
   display: flex;
   flex-wrap: wrap;
@@ -2046,6 +2249,299 @@ h3 {
   gap: 1.5rem 2.5rem;
   margin-top: 2rem;
 }
+
+/* About opens straight onto the story: no treeline, the story's own edge rises into the opening */
+.page-hero:has(.crew) {
+  padding-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+.page-hero:has(.crew)::after {
+  content: none;
+}
+
+/* About: the community, the story, the figures, the mission and the values */
+.mission__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-l);
+  margin: var(--space-xl) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mission__item {
+  padding-top: var(--space-m);
+  border-top: 3px solid var(--teal);
+}
+
+.mission__icon {
+  display: block;
+  margin-bottom: var(--space-s);
+  color: var(--teal);
+}
+
+.mission__icon svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.mission__item h3 {
+  margin: 0 0 var(--space-xs);
+  font-size: 1.6rem;
+}
+
+.mission__item p {
+  margin: 0 0 var(--space-s);
+  color: var(--muted);
+}
+
+.vgroups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xl);
+  margin-top: var(--space-xl);
+}
+
+.vgroup__title {
+  margin: 0;
+  padding-bottom: var(--space-s);
+  border-bottom: 2px solid var(--teal);
+  font-size: 2rem;
+}
+
+.vgroup ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vgroup li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 0 var(--space-s);
+  padding: var(--space-s) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.vgroup li:last-child {
+  border-bottom: 0;
+}
+
+.vgroup__icon {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line);
+  color: var(--teal);
+}
+
+.vgroup__icon svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.vgroup li h4 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.vgroup li p {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* The community, one line under the opening's lead, its figure underlined with the hand-drawn stroke */
+.community {
+  max-width: 40ch;
+  margin: var(--space-m) 0 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.community strong {
+  padding-bottom: 0.2em;
+  background: var(--stroke) left bottom / 100% 0.4em no-repeat;
+  color: var(--ink);
+}
+
+/* The story: three beats on a vertical line, an amber dot on each */
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline li {
+  position: relative;
+  padding: 0 0 var(--space-l) var(--space-l);
+  border-left: 2px solid var(--line);
+}
+
+.timeline li:last-child {
+  padding-bottom: 0;
+  border-left-color: transparent;
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  top: 0.2rem;
+  left: calc(-0.4rem - 1px);
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 0 4px var(--bg);
+}
+
+.timeline h3 {
+  margin: 0 0 0.4rem;
+  color: var(--amber-ink);
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.timeline p {
+  max-width: 58ch;
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.roles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-s) var(--space-m);
+  margin: var(--space-m) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.roles li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 600;
+}
+
+.roles__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: rgb(5 69 70 / 8%);
+  color: var(--teal);
+}
+
+.roles__icon svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.story__legal {
+  margin: var(--space-l) 0 0;
+  padding-top: var(--space-s);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.band__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.proof__figures--five {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+@media (max-width: 1100px) {
+  .proof__figures--five {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: var(--space-m);
+  }
+
+  .proof__figures--five > div:nth-child(3n + 1) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .mission__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .story {
+    grid-template-columns: 1fr;
+    gap: var(--space-l);
+  }
+
+  .vgroups {
+    grid-template-columns: 1fr;
+    gap: var(--space-l);
+  }
+
+  .proof__figures--five {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .proof__figures--five > div:nth-child(3n + 1) {
+    padding-left: var(--space-m);
+    border-left: 1px solid rgb(255 255 255 / 16%);
+  }
+
+  .proof__figures--five > div:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .mission__list,
+  .roles {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* About opening: the people around a camera, drawn on a card */
+.crew svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: 0 30px 60px -30px rgb(14 46 42 / 45%);
+}
+
+/* The roles under it, each with the icon of its badge */
+.crew figcaption span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.crew figcaption svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--teal);
+}
+
 
 /* Fixed boxes so logos without intrinsic size (some SVGs) still show */
 .logo-strip a {
