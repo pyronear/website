@@ -33,6 +33,9 @@
   /* The identity kit: terrain contours and a conifer skyline (masks, so any colour), a hand-drawn stroke, a paper grain */
   --contours: url("/img/contours.svg");
   --treeline: url("/img/treeline.svg");
+  --ridge: url("/img/ridge.svg");
+  --ridge-soft: url("/img/ridge-soft.svg");
+  --canopy: #d5dfc7;
   --stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 176 12'%3E%3Cpath fill='%23fbb400' d='M2 7.500C20 3 42 3.500 64 4.500S118 4 150 2C158 1.500 166 2 174 3.500 150 7 118 9.500 84 9.500 52 9.500 24 10.500 2 7.500Z'/%3E%3C/svg%3E");
   --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .22 0 0 0 0 .12 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -945,6 +948,63 @@ h3 {
   background: var(--haze) var(--grain);
 }
 
+/* ---- Section skins: a colour and an edge chosen by what the section says, not by alternation ----
+   paper / haze (cream): explanations, with a gentle swell at the top edge.
+   canopy (sage): "where" and "proof", the land itself: terrain contours and rolling hills.
+   The edge is drawn in the section's own colour and rises over the section above it. */
+.tone-paper { --bg: var(--paper); }
+.tone-haze { --bg: var(--haze); }
+.tone-canopy { --bg: var(--canopy); }
+
+.tone-paper,
+.tone-haze,
+.tone-canopy {
+  --edge: clamp(26px, 4vw, 56px);
+  --edge-mask: var(--ridge-soft);
+  position: relative;
+  isolation: isolate;
+  background: var(--bg) var(--grain);
+}
+
+.tone-canopy {
+  --edge: clamp(36px, 6vw, 80px);
+  --edge-mask: var(--ridge);
+}
+
+/* The edge wears the same grain as the section, or it reads as a flat strip */
+.tone-paper::after,
+.tone-haze::after,
+.tone-canopy::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: var(--edge);
+  background: var(--bg) var(--grain);
+  pointer-events: none;
+  -webkit-mask: var(--edge-mask) repeat-x left bottom / auto 100%;
+  mask: var(--edge-mask) repeat-x left bottom / auto 100%;
+}
+
+/* Contours run up into the edge: the mask is the contour lines, kept inside the edge shape plus the section */
+.tone-canopy::before {
+  content: "";
+  background: var(--teal);
+  opacity: 0.1;
+  position: absolute;
+  inset: calc(var(--edge) * -1) 0 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask: var(--contours) center / cover no-repeat, var(--edge-mask) left top / auto var(--edge) repeat-x,
+    linear-gradient(#000 0 0) left bottom / 100% calc(100% - var(--edge)) no-repeat;
+  -webkit-mask-composite: source-in, source-over;
+  mask: var(--contours) center / cover no-repeat, var(--edge-mask) left top / auto var(--edge) repeat-x,
+    linear-gradient(#000 0 0) left bottom / 100% calc(100% - var(--edge)) no-repeat;
+  mask-composite: intersect, add;
+}
+
 .eyebrow {
   margin: 0 0 var(--space-xs);
   color: var(--amber-ink);
@@ -1316,6 +1376,15 @@ h3 {
   color: var(--muted);
   font-size: 0.9rem;
   text-align: center;
+}
+
+/* How it works opens straight onto the page: no treeline, the next section's own edge rises into the opening */
+.page-hero:has(> .chain) {
+  padding-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+.page-hero:has(> .chain)::after {
+  content: none;
 }
 
 /* How it works opening: the four steps on the left drive the camera feed on the right (data-step, from assets/js/chain.js).
