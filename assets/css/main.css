@@ -33,6 +33,9 @@
   /* The identity kit: terrain contours and a conifer skyline (masks, so any colour), a hand-drawn stroke, a paper grain */
   --contours: url("/img/contours.svg");
   --treeline: url("/img/treeline.svg");
+  --ridge: url("/img/ridge.svg");
+  --ridge-soft: url("/img/ridge-soft.svg");
+  --canopy: #d5dfc7;
   --stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 176 12'%3E%3Cpath fill='%23fbb400' d='M2 7.500C20 3 42 3.500 64 4.500S118 4 150 2C158 1.500 166 2 174 3.500 150 7 118 9.500 84 9.500 52 9.500 24 10.500 2 7.500Z'/%3E%3C/svg%3E");
   --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .22 0 0 0 0 .12 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -231,6 +234,16 @@ h3 {
 .btn--go:hover::after,
 .text-link:hover::after {
   transform: translateX(3px);
+}
+
+/* Read by screen readers, not shown (the "opens a new tab" hint on outside links) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Navigation */
@@ -935,6 +948,63 @@ h3 {
   background: var(--haze) var(--grain);
 }
 
+/* ---- Section skins: a colour and an edge chosen by what the section says, not by alternation ----
+   paper / haze (cream): explanations, with a gentle swell at the top edge.
+   canopy (sage): "where" and "proof", the land itself: terrain contours and rolling hills.
+   The edge is drawn in the section's own colour and rises over the section above it. */
+.tone-paper { --bg: var(--paper); }
+.tone-haze { --bg: var(--haze); }
+.tone-canopy { --bg: var(--canopy); }
+
+.tone-paper,
+.tone-haze,
+.tone-canopy {
+  --edge: clamp(26px, 4vw, 56px);
+  --edge-mask: var(--ridge-soft);
+  position: relative;
+  isolation: isolate;
+  background: var(--bg) var(--grain);
+}
+
+.tone-canopy {
+  --edge: clamp(36px, 6vw, 80px);
+  --edge-mask: var(--ridge);
+}
+
+/* The edge wears the same grain as the section, or it reads as a flat strip */
+.tone-paper::after,
+.tone-haze::after,
+.tone-canopy::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: var(--edge);
+  background: var(--bg) var(--grain);
+  pointer-events: none;
+  -webkit-mask: var(--edge-mask) repeat-x left bottom / auto 100%;
+  mask: var(--edge-mask) repeat-x left bottom / auto 100%;
+}
+
+/* Contours run up into the edge: the mask is the contour lines, kept inside the edge shape plus the section */
+.tone-canopy::before {
+  content: "";
+  background: var(--teal);
+  opacity: 0.1;
+  position: absolute;
+  inset: calc(var(--edge) * -1) 0 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask: var(--contours) center / cover no-repeat, var(--edge-mask) left top / auto var(--edge) repeat-x,
+    linear-gradient(#000 0 0) left bottom / 100% calc(100% - var(--edge)) no-repeat;
+  -webkit-mask-composite: source-in, source-over;
+  mask: var(--contours) center / cover no-repeat, var(--edge-mask) left top / auto var(--edge) repeat-x,
+    linear-gradient(#000 0 0) left bottom / 100% calc(100% - var(--edge)) no-repeat;
+  mask-composite: intersect, add;
+}
+
 .eyebrow {
   margin: 0 0 var(--space-xs);
   color: var(--amber-ink);
@@ -1172,6 +1242,57 @@ h3 {
   opacity: 1;
 }
 
+/* The same opening with a visual of its own (page-hero.html): a larger title and lead beside it, stacked below 900px */
+.page-hero {
+  padding-top: clamp(3rem, 7vw, 5.5rem);
+}
+
+.page-hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.page-hero h1 {
+  margin-bottom: var(--space-m);
+  font-size: clamp(2.6rem, 5.6vw, 4.5rem);
+}
+
+.page-hero .lead {
+  max-width: 26ch;
+  color: var(--ink);
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+}
+
+/* Its visual: a card in the viewfinder corners, a line of caption under it */
+.visual {
+  margin: 0;
+}
+
+.visual figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin-top: var(--space-s);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 900px) {
+  .page-hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-l);
+  }
+}
+
+/* Long one-word titles ("Desplegaments") fit whole on the narrowest phones */
+@media (max-width: 360px) {
+  .page-hero h1 {
+    font-size: 2.2rem;
+  }
+}
+
 /* Viewfinder corners, the detection brackets, around a photo */
 .frame {
   position: relative;
@@ -1257,6 +1378,614 @@ h3 {
   text-align: center;
 }
 
+/* How it works opens straight onto the page: no treeline, the next section's own edge rises into the opening */
+.page-hero:has(> .chain) {
+  padding-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+.page-hero:has(> .chain)::after {
+  content: none;
+}
+
+/* How it works opening: the four steps on the left drive the camera feed on the right (data-step, from assets/js/chain.js).
+   --dwell is set per step by chain.js; this is the first step's. */
+.chain {
+  --dwell: 1.5s;
+  --ease: cubic-bezier(0.6, 0, 0.2, 1);
+  align-items: start;
+}
+
+.chain h1 {
+  font-size: clamp(2.6rem, 5vw, 4rem);
+}
+
+.chain__steps {
+  margin: var(--space-l) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chain__steps button {
+  position: relative;
+  display: grid;
+  gap: 0.15rem;
+  width: 100%;
+  padding: 0.7rem 0 0.7rem 1.25rem;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* The track, and the amber bar that fills it while the step plays */
+.chain__steps button::before,
+.chain__steps button::after {
+  content: "";
+  position: absolute;
+  top: 0.7rem;
+  bottom: 0.7rem;
+  left: 0;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.chain__steps button::after {
+  background: var(--amber);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.chain__steps [aria-current]::after {
+  transform: none;
+  animation: chain-fill var(--dwell) linear;
+}
+
+@keyframes chain-fill {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.chain__steps strong {
+  color: var(--ink);
+  font-size: 1.05rem;
+  transition: color 0.2s;
+}
+
+.chain__steps span {
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+/* Waiting steps are dimmed by colour, not opacity, so their text keeps a 4.5:1 contrast */
+.chain__steps button:not([aria-current]):not(:hover) strong {
+  color: var(--muted);
+}
+
+/* Once a visitor picks a step, the opening stops and its bar shows full */
+.chain[data-paused] .chain__steps [aria-current]::after {
+  animation: none;
+}
+
+.chain__steps button:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* Where the camera points (--cam-x --cam-y, in percent of the image) and its zoom (--cam-z, shown rounded as --cam-zoom).
+   Registered so they can be animated, and so every layer of the feed reads the same values. */
+@property --cam-x {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 50;
+}
+
+@property --cam-y {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 50;
+}
+
+@property --cam-z {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@property --cam-zoom {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 1;
+}
+
+.feed {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--deep);
+  box-shadow: 0 30px 60px -30px rgb(14 46 42 / 45%);
+  color: #fff;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  transition: --cam-x 1.2s var(--ease), --cam-y 1.2s var(--ease), --cam-z 1.2s var(--ease), --cam-zoom 1.2s var(--ease);
+}
+
+/* Steps 3 and 4 end on the smoke, three times closer, under the aim */
+.feed[data-step="3"],
+.feed[data-step="4"] {
+  --cam-x: calc(var(--x) + var(--w) / 2);
+  --cam-y: calc(var(--y) + var(--h) / 2);
+  --cam-z: 3;
+  --cam-zoom: 3;
+}
+
+/* Step 3, by hand: zoom in short of the smoke, pan right, tilt up, zoom in again. The pad keys below light up in time. */
+.feed[data-step="3"] {
+  animation: ptz 3.8s backwards;
+}
+
+@keyframes ptz {
+  0%,
+  10% {
+    --cam-x: 50;
+    --cam-y: 50;
+    --cam-z: 1;
+    --cam-zoom: 1;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1);
+  }
+
+  34% {
+    --cam-x: calc(var(--x) + var(--w) / 2 - 9);
+    --cam-y: calc(var(--y) + var(--h) / 2 + 5);
+    --cam-z: 2;
+    --cam-zoom: 2;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1);
+  }
+
+  55% {
+    --cam-x: calc(var(--x) + var(--w) / 2);
+    --cam-y: calc(var(--y) + var(--h) / 2 + 5);
+    --cam-z: 2;
+    --cam-zoom: 2;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1);
+  }
+
+  68% {
+    --cam-x: calc(var(--x) + var(--w) / 2);
+    --cam-y: calc(var(--y) + var(--h) / 2);
+    --cam-z: 2;
+    --cam-zoom: 2;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1);
+  }
+
+  92% {
+    --cam-x: calc(var(--x) + var(--w) / 2);
+    --cam-y: calc(var(--y) + var(--h) / 2);
+    --cam-z: 3;
+    --cam-zoom: 3;
+  }
+}
+
+/* The point (--cam-x, --cam-y) lands in the middle of the frame */
+.feed__view {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 0 0;
+  translate: calc((50 - var(--cam-z) * var(--cam-x)) * 1%) calc((50 - var(--cam-z) * var(--cam-y)) * 1%);
+  scale: var(--cam-z);
+  transition: filter 0.6s;
+}
+
+.feed[data-step="4"] .feed__view {
+  filter: brightness(0.6);
+}
+
+/* The detection box, on the wide view of steps 1 and 2 */
+.feed__box {
+  position: absolute;
+  top: calc(var(--y) * 1%);
+  left: calc(var(--x) * 1%);
+  width: calc(var(--w) * 1%);
+  height: calc(var(--h) * 1%);
+  border: 2px solid var(--amber);
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 15%);
+  transition: opacity 0.3s;
+  animation: fade-in 0.4s 0.15s ease-out backwards;
+}
+
+.feed[data-step="3"] .feed__box,
+.feed[data-step="4"] .feed__box {
+  opacity: 0;
+}
+
+.feed__box span {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--amber);
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.feed__hud {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: rgb(6 46 44 / 70%);
+  font-weight: 600;
+}
+
+.feed__rec {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #e5484d;
+  animation: rec 1.6s ease-in-out infinite;
+}
+
+@keyframes rec {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* Step 2: the alert card; step 3: the operator's controls and a chip; step 4: the dispatch card and a chip.
+   Hidden ones slide a little and fade. */
+.feed__alert,
+.feed__dispatch,
+.feed__aim,
+.feed__manual,
+.feed__pad,
+.feed__chip {
+  position: absolute;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.4s, transform 0.5s var(--ease), visibility 0s 0.5s;
+}
+
+.feed[data-step="2"] .feed__alert,
+.feed[data-step="3"] :is(.feed__aim, .feed__manual, .feed__pad, .feed__chip--live),
+.feed[data-step="4"] :is(.feed__dispatch, .feed__chip--gain) {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.4s 0.2s, transform 0.5s 0.2s var(--ease), visibility 0s;
+}
+
+/* On the left, clear of the smoke */
+.feed__alert,
+.feed__dispatch {
+  top: 3rem;
+  left: 0.75rem;
+  width: min(15.5rem, 52%);
+  font-size: 0.8rem;
+}
+
+/* A map in the site's terrain lines */
+.feed__map {
+  position: relative;
+  background: rgb(255 255 255 / 5%);
+}
+
+.feed__map::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0.14;
+  -webkit-mask: var(--contours) center / 260% no-repeat;
+  mask: var(--contours) center / 260% no-repeat;
+}
+
+.feed__map svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.feed__map path {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.feed__map circle {
+  fill: #fff;
+}
+
+.feed__map .feed__fire {
+  fill: var(--amber);
+  stroke: rgb(251 180 0 / 35%);
+  stroke-width: 8;
+}
+
+.feed__alert dl {
+  margin: 0;
+  padding: 0.35rem 0.9rem 0.5rem;
+}
+
+.feed__alert dl div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 0.5rem;
+  padding: 0.3rem 0;
+}
+
+.feed__alert dl div + div {
+  border-top: 1px solid rgb(255 255 255 / 8%);
+}
+
+.feed__alert dd {
+  margin: 0;
+  color: rgb(255 255 255 / 64%);
+}
+
+.feed__alert dl div:last-child dd {
+  color: var(--amber);
+}
+
+/* Step 3: a thin aim in the middle, the mode and zoom top right, the pad bottom right */
+.feed__aim {
+  top: calc(50% - 1.25rem);
+  left: calc(50% - 1.25rem);
+  width: 2.5rem;
+  fill: none;
+  stroke: rgb(255 255 255 / 85%);
+  stroke-width: 1.5;
+}
+
+.feed__manual {
+  top: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: rgb(6 46 44 / 70%);
+  font-weight: 600;
+}
+
+.feed__zoom::after {
+  counter-reset: zoom var(--cam-zoom);
+  content: "×" counter(zoom);
+  color: var(--amber);
+}
+
+.feed__pad {
+  right: 0.75rem;
+  bottom: 0.75rem;
+  width: 6.5rem;
+  padding: 0.4rem;
+  border-radius: 1rem;
+  background: rgb(6 46 44 / 70%);
+  fill: rgb(255 255 255 / 75%);
+  stroke-width: 2;
+}
+
+.feed__pad circle {
+  fill: rgb(255 255 255 / 8%);
+  stroke: rgb(255 255 255 / 30%);
+}
+
+.feed__pad g path {
+  fill: none;
+  stroke: #fff;
+  stroke-linecap: round;
+}
+
+/* A key is lit while the camera moves its way (timings in step with ptz) */
+.feed[data-step="3"] .feed__pad .is-in circle {
+  animation: press-in 3.8s backwards;
+}
+
+.feed[data-step="3"] .feed__pad .is-right {
+  animation: press-right 3.8s backwards;
+}
+
+.feed[data-step="3"] .feed__pad .is-up {
+  animation: press-up 3.8s backwards;
+}
+
+@keyframes press-in {
+  0%,
+  9%,
+  35%,
+  67%,
+  93% {
+    fill: rgb(255 255 255 / 8%);
+  }
+
+  11%,
+  33%,
+  69%,
+  91% {
+    fill: var(--amber);
+  }
+}
+
+@keyframes press-right {
+  0%,
+  35%,
+  56% {
+    fill: rgb(255 255 255 / 75%);
+  }
+
+  37%,
+  54% {
+    fill: var(--amber);
+  }
+}
+
+@keyframes press-up {
+  0%,
+  56%,
+  69% {
+    fill: rgb(255 255 255 / 75%);
+  }
+
+  58%,
+  67% {
+    fill: var(--amber);
+  }
+}
+
+/* Step 4: the confirmed fire and the engines on their way, one after the other */
+.feed__dispatch p {
+  margin: 0;
+  padding: 0.5rem 0.9rem 0.1rem;
+  color: rgb(255 255 255 / 64%);
+}
+
+.feed__dispatch ul {
+  margin: 0;
+  padding: 0 0.9rem 0.4rem;
+  list-style: none;
+}
+
+.feed__dispatch li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  font-weight: 600;
+}
+
+.feed__dispatch li + li {
+  border-top: 1px solid rgb(255 255 255 / 8%);
+}
+
+.feed[data-step="4"] .feed__dispatch li {
+  animation: fade-up 0.4s calc(0.7s + var(--i) * 0.5s) ease-out backwards;
+}
+
+.feed__dispatch .icon {
+  width: 1.2rem;
+  height: 1.2rem;
+  color: var(--amber);
+}
+
+.feed__dispatch em {
+  margin-left: auto;
+  color: var(--amber);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.feed__chip {
+  bottom: 0.75rem;
+  left: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  background: rgb(6 46 44 / 88%);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.feed__chip svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--amber);
+}
+
+.feed__chip--gain strong {
+  color: var(--amber);
+  font-size: 1.25rem;
+}
+
+.feed__chip--gain strong {
+  white-space: nowrap;
+}
+
+/* On a phone the steps go under the feed, so the feed stays put while only the playing step shows its sentence */
+@media (max-width: 900px) {
+  .chain {
+    gap: var(--space-m);
+  }
+
+  .chain > div:first-child {
+    display: contents;
+  }
+
+  .chain h1,
+  .chain .lead {
+    margin: 0;
+  }
+
+  .chain__steps {
+    order: 1;
+    margin: 0;
+  }
+
+  .chain__steps button {
+    padding-block: 0.45rem;
+  }
+
+  .chain__steps button::before,
+  .chain__steps button::after {
+    top: 0.45rem;
+    bottom: 0.45rem;
+  }
+}
+
+/* A phone-sized feed keeps the card short: a smaller map, and only the dispatch line */
+@media (max-width: 600px) {
+  .feed__alert,
+  .feed__dispatch {
+    top: 2.6rem;
+    width: 50%;
+    font-size: 0.7rem;
+  }
+
+  .feed__pad {
+    width: 5rem;
+  }
+
+  :is(.feed__alert, .feed__dispatch) .alert-mock__head {
+    padding: 0.4rem 0.6rem 0.3rem;
+  }
+
+  .feed__map svg {
+    height: 4.5rem;
+  }
+
+  .feed__alert dl {
+    padding: 0.2rem 0.6rem 0.3rem;
+  }
+
+  .feed__alert dl div:first-child {
+    display: none;
+  }
+
+  .feed__chip {
+    max-width: calc(100% - 1.5rem);
+    font-size: 0.75rem;
+  }
+}
+
 /* Italics in a list are emphasis, not a caption */
 .prose li em {
   display: inline;
@@ -1286,7 +2015,6 @@ h3 {
 }
 
 /* Blocks of a page (shortcodes): spaced like sections */
-.solution + *,
 .station + *,
 .alert-block + *,
 * + .alert-block,
@@ -1304,28 +2032,6 @@ h3 {
 
 .prose .bleed + * {
   margin-top: 0;
-}
-
-/* The home page's three steps */
-.solution .steps {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: var(--space-l);
-}
-
-.prose .solution .step h3 {
-  margin: 0 0 var(--space-xs);
-  color: var(--ink);
-  font-size: 1.3rem;
-}
-
-.solution .step p {
-  margin: 0;
-}
-
-@media (max-width: 700px) {
-  .solution .steps {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* A real case set apart: a key figure and one sentence */
@@ -1944,49 +2650,14 @@ h3 {
   aspect-ratio: 2 / 1;
 }
 
-.compare {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-s);
-  margin: var(--space-l) 0;
-}
-
-.compare figure {
-  position: relative;
-  margin: 0;
-}
-
-.prose .compare img {
-  width: 100%;
-  height: auto;
-  margin: 0;
-}
-
-.compare figcaption {
-  position: absolute;
-  bottom: 0.75rem;
-  left: 0.75rem;
-  padding: 0.25rem 0.65rem;
-  border-radius: 4px;
-  background: rgb(16 42 36 / 70%);
-  color: #fff;
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
-.compare figure:last-child figcaption {
-  background: var(--amber);
-  color: var(--ink);
-}
-
-@media (max-width: 560px) {
-  .compare {
-    grid-template-columns: 1fr;
-  }
+/* The camera frame is the button: the demo loads in its place. The HUD is the one of the opening feed (.feed__box, .feed__hud) */
+.demo {
+  margin-top: var(--space-l);
 }
 
 .demo summary {
   list-style: none;
+  cursor: pointer;
 }
 
 .demo summary::-webkit-details-marker {
@@ -1994,7 +2665,106 @@ h3 {
 }
 
 .demo[open] summary {
-  margin-bottom: 1rem;
+  display: none;
+}
+
+.demo__poster {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--deep);
+  box-shadow: 0 30px 60px -34px rgb(14 46 42 / 55%);
+  color: #fff;
+  font-size: 0.8rem;
+}
+
+/* A shade over the forest, so the button reads */
+.demo__poster::after {
+  content: "";
+  grid-area: 1 / 1;
+  background: linear-gradient(transparent 50%, rgb(6 46 44 / 60%));
+}
+
+/* On hover the camera closes in on the smoke */
+.prose .demo__poster img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 0;
+  transform-origin: calc((var(--x) + var(--w) / 2) * 1%) calc((var(--y) + var(--h) / 2) * 1%);
+  transition: scale 0.8s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.demo summary:hover img {
+  scale: 1.04;
+}
+
+/* The detection locks on: corner brackets, and a ring that keeps pulsing out */
+.demo .feed__box {
+  z-index: 1;
+  border-color: rgb(251 180 0 / 45%);
+  background:
+    linear-gradient(var(--amber), var(--amber)) top left / 9px 2px,
+    linear-gradient(var(--amber), var(--amber)) top left / 2px 9px,
+    linear-gradient(var(--amber), var(--amber)) top right / 9px 2px,
+    linear-gradient(var(--amber), var(--amber)) top right / 2px 9px,
+    linear-gradient(var(--amber), var(--amber)) bottom left / 9px 2px,
+    linear-gradient(var(--amber), var(--amber)) bottom left / 2px 9px,
+    linear-gradient(var(--amber), var(--amber)) bottom right / 9px 2px,
+    linear-gradient(var(--amber), var(--amber)) bottom right / 2px 9px,
+    rgb(251 180 0 / 12%);
+  background-repeat: no-repeat;
+  animation: lock 2.4s ease-out infinite;
+}
+
+@keyframes lock {
+  0% {
+    box-shadow: 0 0 0 0 rgb(251 180 0 / 55%);
+  }
+
+  70%,
+  100% {
+    box-shadow: 0 0 0 14px rgb(251 180 0 / 0%);
+  }
+}
+
+.demo .feed__hud {
+  z-index: 1;
+}
+
+.demo__poster .btn {
+  grid-area: 1 / 1;
+  z-index: 1;
+  place-self: end center;
+  margin-bottom: 7%;
+  box-shadow: 0 10px 30px rgb(10 36 32 / 45%);
+}
+
+.demo summary:hover .btn {
+  background: #f2ad00;
+  border-color: #f2ad00;
+}
+
+.demo summary:hover .btn::after {
+  transform: translateX(3px);
+}
+
+.demo summary:focus-visible {
+  outline: none;
+}
+
+.demo summary:focus-visible .demo__poster {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.demo__caption {
+  display: block;
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
 .prose .demo__frame {
@@ -2004,7 +2774,22 @@ h3 {
 }
 
 .demo__link {
-  font-size: 0.9rem;
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 560px) {
+  .demo__poster .btn {
+    --btn-h: 2.5rem;
+    margin-bottom: 5%;
+    font-size: 0.95rem;
+  }
+
+  /* Beside the box, clear of the button */
+  .demo .feed__box span {
+    top: 50%;
+    left: calc(100% + 6px);
+    transform: translateY(-50%);
+  }
 }
 
 .more {

@@ -33,6 +33,7 @@ linkedinText: "Publiquem regularment novetats del terreny, dels desplegaments i 
 linkedinButton: "Seguir a LinkedIn"
 tryDemo: "Inicia la demo"
 openDemo: "Obre la demo a Hugging Face"
+beforeFirstCall: "abans de la primera trucada d'emergència"
 sending: "Enviant…"
 sendingNote: "Espera mentre enviem el teu missatge."
 seeHowItWorks: "Veure com funciona"

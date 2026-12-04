@@ -1,0 +1,11 @@
+{{- /* Opening of an inner page with a visual of its own: the page header (contours, treeline), the title and lead beside
+   the visual. Pass a dict: title, lead, visual (ready HTML). */ -}}
+<section class="page-header page-hero">
+  <div class="container page-hero__inner">
+    <div>
+      <h1>{{ .title }}</h1>
+      {{ with .lead }}<p class="lead">{{ . }}</p>{{ end }}
+    </div>
+    {{ .visual }}
+  </div>
+</section>

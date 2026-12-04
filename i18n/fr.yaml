@@ -33,6 +33,7 @@ linkedinText: "Nos nouvelles du terrain, des déploiements et du projet sont pub
 linkedinButton: "Suivre sur LinkedIn"
 tryDemo: "Lancer la démo"
 openDemo: "Ouvrir la démo sur Hugging Face"
+beforeFirstCall: "avant le premier appel au 18"
 sending: "Envoi en cours…"
 sendingNote: "Merci de patienter pendant l'envoi de votre message."
 seeHowItWorks: "Voir comment ça marche"

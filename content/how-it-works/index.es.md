@@ -2,8 +2,24 @@
 title: Cómo funciona
 slug: como-funciona
 description: Estaciones en puntos altos, una IA sobria y una plataforma de alertas para los bomberos.
-solution:
-  title: "Una solución completa"
+# The opening: four steps played over a camera feed; step 3 (the operator takes the camera by hand) and step 4 (the engines leave)
+feed:
+  steps:
+    - title: "Detectar"
+      text: "La IA de la estación detecta el humo en las imágenes, in situ."
+    - title: "Alertar"
+      text: "Imágenes y posición aproximada llegan a la central."
+    - title: "Verificar"
+      text: "Un operador confirma a distancia, en directo y con zoom."
+    - title: "Intervenir antes"
+      text: "Los medios salen a menudo antes de las primeras llamadas de emergencia."
+  manual: "Control manual"
+  dispatch:
+    title: "Incendio confirmado"
+    time: "07:47"
+    label: "Medios movilizados"
+    units: ["Autobomba 1", "Autobomba 2"]
+    status: "En camino"
 station:
   title: "La estación de detección"
   parts:
@@ -54,8 +70,6 @@ alert:
     text: "En abril de 2026, una estación detectó el primer incendio del año en el bosque de Fontainebleau, veinte minutos antes de la primera llamada de emergencia. Una ventaja de tiempo que constatamos con regularidad."
 ---
 
-{{< solution >}}
-
 {{< youtube id="f2z8mvvggI0" title="Minidocumental sobre Pyronear" loading="lazy" >}}
 
 *Un minidocumental sobre Pyronear, realizado por Fast Forward.*
@@ -68,9 +82,7 @@ alert:
 
 Prueba nuestro modelo de detección en tu navegador: dale un vídeo o una secuencia de imágenes de cámara, o en su defecto una sola imagen, y mira cómo detecta el humo.
 
-{{< compare before="model-input.jpg" beforeCaption="Imagen de la cámara" after="model-output.jpg" afterCaption="Detección" >}}
-
-{{< hf-space "pyronear/Pyronear-Wildfire-Detection" "https://pyronear-pyronear-wildfire-detection.hf.space" >}}
+{{< hf-space space="pyronear/Pyronear-Wildfire-Detection" src="https://pyronear-pyronear-wildfire-detection.hf.space" image="model-input.jpg" camera="Cámara de Nemours" label="Humo" box="33.3 37.4 6.4 15.9" caption="Imagen real de la cámara de Nemours, en el bosque de Fontainebleau: el modelo detecta un pequeño humo en el horizonte, unos 2 min 30 después de su aparición." >}}
 
 ## Un enfoque abierto
 

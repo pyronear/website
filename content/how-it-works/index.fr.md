@@ -2,8 +2,24 @@
 title: Comment ça marche
 slug: comment-ca-marche
 description: Des stations sur des points hauts, une IA sobre et une plateforme d'alerte pour les pompiers.
-solution:
-  title: "Une solution complète"
+# The opening: four steps played over a camera feed; step 3 (the operator takes the camera by hand) and step 4 (the engines leave)
+feed:
+  steps:
+    - title: "Détecter"
+      text: "L'IA de la station repère la fumée sur les images, sur place."
+    - title: "Alerter"
+      text: "Images et position approximative arrivent au CODIS."
+    - title: "Vérifier"
+      text: "Un opérateur lève le doute à distance, en direct et au zoom."
+    - title: "Intervenir plus tôt"
+      text: "Les moyens partent souvent avant les premiers appels au 18."
+  manual: "Contrôle manuel"
+  dispatch:
+    title: "Feu confirmé"
+    time: "07:47"
+    label: "Moyens engagés"
+    units: ["CCF 1", "CCF 2"]
+    status: "En route"
 station:
   title: "La station de détection"
   parts:
@@ -54,8 +70,6 @@ alert:
     text: "En avril 2026, une station a repéré le premier feu de l'année en forêt de Fontainebleau, vingt minutes avant le premier appel au 18. Un gain de temps que nous constatons régulièrement."
 ---
 
-{{< solution >}}
-
 {{< youtube id="f2z8mvvggI0" title="Mini-documentaire sur Pyronear" loading="lazy" >}}
 
 *Mini-documentaire sur Pyronear, réalisé par Fast Forward.*
@@ -68,9 +82,7 @@ alert:
 
 Testez notre modèle de détection dans votre navigateur : donnez-lui une vidéo ou une séquence d'images de caméra, ou à défaut une simple image, et regardez-le repérer les fumées.
 
-{{< compare before="model-input.jpg" beforeCaption="Image de la caméra" after="model-output.jpg" afterCaption="Détection" >}}
-
-{{< hf-space "pyronear/Pyronear-Wildfire-Detection" "https://pyronear-pyronear-wildfire-detection.hf.space" >}}
+{{< hf-space space="pyronear/Pyronear-Wildfire-Detection" src="https://pyronear-pyronear-wildfire-detection.hf.space" image="model-input.jpg" camera="Caméra de Nemours" label="Fumée" box="33.3 37.4 6.4 15.9" caption="Image réelle de la caméra de Nemours, en forêt de Fontainebleau : le modèle repère une petite fumée à l'horizon, environ 2 min 30 après son apparition." >}}
 
 ## Une démarche ouverte
 
