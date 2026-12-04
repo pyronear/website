@@ -7,7 +7,10 @@
     </div>
     <div class="container hero__content">
       <div class="hero__text">
-        <h1>{{ $hero.title }}</h1>
+        {{- /* The key phrase (hero.emph) gets a hand-drawn stroke */}}
+        {{- $title := $hero.title | htmlEscape }}
+        {{- with $hero.emph }}{{ $title = replace $title (. | htmlEscape) (printf `<span class="mark">%s</span>` (. | htmlEscape)) }}{{ end }}
+        <h1>{{ $title | safeHTML }}</h1>
         <p class="lead">{{ $hero.subtitle }}</p>
         <div class="hero__actions">
           <a class="btn btn--accent btn--lg btn--go" href="#contact-form">{{ i18n "contactUs" }}</a>
