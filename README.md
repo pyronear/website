@@ -106,16 +106,23 @@ If the partner brings a new department or country, also add it to `data/deployme
 
 Cloudflare Workers Builds connects `pyronear/website` to `pyronear-website` in the **Pyronear** account and runs all tests, builds, previews and deployments from Git events.
 
-| Git branch | Result | Deploy command |
-| --- | --- | --- |
-| `main` | Deploy the website at `https://pyronear.org/` | `npx --yes wrangler@4.157.0 deploy` |
-| All other branches | Update a separate Preview; Cloudflare adds its URL to the pull request | `npx --yes wrangler@4.157.0 preview` |
+The commands are defined in `package.json`. Configure Workers Builds to run them as follows.
 
-The website's Production and Previews Base build settings use the repository root, `HUGO_VERSION=0.166.0`, `NODE_VERSION=22.23.4`, and build command `node --test worker/index.test.mjs && npx --yes wrangler@4.157.0 deploy --dry-run --config worker/wrangler.toml && hugo --gc --minify --panicOnWarning`. Enable Previews and include all paths. Previews follow branches pushed to this repository; for a fork pull request, push a reviewed copy of its branch here.
+| Worker and branch | Root directory | Build command | Deploy or Preview command |
+| --- | --- | --- | --- |
+| `pyronear-website` on `main` | `/` | `pnpm run build` | `pnpm run deploy` |
+| `pyronear-website` on other branches | `/` | `pnpm run build` | `pnpm run preview` |
+| `pyronear-contact` on `main` | `worker` | `pnpm --dir .. run contact:test` | `pnpm --dir .. run contact:deploy` |
+
+Switch both production Workers and Previews Base after the scripts reach `main`. Keep the direct Wrangler commands on preview branches until those branches contain the scripts.
+
+The Cloudflare build image includes pnpm. The `wrangler` script uses `pnpx` to pick up Wrangler 4 fixes within `>=4.171.0 <5.0.0`.
+
+Use `NODE_VERSION=22.23.4` for both Workers and `HUGO_VERSION=0.166.0` for the website. Enable Previews and include all paths for the website. Cloudflare adds the Preview URL to the pull request. Previews follow branches pushed to this repository. For a fork pull request, push a reviewed copy of its branch here.
 
 The production build also needs `HUGO_PARAMS_FORMACTION` (the contact Worker's HTTPS `/contact` URL) and `HUGO_PARAMS_TURNSTILESITEKEY` (the production widget's public sitekey). Leave these unset in Previews Base: previews show the website with an unavailable contact form and cannot send real mail. Deployment credentials stay in Cloudflare Builds, and mail secrets stay in the contact Worker.
 
-The separate `pyronear-contact` Worker connects to the same repository with production branch `main`, root directory `worker`, build command `node --test index.test.mjs`, deploy command `npx --yes wrangler@4.157.0 deploy`, and Previews disabled. Both Workers deploy on each push to `main`.
+Leave Previews disabled for `pyronear-contact`. Both Workers deploy on each push to `main`.
 
 The custom domains are declared in `wrangler.toml`: `pyronear.org` is the public address, and `website.pyronear.org` stays attached during the transition. Before changing domains, update `hugo.toml`, the website route, the contact Worker's allowed origins, and the Turnstile widget hostnames. The contact Worker already allows both `website.pyronear.org` and `pyronear.org`.
 
@@ -127,14 +134,14 @@ Mail goes from `forms@pyronear.org` to `inquiries@pyronear.org`, with the visito
 
 1. In the Pyronear Cloudflare account, open **Compute → Email Service → Email Routing → Destination Addresses** and add `inquiries@pyronear.org`. Open Cloudflare's message in the shared inbox, select **Verify email address**, and confirm the dashboard shows it as verified. This is an account-level destination. In **Email Sending → Onboard Domain**, select `pyronear.org` and review the records for `cf-bounce.pyronear.org`. Keep Google's root MX and SPF records and the existing DMARC policy. See [destination verification](https://developers.cloudflare.com/email-service/configuration/destination-addresses/) and [sender setup](https://developers.cloudflare.com/email-service/get-started/send-emails/).
 2. Create a Managed Turnstile widget with both `website.pyronear.org` and `pyronear.org` in its hostname allowlist before deployment. Keep it aligned with `ALLOWED_ORIGINS` in `worker/wrangler.toml`. Production widgets should exclude localhost and preview domains; the existing local test widget is separate. Check the rate-limit namespace ID is unused by other Workers in the account.
-3. For initial setup or a manual deploy, run these commands from `worker/` in the Pyronear Cloudflare account:
+3. For initial setup or a manual deploy, run these commands from the repository root in the Pyronear Cloudflare account:
 
 ```sh
-node --test index.test.mjs
-npx --yes wrangler@4.157.0 deploy --dry-run
-npx wrangler@4.157.0 login
-npx wrangler@4.157.0 secret put TURNSTILE_SECRET_KEY
-npx wrangler@4.157.0 deploy
+pnpm run contact:test
+pnpm run contact:check
+pnpm run wrangler login
+pnpm run wrangler --cwd worker secret put TURNSTILE_SECRET_KEY
+pnpm run contact:deploy
 ```
 
 4. Set the production Cloudflare build variables described above. Store production keys named `*_SECRET_KEY` only as Worker secrets. Keep their values out of website code and Git. Local/preview builds without public form configuration show an unavailable form.
@@ -142,7 +149,7 @@ npx wrangler@4.157.0 deploy
 
 Failed submissions preserve the form and require a fresh CAPTCHA token. Unchanged manual retries reuse the same request ID. A Durable Object coordinates retries and keeps a fingerprint of each accepted message for 24 hours. If Cloudflare accepts an email but the Worker fails before recording acceptance, a retry can send a duplicate. Application logs exclude visitor addresses, messages, IPs and secrets. Tests mock the external services and send no email.
 
-For a manual local test with simulated delivery, use a separate real widget restricted to `127.0.0.1`. Store `TURNSTILE_SECRET_KEY` in the ignored `worker/.dev.vars` file (permissions `600`) with `ALLOWED_ORIGINS="http://127.0.0.1:14137"`. From `worker/`, run `npx wrangler@4.157.0 dev --local --ip 127.0.0.1 --port 14138 --inspector-port 14139`; restart after credential changes. From the repository root, set `HUGO_PARAMS_FORMACTION=http://127.0.0.1:14138/contact` and `HUGO_PARAMS_TURNSTILESITEKEY` to the public sitekey, then run:
+For a manual local test with simulated delivery, use a separate real widget restricted to `127.0.0.1`. Store `TURNSTILE_SECRET_KEY` in the ignored `worker/.dev.vars` file (permissions `600`) with `ALLOWED_ORIGINS="http://127.0.0.1:14137"`. From the repository root, run `pnpm run wrangler --cwd worker dev --local --ip 127.0.0.1 --port 14138 --inspector-port 14139`. Restart after credential changes. Set `HUGO_PARAMS_FORMACTION=http://127.0.0.1:14138/contact` and `HUGO_PARAMS_TURNSTILESITEKEY` to the public sitekey, then run:
 
 ```sh
 hugo server --bind 127.0.0.1 --port 14137 --baseURL http://127.0.0.1:14137 --disableFastRender
