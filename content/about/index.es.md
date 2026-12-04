@@ -3,28 +3,33 @@ title: Sobre nosotros
 slug: sobre-nosotros
 description: Una asociación de interés general que desarrolla herramientas abiertas para detectar incendios forestales.
 story:
-  year: "Marzo de 2020"
   title: "Nuestra historia"
-  idea: "Ingenieros y científicos de datos voluntarios se encuentran durante una temporada de Data for Good. Están convencidos de que la IA puede ayudar a los bomberos a detectar los inicios de incendio antes de que se vuelvan incontrolables."
-  choice: "Ante soluciones propietarias caras, inaccesibles para los pequeños servicios de bomberos, deciden construir una solución abierta, sobria en energía y en coste, construida junto con los bomberos."
+  beats:
+  - label: "Marzo de 2020"
+    text: "Pyronear nació del encuentro de ingenieros y científicos de datos voluntarios durante una temporada de Data for Good. Estaban convencidos de que la inteligencia artificial podía ayudar a los bomberos a detectar los inicios de incendio antes de que se vuelvan incontrolables."
+  - label: "Desde el principio"
+    text: "Ante soluciones propietarias caras, inaccesibles para los pequeños servicios de bomberos, decidieron construir una solución de detección temprana abierta, sobria en energía y en coste, construida junto con los bomberos."
+  - label: "Hoy"
+    text: "Las cámaras de Pyronear vigilan los bosques junto a los bomberos, en Francia y más allá. Una quincena de colaboradores habituales, proyectos de estudiantes, hackatones y mecenazgo de competencias hacen avanzar el proyecto todo el año."
+  legal: "Pyronear es una asociación francesa sin ánimo de lucro y de interés general, con sede en París."
 mission:
   title: "Nuestra misión"
   intro: "Democratizar soluciones tecnológicas sobrias, abiertas y colaborativas para luchar contra los incendios forestales, al servicio de los ecosistemas y de los ciudadanos."
   items:
   - icon: camera
     title: "Detectar"
-    text: "Detectar los inicios de incendio a tiempo, para una respuesta rápida que limite la superficie quemada."
+    text: "Detectar los inicios de incendio lo antes posible, para una intervención rápida que limite la superficie quemada, las emisiones y la pérdida de biodiversidad."
   - icon: shield
-    title: "Equipar"
-    text: "Hacer la tecnología accesible a todos los servicios de bomberos, incluso los pequeños rurales."
+    title: "Hacer accesible"
+    text: "Poner esta tecnología al alcance de todos los servicios de bomberos, incluidos los pequeños servicios rurales."
   - icon: share
     title: "Compartir"
-    text: "Código, modelos, conjuntos de datos y experiencia de campo abiertos."
+    text: "Abrir nuestro conocimiento: código, modelos, conjuntos de datos y experiencia de campo."
     page: /open-approach
     link: "Nuestro enfoque abierto"
   - icon: people
     title: "Reunir"
-    text: "Unir a voluntarios, investigadores y bomberos en torno a un mismo proyecto."
+    text: "Unir a voluntarios, investigadores y bomberos en torno a un proyecto útil para adaptarse al cambio climático."
 values:
   title: "Nuestros valores"
   groups:
@@ -35,10 +40,10 @@ values:
       text: "Todo nuestro código es libre y lo desarrollan nuestros voluntarios."
     - icon: share
       title: "Open data"
-      text: "Las imágenes anotadas se comparten como datos abiertos."
+      text: "Las imágenes recogidas y anotadas con nuestros socios se comparten como datos abiertos, para que sirvan al mayor número posible de personas."
     - icon: grid
       title: "Modular"
-      text: "Funciona con las cámaras y el software ya instalados."
+      text: "Un sistema de detección completo, pensado para funcionar con las cámaras y el software ya instalados."
   - title: "Sobrio"
     items:
     - icon: coin
@@ -62,8 +67,7 @@ values:
       title: "Con los bomberos"
       text: "Cada despliegue se construye con los equipos locales."
 community:
-  title: "Una comunidad"
-  text: "Más de 150 voluntarios desde 2020, una quincena de ellos colaboradores habituales."
+  text: "**Más de 150 voluntarios** hacen avanzar Pyronear desde 2020, convencidos de que la inteligencia colectiva es la mejor manera de resolver un problema complejo."
   roles:
   - icon: chart
     label: "Científicos de datos"
@@ -73,9 +77,7 @@ community:
     label: "Diseñadores"
   - icon: flame
     label: "Bomberos"
-  note: "Proyectos de estudiantes con escuelas de ingeniería, hackatones y mecenazgo de competencias hacen avanzar Pyronear todo el año."
-  legal: "Pyronear es una asociación francesa sin ánimo de lucro y de interés general, con sede en París."
 join:
-  title: "Únete a nosotros"
+  title: "Seguro que hay un sitio para ti entre nosotros"
   link: "Ver cómo ayudar"
 ---

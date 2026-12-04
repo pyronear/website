@@ -3,28 +3,33 @@ title: Qui som
 slug: qui-som
 description: Una associació d'interès general que desenvolupa eines obertes per detectar incendis forestals.
 story:
-  year: "Març del 2020"
   title: "La nostra història"
-  idea: "Enginyers i científics de dades voluntaris es troben durant una temporada de Data for Good. Estan convençuts que la IA pot ajudar els bombers a detectar els inicis d'incendi abans que esdevinguin incontrolables."
-  choice: "Davant de solucions propietàries cares, inaccessibles per als petits serveis de bombers, decideixen construir una solució oberta, sòbria en energia i en cost, construïda conjuntament amb els bombers."
+  beats:
+  - label: "Març del 2020"
+    text: "Pyronear va néixer de la trobada d'enginyers i científics de dades voluntaris durant una temporada de Data for Good. Estaven convençuts que la intel·ligència artificial podia ajudar els bombers a detectar els inicis d'incendi abans que esdevinguin incontrolables."
+  - label: "Des del principi"
+    text: "Davant de solucions propietàries cares, inaccessibles per als petits serveis de bombers, van decidir construir una solució de detecció precoç oberta, sòbria en energia i en cost, construïda conjuntament amb els bombers."
+  - label: "Avui"
+    text: "Les càmeres de Pyronear vigilen els boscos al costat dels bombers, a França i més enllà. Una quinzena de col·laboradors habituals, projectes d'estudiants, hackatons i mecenatge de competències fan avançar el projecte tot l'any."
+  legal: "Pyronear és una associació francesa sense ànim de lucre i d'interès general, amb seu a París."
 mission:
   title: "La nostra missió"
   intro: "Democratitzar solucions tecnològiques sòbries, obertes i col·laboratives per lluitar contra els incendis forestals, al servei dels ecosistemes i de la ciutadania."
   items:
   - icon: camera
     title: "Detectar"
-    text: "Detectar els inicis d'incendi a temps, per a una resposta ràpida que limiti la superfície cremada."
+    text: "Detectar els inicis d'incendi com més aviat millor, per a una intervenció ràpida que limiti la superfície cremada, les emissions i la pèrdua de biodiversitat."
   - icon: shield
-    title: "Equipar"
-    text: "Fer la tecnologia accessible a tots els serveis de bombers, fins i tot els petits rurals."
+    title: "Fer accessible"
+    text: "Posar aquesta tecnologia a l'abast de tots els serveis de bombers, inclosos els petits serveis rurals."
   - icon: share
     title: "Compartir"
-    text: "Codi, models, conjunts de dades i experiència de camp oberts."
+    text: "Obrir el nostre coneixement: codi, models, conjunts de dades i experiència de camp."
     page: /open-approach
     link: "El nostre enfocament obert"
   - icon: people
     title: "Aplegar"
-    text: "Unir voluntaris, investigadors i bombers al voltant d'un mateix projecte."
+    text: "Unir voluntaris, investigadors i bombers al voltant d'un projecte útil per adaptar-se al canvi climàtic."
 values:
   title: "Els nostres valors"
   groups:
@@ -35,10 +40,10 @@ values:
       text: "Tot el nostre codi és lliure i el desenvolupen els nostres voluntaris."
     - icon: share
       title: "Open data"
-      text: "Les imatges anotades es comparteixen com a dades obertes."
+      text: "Les imatges recollides i anotades amb els nostres socis es comparteixen com a dades obertes, perquè serveixin a tantes persones com sigui possible."
     - icon: grid
       title: "Modular"
-      text: "Funciona amb les càmeres i el programari ja instal·lats."
+      text: "Un sistema de detecció complet, pensat per funcionar amb les càmeres i el programari ja instal·lats."
   - title: "Sobri"
     items:
     - icon: coin
@@ -62,8 +67,7 @@ values:
       title: "Amb els bombers"
       text: "Cada desplegament es construeix amb els equips locals."
 community:
-  title: "Una comunitat"
-  text: "Més de 150 voluntaris des del 2020, una quinzena dels quals col·laboradors habituals."
+  text: "**Més de 150 voluntaris** fan avançar Pyronear des del 2020, convençuts que la intel·ligència col·lectiva és la millor manera de resoldre un problema complex."
   roles:
   - icon: chart
     label: "Científics de dades"
@@ -73,9 +77,7 @@ community:
     label: "Dissenyadors"
   - icon: flame
     label: "Bombers"
-  note: "Projectes d'estudiants amb escoles d'enginyeria, hackatons i mecenatge de competències fan avançar Pyronear tot l'any."
-  legal: "Pyronear és una associació francesa sense ànim de lucre i d'interès general, amb seu a París."
 join:
-  title: "Uneix-te a nosaltres"
+  title: "Segur que hi ha un lloc per a tu entre nosaltres"
   link: "Veure com ajudar"
 ---

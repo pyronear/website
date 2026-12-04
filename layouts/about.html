@@ -1,28 +1,45 @@
 {{ define "main" }}
-  {{- $deployments := site.GetPage "/deployments" }}
   {{- $lang := site.Language.Lang }}
 
-  {{/* Opening: the title and the mission in one line, beside the project at work */}}
-  {{ partial "page-hero.html" (dict "title" .Title "lead" .Description "visual" (partial "activity.html" .)) }}
-
-  {{/* The story: a date, then two beats, set as text rather than as a prose column */}}
-  {{- with .Params.story }}
-  <section class="section tone-paper">
-    <div class="container story">
-      <p class="story__year">{{ .year }}</p>
+  {{/* Opening: the title, the mission in one line and the community in one more, beside the people who make the project.
+     The page-hero markup, with the community line under the lead. */}}
+  <section class="page-header page-hero">
+    <div class="container page-hero__inner">
       <div>
-        <h2 class="story__label">{{ .title }}</h2>
-        <p class="story__idea">{{ .idea }}</p>
-        <p class="story__choice">{{ .choice }}</p>
+        <h1>{{ .Title }}</h1>
+        <p class="lead">{{ .Description }}</p>
+        {{- with .Params.community }}
+        <p class="community">{{ .text | markdownify }}</p>
+        {{- end }}
+      </div>
+      {{ partial "crew.html" . }}
+    </div>
+  </section>
+
+  {{/* The story: three dated beats on a line, from 2020 to today */}}
+  {{- with .Params.story }}
+  <section class="section tone-haze">
+    <div class="container story">
+      <h2>{{ .title }}</h2>
+      <div>
+        <ol class="timeline">
+          {{- range .beats }}
+          <li>
+            <h3>{{ .label }}</h3>
+            <p>{{ .text }}</p>
+          </li>
+          {{- end }}
+        </ol>
+        <p class="story__legal">{{ .legal }}</p>
       </div>
     </div>
   </section>
   {{- end }}
 
-  {{/* Where it stands today: the figures, on the same deep colour as the home page */}}
+  {{/* Where it stands today: the figures, on the same deep colour as the home page. Fire starts are left out: no reliable count yet. */}}
   <section class="proof">
-    <dl class="container proof__figures proof__figures--six">
-      {{- range where hugo.Data.figures "id" "ne" "advance" }}
+    <dl class="container proof__figures proof__figures--five">
+      {{- range where hugo.Data.figures "id" "ne" "fires" }}
       <div><dt>{{ .value }}</dt><dd>{{ index .label $lang }}</dd></div>
       {{- end }}
     </dl>
@@ -72,33 +89,6 @@
         </div>
         {{- end }}
       </div>
-    </div>
-  </section>
-  {{- end }}
-
-  {{/* The community: who contributes, and the install days */}}
-  {{- with .Params.community }}
-  <section class="section tone-paper">
-    <div class="container community">
-      <div>
-        <h2>{{ .title }}</h2>
-        <p class="intro">{{ .text }}</p>
-        <ul class="roles">
-          {{- range .roles }}
-          <li><span class="roles__icon">{{ partial "icon.html" .icon }}</span>{{ .label }}</li>
-          {{- end }}
-        </ul>
-        <p class="community__note">{{ .note }}</p>
-        <p class="community__legal">{{ .legal }}</p>
-      </div>
-      <figure class="snapshots">
-        {{- range slice "install-camera.jpg" "install-truck.jpg" }}
-        {{- with $deployments.Resources.Get . }}
-        {{- $img := .Fill "560x720 webp q75 Center" }}
-        <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="" loading="lazy">
-        {{- end }}
-        {{- end }}
-      </figure>
     </div>
   </section>
   {{- end }}

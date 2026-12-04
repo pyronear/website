@@ -3,28 +3,33 @@ title: About
 slug: about
 description: A non-profit building open tools to detect wildfires.
 story:
-  year: "March 2020"
   title: "Our story"
-  idea: "Volunteer engineers and data scientists meet during a Data for Good season. They are convinced that AI can help firefighters spot fire starts before they get out of control."
-  choice: "Faced with costly proprietary systems that small fire services cannot afford, they choose to build an open solution, frugal in energy and cost, co-built with firefighters."
+  beats:
+  - label: "March 2020"
+    text: "Pyronear was born when volunteer engineers and data scientists met during a Data for Good season. They were convinced that artificial intelligence could help firefighters spot fire starts before they get out of control."
+  - label: "From the start"
+    text: "Faced with costly proprietary systems that small fire services cannot afford, they chose to build an open early-detection solution, frugal in energy and cost, co-built with firefighters."
+  - label: "Today"
+    text: "Pyronear cameras watch over forests alongside firefighters, in France and beyond. About fifteen regular contributors, student projects, hackathons and skills sponsorship keep the project moving all year round."
+  legal: "Pyronear is a French non-profit association of general interest, based in Paris."
 mission:
   title: "Our mission"
   intro: "To democratize frugal, open and collaborative technologies for fighting wildfires, for the benefit of ecosystems and citizens."
   items:
   - icon: camera
     title: "Detect"
-    text: "Spot fire starts early, so a quick response limits burned areas and biodiversity loss."
+    text: "Spot fire starts as early as possible, so a quick response limits burned areas, emissions and biodiversity loss."
   - icon: shield
-    title: "Equip"
-    text: "Make it affordable for every fire service, even small rural ones."
+    title: "Make accessible"
+    text: "Put this technology within reach of every fire and rescue service, including small rural ones."
   - icon: share
     title: "Share"
-    text: "Open code, models, datasets and field feedback."
+    text: "Open up our knowledge: code, models, datasets and field feedback."
     page: /open-approach
     link: "Our open approach"
   - icon: people
     title: "Unite"
-    text: "Bring volunteers, researchers and firefighters together around one project."
+    text: "Bring volunteers, researchers and firefighters together around a project that helps regions adapt to climate change."
 values:
   title: "Our values"
   groups:
@@ -35,10 +40,10 @@ values:
       text: "All our code is free and co-developed by volunteers."
     - icon: share
       title: "Open data"
-      text: "Annotated images are shared as open data."
+      text: "Images collected and annotated with our partners are shared as open data, so they can serve as many people as possible."
     - icon: grid
       title: "Modular"
-      text: "Works with the cameras and software already in place."
+      text: "A complete detection system, designed to work with the cameras and software already in place."
   - title: "Frugal"
     items:
     - icon: coin
@@ -62,8 +67,7 @@ values:
       title: "With firefighters"
       text: "Every deployment is co-built with the local teams."
 community:
-  title: "A community"
-  text: "More than 150 volunteers since 2020, about fifteen of them regular contributors."
+  text: "**More than 150 volunteers** have moved Pyronear forward since 2020, convinced that collective intelligence is the best way to solve a complex problem."
   roles:
   - icon: chart
     label: "Data scientists"
@@ -73,9 +77,7 @@ community:
     label: "Designers"
   - icon: flame
     label: "Firefighters"
-  note: "Student projects with engineering schools, hackathons and skills sponsorship keep Pyronear moving all year round."
-  legal: "Pyronear is a French non-profit association of general interest, based in Paris."
 join:
-  title: "Join us"
+  title: "There's probably a place for you with us"
   link: "See how to help"
 ---

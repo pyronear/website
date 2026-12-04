@@ -3,28 +3,33 @@ title: À propos
 slug: a-propos
 description: Une association d'intérêt général qui développe des outils ouverts pour détecter les feux de forêt.
 story:
-  year: "Mars 2020"
   title: "Notre histoire"
-  idea: "Des ingénieurs et data scientists bénévoles se rencontrent lors d'une saison de Data for Good. Ils sont convaincus que l'IA peut aider les pompiers à repérer les départs de feu avant qu'ils ne deviennent incontrôlables."
-  choice: "Face à des solutions propriétaires coûteuses, inaccessibles aux petits services d'incendie, ils choisissent de bâtir une solution ouverte, sobre en énergie et en coût, co-construite avec les sapeurs-pompiers."
+  beats:
+  - label: "Mars 2020"
+    text: "Pyronear est née de la rencontre d'ingénieurs et de data scientists bénévoles, lors d'une saison de Data for Good. Ils étaient convaincus que l'intelligence artificielle pouvait aider les pompiers à repérer les départs de feu avant qu'ils ne deviennent incontrôlables."
+  - label: "Dès le départ"
+    text: "Face à des solutions propriétaires coûteuses, inaccessibles aux petits services d'incendie, ils ont choisi de bâtir une solution de détection précoce ouverte, sobre en énergie et en coût, co-construite avec les sapeurs-pompiers."
+  - label: "Aujourd'hui"
+    text: "Les caméras Pyronear veillent sur les forêts aux côtés des sapeurs-pompiers, en France et au-delà. Une quinzaine de contributeurs réguliers, des projets étudiants, des hackathons et du mécénat de compétences font avancer le projet toute l'année."
+  legal: "Pyronear est une association loi 1901 à but non lucratif et d'intérêt général, basée à Paris."
 mission:
   title: "Notre mission"
   intro: "Démocratiser des solutions technologiques sobres, ouvertes et collaboratives de lutte contre les incendies de forêt, au service des écosystèmes et des citoyens."
   items:
   - icon: camera
     title: "Détecter"
-    text: "Repérer les départs de feu tôt, pour une intervention rapide qui limite les surfaces brûlées."
+    text: "Repérer les départs de feu le plus tôt possible, pour une intervention rapide qui limite les surfaces brûlées, les émissions et les pertes de biodiversité."
   - icon: shield
-    title: "Équiper"
-    text: "Rendre la technologie accessible à tous les services d'incendie, même les petits SDIS ruraux."
+    title: "Rendre accessible"
+    text: "Mettre cette technologie à la portée de tous les services d'incendie et de secours, y compris les petits SDIS ruraux."
   - icon: share
     title: "Partager"
-    text: "Code, modèles, jeux de données et retours d'expérience ouverts."
+    text: "Ouvrir nos connaissances : code, modèles, jeux de données et retours d'expérience."
     page: /open-approach
     link: "Notre démarche ouverte"
   - icon: people
     title: "Fédérer"
-    text: "Réunir bénévoles, chercheurs et pompiers autour d'un même projet."
+    text: "Réunir bénévoles, chercheurs et pompiers autour d'un projet utile à l'adaptation au changement climatique."
 values:
   title: "Nos valeurs"
   groups:
@@ -35,10 +40,10 @@ values:
       text: "Tout notre code est libre et co-développé par nos bénévoles."
     - icon: share
       title: "Open data"
-      text: "Les images annotées sont partagées en open data."
+      text: "Les images collectées et annotées avec nos partenaires sont partagées en open data, pour servir au plus grand nombre."
     - icon: grid
       title: "Modulable"
-      text: "Fonctionne avec les caméras et logiciels déjà en place, dont nexSIS."
+      text: "Un système de détection complet, pensé pour fonctionner avec les caméras et logiciels déjà en place, dont nexSIS."
   - title: "Sobre"
     items:
     - icon: coin
@@ -62,8 +67,7 @@ values:
       title: "Avec les pompiers"
       text: "Chaque déploiement est co-construit avec les équipes locales."
 community:
-  title: "Une communauté"
-  text: "Plus de 150 bénévoles depuis 2020, dont une quinzaine de contributeurs réguliers."
+  text: "**Plus de 150 bénévoles** font avancer Pyronear depuis 2020, convaincus que l'intelligence collective est la meilleure façon de résoudre un problème complexe."
   roles:
   - icon: chart
     label: "Data scientists"
@@ -73,9 +77,7 @@ community:
     label: "Designers"
   - icon: flame
     label: "Sapeurs-pompiers"
-  note: "Projets étudiants avec des écoles d'ingénieurs, hackathons et mécénat de compétences font avancer Pyronear toute l'année."
-  legal: "Pyronear est une association loi 1901 à but non lucratif et d'intérêt général, basée à Paris."
 join:
-  title: "Nous rejoindre"
+  title: "Vous avez sûrement votre place parmi nous"
   link: "Voir comment aider"
 ---

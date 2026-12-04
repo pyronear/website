@@ -23,7 +23,6 @@ hugo --gc --minify
 | Other pages (About, How it works, Deployments, Support us, News, FAQ) | `content/<page>/index.<lang>.md` |
 | Buttons, form labels, short UI text | `i18n/<lang>.yaml` (`i18n/ca.yaml` for Catalan) |
 | Key figures (home and About) | `data/figures.yaml` |
-| About opening (a year of commits on Pyronear's public GitHub repositories) | `data/github.json`; refresh it with `python3 scripts/github-activity.py` (needs a signed-in `gh`) |
 | Deployments map: shaded departments, regions and countries | `data/deployments.yaml` |
 | Outlines of each country's departments or regions (generated, do not edit by hand) | `data/maps/<country>.json` |
 | Partners | `data/partners.yaml` |

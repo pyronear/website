@@ -2251,64 +2251,15 @@ h3 {
 }
 
 /* About opens straight onto the story: no treeline, the story's own edge rises into the opening */
-.page-hero:has(.activity) {
+.page-hero:has(.crew) {
   padding-bottom: clamp(3rem, 6vw, 4.5rem);
 }
 
-.page-hero:has(.activity)::after {
+.page-hero:has(.crew)::after {
   content: none;
 }
 
-/* About: the story, the figures, the mission, the values and the community */
-.story {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-  gap: var(--space-xl);
-  align-items: start;
-}
-
-.story__year {
-  margin: 0;
-  color: var(--teal);
-  font-size: clamp(3rem, 7vw, 5.5rem);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 0.95;
-}
-
-.story__year::after {
-  content: "";
-  display: block;
-  width: 3.5rem;
-  height: 4px;
-  margin-top: var(--space-s);
-  background: var(--amber);
-}
-
-.story__label {
-  margin: 0 0 var(--space-s);
-  color: var(--muted);
-  font-family: var(--sans);
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.story__idea {
-  margin: 0 0 var(--space-m);
-  color: var(--ink);
-  font-size: clamp(1.25rem, 2vw, 1.6rem);
-  line-height: 1.35;
-}
-
-.story__choice {
-  max-width: 56ch;
-  margin: 0;
-  color: var(--muted);
-  font-size: 1.1rem;
-}
-
+/* About: the community, the story, the figures, the mission and the values */
 .mission__list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2404,11 +2355,69 @@ h3 {
   font-size: 0.95rem;
 }
 
+/* The community, one line under the opening's lead, its figure underlined with the hand-drawn stroke */
 .community {
+  max-width: 40ch;
+  margin: var(--space-m) 0 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.community strong {
+  padding-bottom: 0.2em;
+  background: var(--stroke) left bottom / 100% 0.4em no-repeat;
+  color: var(--ink);
+}
+
+/* The story: three beats on a vertical line, an amber dot on each */
+.story {
   display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
   gap: var(--space-xl);
-  align-items: center;
+  align-items: start;
+}
+
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline li {
+  position: relative;
+  padding: 0 0 var(--space-l) var(--space-l);
+  border-left: 2px solid var(--line);
+}
+
+.timeline li:last-child {
+  padding-bottom: 0;
+  border-left-color: transparent;
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  top: 0.2rem;
+  left: calc(-0.4rem - 1px);
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 0 4px var(--bg);
+}
+
+.timeline h3 {
+  margin: 0 0 0.4rem;
+  color: var(--amber-ink);
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.timeline p {
+  max-width: 58ch;
+  margin: 0;
+  font-size: 1.1rem;
 }
 
 .roles {
@@ -2443,13 +2452,8 @@ h3 {
   height: 1.2rem;
 }
 
-.community__note {
-  margin: 0;
-  color: var(--muted);
-}
-
-.community__legal {
-  margin: var(--space-m) 0 0;
+.story__legal {
+  margin: var(--space-l) 0 0;
   padding-top: var(--space-s);
   border-top: 1px solid var(--line);
   color: var(--muted);
@@ -2463,17 +2467,17 @@ h3 {
   gap: 0.75rem;
 }
 
-.proof__figures--six {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+.proof__figures--five {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 @media (max-width: 1100px) {
-  .proof__figures--six {
+  .proof__figures--five {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     row-gap: var(--space-m);
   }
 
-  .proof__figures--six > div:nth-child(3n + 1) {
+  .proof__figures--five > div:nth-child(3n + 1) {
     padding-left: 0;
     border-left: 0;
   }
@@ -2484,8 +2488,7 @@ h3 {
 }
 
 @media (max-width: 900px) {
-  .story,
-  .community {
+  .story {
     grid-template-columns: 1fr;
     gap: var(--space-l);
   }
@@ -2495,16 +2498,16 @@ h3 {
     gap: var(--space-l);
   }
 
-  .proof__figures--six {
+  .proof__figures--five {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .proof__figures--six > div:nth-child(3n + 1) {
+  .proof__figures--five > div:nth-child(3n + 1) {
     padding-left: var(--space-m);
     border-left: 1px solid rgb(255 255 255 / 16%);
   }
 
-  .proof__figures--six > div:nth-child(odd) {
+  .proof__figures--five > div:nth-child(odd) {
     padding-left: 0;
     border-left: 0;
   }
@@ -2517,70 +2520,28 @@ h3 {
   }
 }
 
-/* About: a year of commits, one column per week. Cells come in week by week. */
-.activity {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--radius);
-  box-shadow: 0 30px 60px -30px rgb(14 46 42 / 45%);
-  padding: 1rem 1.1rem 1.1rem;
-  background: rgb(6 46 44 / 96%);
-  color: #fff;
-}
-
-.activity__head {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  margin: 0 0 0.9rem;
-  font-size: 0.85rem;
-}
-
-.activity__head span:first-child {
-  font-weight: 700;
-}
-
-.activity__head span:last-child {
-  color: rgb(255 255 255 / 64%);
-}
-
-.activity__grid {
+/* About opening: the people around a camera, drawn on a card */
+.crew svg {
   display: block;
   width: 100%;
   height: auto;
+  border-radius: var(--radius);
+  box-shadow: 0 30px 60px -30px rgb(14 46 42 / 45%);
 }
 
-.activity__grid rect {
-  animation: fade-in 0.3s calc(0.4s + var(--w) * 0.03s) ease-out backwards;
+/* The roles under it, each with the icon of its badge */
+.crew figcaption span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
 }
 
-.activity__grid .l0 { fill: rgb(255 255 255 / 7%); }
-.activity__grid .l1 { fill: rgb(251 180 0 / 25%); }
-.activity__grid .l2 { fill: rgb(251 180 0 / 50%); }
-.activity__grid .l3 { fill: rgb(251 180 0 / 75%); }
-.activity__grid .l4 { fill: var(--amber); }
-
-.activity__figures {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  margin: 1.1rem 0 0;
-  padding-top: 0.9rem;
-  border-top: 1px solid rgb(255 255 255 / 10%);
+.crew figcaption svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--teal);
 }
 
-.activity__figures dt {
-  font-size: clamp(1.4rem, 2.6vw, 2rem);
-  font-weight: 700;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-}
-
-.activity__figures dd {
-  margin: 0;
-  color: rgb(255 255 255 / 64%);
-  font-size: 0.85rem;
-}
 
 /* Fixed boxes so logos without intrinsic size (some SVGs) still show */
 .logo-strip a {
