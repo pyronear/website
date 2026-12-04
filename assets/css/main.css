@@ -1679,6 +1679,15 @@ h3 {
   }
 }
 
+/* Deployments opens straight onto the page: no treeline, the next section's own edge rises into the opening */
+.page-hero:has(.coverage) {
+  padding-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+.page-hero:has(.coverage)::after {
+  content: none;
+}
+
 /* Deployments: the coverage study, a relief map. Point i is kept at 1.2s + i x 1.6s and sweeps for 1.4s; the share of
    forest in view steps up as each sweep ends. It plays once; the base styles are the end state. */
 /* The card itself */
@@ -2683,43 +2692,71 @@ h3 {
 }
 
 /* Partners and sponsors */
+/* Partners on the Deployments page: a quiet directory, not a wall of cards. Each partner is a row under a hairline:
+   its logo with no box, greyed and multiplied into the section colour (in colour on hover), then its name and one line. */
 .logos {
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0 var(--space-l);
 }
 
 .logo-card {
   display: flex;
-  flex-direction: column;
-  padding: 1.25rem;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
   color: inherit;
   text-decoration: none;
-  transition: box-shadow 0.15s, transform 0.15s;
 }
 
+.logo-card:hover {
+  box-shadow: none;
+  transform: none;
+}
+
+/* A fixed slot; the logo keeps its aspect ratio and is capped in pixels, not percent, so it never overflows the slot */
 .logo-card__img {
-  display: grid;
-  place-items: center;
-  height: 96px;
-  margin-bottom: 1rem;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 48px;
+  overflow: hidden;
 }
 
 .logo-card__img img {
-  max-height: 96px;
-  max-width: 80%;
-  object-fit: contain;
+  width: auto;
+  height: auto;
+  max-width: 80px;
+  max-height: 48px;
+  filter: grayscale(1);
+  mix-blend-mode: multiply;
+  opacity: 0.7;
+  transition: filter 0.2s, opacity 0.2s;
+}
+
+.logo-card:hover .logo-card__img img,
+.logo-card:focus-visible .logo-card__img img {
+  filter: none;
+  opacity: 1;
 }
 
 .logo-card h3 {
-  font-size: 1.15rem;
+  margin: 0;
+  font-size: 1rem;
+  transition: color 0.15s;
+}
+
+.logo-card:hover h3 {
+  color: var(--teal);
 }
 
 .logo-card p {
-  margin: 0;
+  margin: 0.1rem 0 0;
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
 }
 
 /* Media */
