@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "pnpm run contact:test && pnpm run contact:deploy --dry-run && hugo --gc --minify --panicOnWarning",
+    "deploy": "pnpm run wrangler deploy",
+    "preview": "pnpm run wrangler preview",
+    "contact:test": "node --test worker/index.test.mjs",
+    "contact:deploy": "pnpm run wrangler --cwd worker deploy",
+    "wrangler": "pnpx 'wrangler@^4.157.0'"
+  }
+}

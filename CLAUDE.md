@@ -2,7 +2,7 @@
 
 Hugo static site for Pyronear (home page plus 5 pages, 4 languages). See README.md for where content lives.
 
-- Serve: `hugo server`. Build: `hugo --gc --minify --panicOnWarning`. Website Worker check: `pnpx 'wrangler@^4.157.0' deploy --dry-run`. Contact backend checks: `cd worker && node --test index.test.mjs && pnpx 'wrangler@^4.157.0' deploy --dry-run`.
+- Serve: `hugo server`. Build and contact checks: `pnpm run build`. Website Worker check: `pnpm run deploy --dry-run`. Contact-only checks: `pnpm run contact:test && pnpm run contact:deploy --dry-run`.
 - Uses current Hugo layout conventions: `layouts/baseof.html`, `layouts/home.html`, `layouts/_partials/`.
 - Page copy goes in `content/_index.<lang>.md` (home) and `content/<page>/index.<lang>.md` (Markdown body, structured blocks in front matter), short UI strings in `i18n/`, shared lists in `data/`. Keep all 4 languages in sync.
 - Nav and footer groups are `footer` in `hugo.toml` `[params]`. Custom templates (`layouts/<layout>.html`) and resource settings use `cascade` in `hugo.toml`; other pages use `layouts/page.html`.
