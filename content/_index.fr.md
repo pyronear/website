@@ -35,7 +35,7 @@ steps:
   cta: "Découvrir la solution"
   items:
   - title: "Détecter"
-    text: "L’intelligence artificielle analyse les images des caméras pour repérer les fumées."
+    text: "Notre IA sobre analyse les images des caméras pour repérer les fumées."
   - title: "Alerter"
     text: "Les images et la localisation estimée du départ de feu sont transmises aux opérateurs."
   - title: "Vérifier"

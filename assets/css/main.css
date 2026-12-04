@@ -2610,34 +2610,45 @@ h3 {
   font-size: 0.92rem;
 }
 
+/* The other countries: a plain list, each marked with the amber pin of the map, so it reads as places, not buttons */
 .network__also {
   margin: 0 0 var(--space-l);
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
+.network__also p {
+  margin: 0 0 0.75rem;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
 }
 
-.network__also span {
-  margin-right: 0.4rem;
+.network__also ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 0.6rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.network__also b {
-  display: inline-block;
-  margin: 0.15rem 0.3rem 0.15rem 0;
-  padding: 0.2rem 0.7rem;
-  border-radius: 4px;
-  background: #fff;
-  color: var(--teal);
-  font-size: 0.85rem;
+.network__also li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--ink);
   font-weight: 600;
 }
 
-/* A long label (Catalan) wraps on a narrow phone instead of running off the screen */
-.network .btn {
-  max-width: 100%;
-  padding-block: 0.6rem;
-  line-height: 1.25;
-  text-align: center;
-  white-space: normal;
+.network__also li::before {
+  content: "";
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 0 3px rgb(251 180 0 / 30%);
 }
 
 .logo-strip__title {
