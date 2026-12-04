@@ -2428,6 +2428,12 @@ h3 {
   white-space: nowrap;
 }
 
+/* The hero's one action is the contact button; "how it works" is a link beside it */
+.home-hero .hero__actions {
+  align-items: center;
+  column-gap: 1.75rem;
+}
+
 /* Steps: the product as a sequence of four, joined by a dashed line */
 .steps__list {
   display: grid;
