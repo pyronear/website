@@ -2,9 +2,10 @@
 title: Pyronear
 description: Early detection of forest wildfires
 hero:
-  title: Spot forest fires from the very first smoke.
-  emph: "first smoke"
-  subtitle: "For fire services, local authorities and forest managers: our cameras spot the smoke, locate it and alert the dispatch centre."
+  title: "Detect wildfires earlier."
+  emph: "earlier"
+  subtitle: "An open solution that uses cameras to detect smoke, locate fires and alert emergency services."
+  contact: "Contact us"
   imageAlt: "Illustration: a long-range camera on a fire lookout tower watches a forested valley. Far away, a first wisp of smoke is spotted and its GPS position worked out."
   alert:
     tag: "Smoke · 164°"
@@ -19,48 +20,65 @@ hero:
       value: "48.405° N, 2.692° E"
     - label: "Dispatch alerted"
       value: "07:45:41"
+# Key figures under the hero: the value comes from data/figures.yaml, the label from here
+figures:
+- id: cameras
+  label: "cameras deployed"
+- id: fires
+  label: "early-stage fires detected"
+- id: sdis
+  label: "partner fire and rescue services in France"
+- id: countries
+  label: "countries with deployments"
 steps:
-  title: "From the first smoke to the response"
+  title: "From detection to response"
+  cta: "Discover the solution"
   items:
   - title: "Detect"
-    text: "The station's AI spots smoke in the images, on site."
+    text: "Artificial intelligence analyses camera images to detect smoke."
   - title: "Alert"
-    text: "Images and an approximate position reach the dispatch centre."
-  - title: "Check"
-    text: "An operator confirms remotely, with a live, zoomed view."
+    text: "Images and the estimated location of the fire are sent to operators."
+  - title: "Verify"
+    text: "Operators can verify alerts remotely using images and live video."
   - title: "Respond earlier"
-    text: "Crews often leave before the first emergency calls."
+    text: "Teams quickly receive the information they need to deploy the appropriate resources."
 about:
-  title: An open tool, a supported service
-  intro: "Pyronear is a French non-profit association of public interest. Its detection is open source: anyone can use, check and improve it. It has been run since 2020 by more than 150 volunteers."
-  photoCaption: Every station is installed with the local teams.
-  more: Read our story
+  title: "An open tool, with ongoing support"
+  intro: "Pyronear is a non-profit organisation serving the public interest, developing an open-source solution alongside firefighters. Our ambition is to make early wildfire detection accessible to every community."
+  photoCaption: "Deployments built together with local teams."
+  more: "Discover Pyronear"
   values:
-  - title: Open
-    text: "Code, models, data and hardware are public."
-  - title: Supported
-    text: "Training, support, maintenance and continuous improvement, season after season."
-  - title: With firefighters
-    text: "Every deployment is co-built with the local teams."
+  - title: "Open"
+    text: "Code, models, data and hardware accessible to everyone."
+  - title: "Adaptable"
+    text: "Standalone stations or integration with your existing camera networks."
+  - title: "Supported"
+    text: "Training, support, maintenance and continuous improvement."
 network:
-  title: Where our cameras keep watch
+  title: "Deployments in France and internationally"
+  intro: "Fire services, local authorities and forest managers use Pyronear to protect their communities."
+  figures:
+  - id: range
+    label: "detection range"
   also: "Also on watch:"
+  cta: "Explore our deployments"
+  partners: "Our partners"
 media:
-  title: In the press
+  title: "Pyronear in the media"
 join:
-  title: There is a place for you
+  title: "Get involved with Pyronear"
   items:
-  - who: Fire services, local authorities, forestry offices
-    title: Equip a territory
-    link: Write to the team
-  - who: Data scientists, developers, makers
-    title: Volunteer
+  - who: "Firefighters, local authorities, forest managers"
+    title: "Equip your territory"
+    link: "Let's discuss your project"
+  - who: "Developers, researchers, volunteers"
+    title: "Contribute to the project"
     page: /support
-    link: See how to help
-  - who: Foundations, companies, universities
-    title: Support the project
+    link: "Join the community"
+  - who: "Companies, foundations, institutions"
+    title: "Support the project"
     page: /support
-    link: See how to support us
+    link: "Find out how to help"
 contactForm:
   title: "Write to us"
   text: "A deployment project, a question, a wish to contribute: every message is read by a member of the association."

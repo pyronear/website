@@ -2,9 +2,10 @@
 title: Pyronear
 description: Detecció precoç d'incendis forestals
 hero:
-  title: Detectar els incendis forestals des del primer fum.
-  emph: "primer fum"
-  subtitle: "Per a bombers, administracions i gestors forestals: les nostres càmeres detecten el fum, el localitzen i avisen la central."
+  title: "Detectar abans els incendis forestals."
+  emph: "abans"
+  subtitle: "Una solució oberta que detecta el fum mitjançant càmeres, localitza els focus d’incendi i alerta els serveis d’emergència."
+  contact: "Contacta’ns"
   imageAlt: "Il·lustració: una càmera de llarg abast en una torre de guaita vigila una vall boscosa. Al lluny es detecta un primer fil de fum i se'n calcula la posició GPS."
   alert:
     tag: "Fum · 164°"
@@ -19,48 +20,65 @@ hero:
       value: "48.405° N, 2.692° E"
     - label: "Central avisada"
       value: "07:45:41"
+# Key figures under the hero: the value comes from data/figures.yaml, the label from here
+figures:
+- id: cameras
+  label: "càmeres desplegades"
+- id: fires
+  label: "focus d’incendi detectats"
+- id: sdis
+  label: "serveis de bombers col·laboradors a França"
+- id: countries
+  label: "països amb desplegaments"
 steps:
-  title: "Del primer fum a la intervenció"
+  title: "De la detecció a la intervenció"
+  cta: "Descobreix la solució"
   items:
   - title: "Detectar"
-    text: "La IA de l'estació detecta el fum a les imatges, in situ."
+    text: "La intel·ligència artificial analitza les imatges de les càmeres per detectar el fum."
   - title: "Alertar"
-    text: "Imatges i posició aproximada arriben a la central."
+    text: "Les imatges i la ubicació estimada del focus d’incendi es transmeten als operadors."
   - title: "Verificar"
-    text: "Un operador ho confirma a distància, en directe i amb zoom."
+    text: "Els operadors poden confirmar o descartar l’alerta a distància mitjançant les imatges i el vídeo en directe."
   - title: "Intervenir abans"
-    text: "Els mitjans surten sovint abans de les primeres trucades d'emergència."
+    text: "Els equips reben ràpidament la informació necessària per mobilitzar els recursos adequats."
 about:
-  title: Una eina oberta, un servei acompanyat
-  intro: "Pyronear és una associació francesa sense ànim de lucre i d'interès general. La seva detecció és de codi obert: tothom la pot fer servir, verificar i millorar. Està impulsada des del 2020 per més de 150 voluntaris."
-  photoCaption: Cada estació s'instal·la amb els equips locals.
-  more: Llegir la nostra història
+  title: "Una eina oberta, amb acompanyament"
+  intro: "Pyronear és una associació d’interès general que desenvolupa una solució de codi obert juntament amb els bombers. La nostra ambició és fer que la detecció precoç d’incendis sigui accessible a tots els territoris."
+  photoCaption: "Desplegaments realitzats juntament amb els equips locals."
+  more: "Descobreix Pyronear"
   values:
-  - title: Obert
-    text: "Codi, models, dades i maquinari públics."
-  - title: Acompanyat
-    text: "Formació, suport, manteniment i millora contínua, temporada rere temporada."
-  - title: Amb els bombers
-    text: "Cada desplegament es construeix amb els equips locals."
+  - title: "Oberta"
+    text: "Codi, models, dades i maquinari accessibles a tothom."
+  - title: "Adaptable"
+    text: "Estacions autònomes o una solució integrada a les teves xarxes de càmeres existents."
+  - title: "Amb acompanyament"
+    text: "Formació, suport, manteniment i millora contínua."
 network:
-  title: On vigilen les nostres càmeres
+  title: "Territoris equipats a França i a l’estranger"
+  intro: "Serveis de bombers, administracions locals i gestors forestals utilitzen Pyronear per protegir els seus territoris."
+  figures:
+  - id: range
+    label: "d’abast de detecció"
   also: "També vigilant:"
+  cta: "Descobreix els nostres desplegaments"
+  partners: "Els nostres socis"
 media:
-  title: Parlen de nosaltres
+  title: "Parlen de Pyronear"
 join:
-  title: Hi ha un lloc per a tu
+  title: "Actua amb Pyronear"
   items:
-  - who: Bombers, administracions, serveis forestals
-    title: Equipar un territori
-    link: Escriure a l'equip
-  - who: Científics de dades, desenvolupadors, makers
-    title: Fer-se voluntari
+  - who: "Bombers, administracions locals, gestors forestals"
+    title: "Equipa el teu territori"
+    link: "Parlem del teu projecte"
+  - who: "Desenvolupadors, investigadors, voluntaris"
+    title: "Contribueix al projecte"
     page: /support
-    link: Veure com ajudar
-  - who: Fundacions, empreses, universitats
-    title: Donar suport al projecte
+    link: "Uneix-te a la comunitat"
+  - who: "Empreses, fundacions, institucions"
+    title: "Dona suport al projecte"
     page: /support
-    link: Veure com donar suport
+    link: "Descobreix com ajudar"
 contactForm:
   title: "Escriviu-nos"
   text: "Un projecte de desplegament, una pregunta, ganes de contribuir: cada missatge el llegeix un membre de l'associació."

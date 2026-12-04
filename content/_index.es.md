@@ -2,9 +2,10 @@
 title: Pyronear
 description: Detección temprana de incendios forestales
 hero:
-  title: Detectar los incendios forestales desde el primer humo.
-  emph: "primer humo"
-  subtitle: "Para bomberos, administraciones y gestores forestales: nuestras cámaras detectan el humo, lo localizan y avisan a la central."
+  title: "Detectar antes los incendios forestales."
+  emph: "antes"
+  subtitle: "Una solución abierta que detecta el humo mediante cámaras, localiza los focos de incendio y alerta a los servicios de emergencia."
+  contact: "Contáctanos"
   imageAlt: "Ilustración: una cámara de largo alcance en una torre de vigilancia vigila un valle boscoso. A lo lejos se detecta un primer hilo de humo y se calcula su posición GPS."
   alert:
     tag: "Humo · 164°"
@@ -19,48 +20,65 @@ hero:
       value: "48.405° N, 2.692° E"
     - label: "Central alertada"
       value: "07:45:41"
+# Key figures under the hero: the value comes from data/figures.yaml, the label from here
+figures:
+- id: cameras
+  label: "cámaras desplegadas"
+- id: fires
+  label: "focos de incendio detectados"
+- id: sdis
+  label: "servicios de bomberos colaboradores en Francia"
+- id: countries
+  label: "países con despliegues"
 steps:
-  title: "Del primer humo a la intervención"
+  title: "De la detección a la intervención"
+  cta: "Descubre la solución"
   items:
   - title: "Detectar"
-    text: "La IA de la estación detecta el humo en las imágenes, in situ."
+    text: "La inteligencia artificial analiza las imágenes de las cámaras para detectar el humo."
   - title: "Alertar"
-    text: "Imágenes y posición aproximada llegan a la central."
+    text: "Las imágenes y la ubicación estimada del foco de incendio se envían a los operadores."
   - title: "Verificar"
-    text: "Un operador confirma a distancia, en directo y con zoom."
+    text: "Los operadores pueden confirmar o descartar la alerta a distancia mediante las imágenes y el vídeo en directo."
   - title: "Intervenir antes"
-    text: "Los medios salen a menudo antes de las primeras llamadas de emergencia."
+    text: "Los equipos reciben rápidamente la información necesaria para movilizar los medios adecuados."
 about:
-  title: Una herramienta abierta, un servicio acompañado
-  intro: "Pyronear es una asociación francesa sin ánimo de lucro y de interés general. Su detección es de código abierto: cualquiera puede usarla, verificarla y mejorarla. Está impulsada desde 2020 por más de 150 voluntarios."
-  photoCaption: Cada estación se instala con los equipos locales.
-  more: Leer nuestra historia
+  title: "Una herramienta abierta, con acompañamiento"
+  intro: "Pyronear es una asociación de interés general que desarrolla una solución de código abierto junto con los bomberos. Nuestra ambición es hacer que la detección temprana de incendios sea accesible para todos los territorios."
+  photoCaption: "Despliegues realizados junto con los equipos locales."
+  more: "Descubre Pyronear"
   values:
-  - title: Abierto
-    text: "Código, modelos, datos y hardware públicos."
-  - title: Acompañado
-    text: "Formación, soporte, mantenimiento y mejora continua, temporada tras temporada."
-  - title: Con los bomberos
-    text: "Cada despliegue se construye con los equipos locales."
+  - title: "Abierta"
+    text: "Código, modelos, datos y hardware accesibles para todos."
+  - title: "Adaptable"
+    text: "Estaciones autónomas o una solución integrada en tus redes de cámaras existentes."
+  - title: "Con acompañamiento"
+    text: "Formación, soporte, mantenimiento y mejora continua."
 network:
-  title: Donde vigilan nuestras cámaras
+  title: "Territorios equipados en Francia y en el extranjero"
+  intro: "Servicios de bomberos, administraciones locales y gestores forestales utilizan Pyronear para proteger sus territorios."
+  figures:
+  - id: range
+    label: "de alcance de detección"
   also: "También vigilando:"
+  cta: "Descubre nuestros despliegues"
+  partners: "Nuestros socios"
 media:
-  title: Hablan de nosotros
+  title: "Hablan de Pyronear"
 join:
-  title: Hay un lugar para ti
+  title: "Actúa con Pyronear"
   items:
-  - who: Bomberos, administraciones, servicios forestales
-    title: Equipar un territorio
-    link: Escribir al equipo
-  - who: Científicos de datos, desarrolladores, makers
-    title: Hacerse voluntario
+  - who: "Bomberos, administraciones locales, gestores forestales"
+    title: "Equipa tu territorio"
+    link: "Hablemos de tu proyecto"
+  - who: "Desarrolladores, investigadores, voluntarios"
+    title: "Contribuye al proyecto"
     page: /support
-    link: Ver cómo ayudar
-  - who: Fundaciones, empresas, universidades
-    title: Apoyar el proyecto
+    link: "Únete a la comunidad"
+  - who: "Empresas, fundaciones, instituciones"
+    title: "Apoya el proyecto"
     page: /support
-    link: Ver cómo apoyarnos
+    link: "Descubre cómo ayudar"
 contactForm:
   title: "Escríbanos"
   text: "Un proyecto de despliegue, una pregunta, ganas de contribuir: cada mensaje lo lee un miembro de la asociación."

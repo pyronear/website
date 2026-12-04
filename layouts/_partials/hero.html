@@ -13,7 +13,7 @@
         <h1>{{ $title | safeHTML }}</h1>
         <p class="lead">{{ $hero.subtitle }}</p>
         <div class="hero__actions">
-          <a class="btn btn--accent btn--lg btn--go" href="#contact-form">{{ i18n "contactUs" }}</a>
+          <a class="btn btn--accent btn--lg btn--go" href="#contact-form">{{ $hero.contact }}</a>
           {{- with site.GetPage "/how-it-works" }}
           <a class="btn btn--outline btn--lg" href="{{ .RelPermalink }}">{{ i18n "seeHowItWorks" }}</a>
           {{- end }}

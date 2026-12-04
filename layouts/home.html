@@ -1,15 +1,14 @@
 {{ define "main" }}
-  {{- $lang := site.Language.Lang }}
   {{- $deployments := site.GetPage "/deployments" }}
   {{ partial "hero.html" . }}
 
-  {{/* Proof right under the hero: reach, partners, results and the head start, on the hero's own deep colour so the photo hands over without a seam */}}
+  {{/* Proof right under the hero, on the hero's own deep colour so the photo hands over without a seam */}}
   <section class="proof">
     <dl class="container proof__figures">
-      {{- range slice "cameras" "sdis" "fires" "advance" }}
-      {{- $id := . }}
-      {{- range where hugo.Data.figures "id" $id }}
-      <div><dt>{{ .value }}</dt><dd>{{ index .label $lang }}</dd></div>
+      {{- range .Params.figures }}
+      {{- $label := .label }}
+      {{- range where hugo.Data.figures "id" .id }}
+      <div><dt>{{ .value }}</dt><dd>{{ $label }}</dd></div>
       {{- end }}
       {{- end }}
     </dl>
@@ -30,7 +29,7 @@
         {{- end }}
       </ol>
       {{- with site.GetPage "/how-it-works" }}
-      <a class="btn btn--outline btn--go" href="{{ .RelPermalink }}">{{ i18n "seeHowItWorks" }}</a>
+      <a class="btn btn--outline btn--go" href="{{ .RelPermalink }}">{{ $.Params.steps.cta }}</a>
       {{- end }}
     </div>
   </section>
@@ -46,7 +45,7 @@
         <ul class="principles">
           {{- range $i, $v := .values }}
           <li>
-            {{ partial "icon.html" (index (slice "code" "wrench" "flame") $i) }}
+            {{ partial "icon.html" (index (slice "code" "camera" "wrench") $i) }}
             <div><h3>{{ $v.title }}</h3><p>{{ $v.text }}</p></div>
           </li>
           {{- end }}
@@ -68,7 +67,7 @@
   </section>
   {{- end }}
 
-  {{/* Where the cameras watch: a map and four numbers instead of a list and a paragraph */}}
+  {{/* Where the cameras watch: a map, the reach of a camera and the countries instead of a list */}}
   {{- with .Params.network }}
   <section class="section tone-canopy" id="partners">
     <div class="container network">
@@ -77,9 +76,13 @@
       </div>
       <div class="network__text">
         <h2>{{ .title }}</h2>
+        <p class="intro">{{ .intro }}</p>
         <dl class="network__figures">
-          {{- range where hugo.Data.figures "id" "range" }}
-          <div><dt>{{ .value }}</dt><dd>{{ index .label $lang }}</dd></div>
+          {{- range .figures }}
+          {{- $label := .label }}
+          {{- range where hugo.Data.figures "id" .id }}
+          <div><dt>{{ .value }}</dt><dd>{{ $label }}</dd></div>
+          {{- end }}
           {{- end }}
         </dl>
         <p class="network__also"><span>{{ .also }}</span>
@@ -90,13 +93,13 @@
           {{- end }}
         </p>
         {{- with $deployments }}
-        <a class="btn btn--outline btn--go" href="{{ .RelPermalink }}">{{ i18n "seeDeployments" }}</a>
+        <a class="btn btn--outline btn--go" href="{{ .RelPermalink }}">{{ $.Params.network.cta }}</a>
         {{- end }}
       </div>
     </div>
     {{- with $deployments }}
     <div class="container">
-      <h3 class="logo-strip__title">{{ .Params.partners.title }}</h3>
+      <h3 class="logo-strip__title">{{ $.Params.network.partners }}</h3>
       <div class="logo-strip">
         {{- range hugo.Data.partners }}
         <a href="{{ .url }}" target="_blank" rel="noopener"><img src="{{ .logo | relURL }}" alt="{{ .name }}" loading="lazy"><span class="visually-hidden"> {{ i18n "newTab" }}</span></a>
