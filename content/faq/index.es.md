@@ -44,7 +44,7 @@ groups:
 - title: "Apertura y continuidad"
   items:
   - q: "¿Por qué código abierto, y qué cambia para un servicio?"
-    a: "El código de las estaciones y de la plataforma, nuestro conjunto de datos y nuestra documentación tienen licencia libre Apache 2.0. Nuestros modelos de detección también son libres, con licencia AGPL-3.0. Sin coste de licencia: un servicio paga el hardware y su mantenimiento, nunca el uso del software. No depende de ningún proveedor: cualquier servicio, entidad local o investigador puede reutilizar, verificar y mejorar la herramienta. Y si Pyronear se detuviera, todo seguiría siendo público."
+    a: "El código de las estaciones y de la plataforma, nuestro conjunto de datos y nuestra documentación tienen licencia libre Apache 2.0. Nuestros modelos de detección también son libres, con licencia AGPL-3.0. Sin licencia que pagar: el coste cubre el hardware y el servicio (instalación, mantenimiento, alojamiento). No depende de ningún proveedor: cualquier servicio, entidad local o investigador puede reutilizar, verificar y mejorar la herramienta. Y si Pyronear se detuviera, todo seguiría siendo público."
     page: /open-approach
     link: "Nuestro enfoque abierto"
   - q: "¿Dónde se alojan nuestros datos?"

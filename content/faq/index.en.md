@@ -44,7 +44,7 @@ groups:
 - title: "Openness and continuity"
   items:
   - q: "Why open source, and what difference does it make to a fire service?"
-    a: "The station and platform code, our dataset and our documentation are under the free Apache 2.0 licence. Our detection models are free too, under the AGPL-3.0 licence. No licence fees: a service pays for the hardware and its maintenance, never for using the software. You depend on no supplier: any service, local authority or researcher can reuse, check and improve the tool. And if Pyronear stopped, all of it would stay public."
+    a: "The station and platform code, our dataset and our documentation are under the free Apache 2.0 licence. Our detection models are free too, under the AGPL-3.0 licence. No licence fee: the cost covers the hardware and the service (installation, maintenance, hosting). You depend on no supplier: any service, local authority or researcher can reuse, check and improve the tool. And if Pyronear stopped, all of it would stay public."
     page: /open-approach
     link: "Our open approach"
   - q: "Where is our data hosted?"

@@ -44,7 +44,7 @@ groups:
 - title: "Obertura i continuïtat"
   items:
   - q: "Per què codi obert, i què canvia per a un servei?"
-    a: "El codi de les estacions i de la plataforma, el nostre conjunt de dades i la nostra documentació tenen llicència lliure Apache 2.0. Els nostres models de detecció també són lliures, amb llicència AGPL-3.0. Sense cost de llicència: un servei paga el maquinari i el seu manteniment, mai l'ús del programari. No depeneu de cap proveïdor: qualsevol servei, ens local o investigador pot reutilitzar, verificar i millorar l'eina. I si Pyronear s'aturés, tot continuaria sent públic."
+    a: "El codi de les estacions i de la plataforma, el nostre conjunt de dades i la nostra documentació tenen llicència lliure Apache 2.0. Els nostres models de detecció també són lliures, amb llicència AGPL-3.0. Cap llicència a pagar: el cost cobreix el maquinari i el servei (instal·lació, manteniment, allotjament). No depeneu de cap proveïdor: qualsevol servei, ens local o investigador pot reutilitzar, verificar i millorar l'eina. I si Pyronear s'aturés, tot continuaria sent públic."
     page: /open-approach
     link: "El nostre enfocament obert"
   - q: "On s'allotgen les nostres dades?"

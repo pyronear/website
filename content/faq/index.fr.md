@@ -44,7 +44,7 @@ groups:
 - title: "Ouverture et pérennité"
   items:
   - q: "Pourquoi l'open source, et qu'est-ce que cela change pour un service ?"
-    a: "Le code des stations et de la plateforme, notre jeu de données et notre documentation sont sous licence libre Apache 2.0. Nos modèles de détection sont libres eux aussi, sous licence AGPL-3.0. Aucun frais de licence : un service paie le matériel et sa maintenance, jamais l'usage du logiciel. Vous ne dépendez d'aucun fournisseur : tout service, collectivité ou chercheur peut réutiliser, vérifier et faire évoluer l'outil. Et si Pyronear s'arrêtait, tout cela resterait public."
+    a: "Le code des stations et de la plateforme, notre jeu de données et notre documentation sont sous licence libre Apache 2.0. Nos modèles de détection sont libres eux aussi, sous licence AGPL-3.0. Aucune licence à payer : le coût porte sur le matériel et le service (installation, maintenance, hébergement). Vous ne dépendez d'aucun fournisseur : tout service, collectivité ou chercheur peut réutiliser, vérifier et faire évoluer l'outil. Et si Pyronear s'arrêtait, tout cela resterait public."
     page: /open-approach
     link: "Notre démarche ouverte"
   - q: "Où sont hébergées nos données ?"
