@@ -1,44 +1,58 @@
 ---
 title: Enfocament obert
 slug: enfocament-obert
-description: "Codi, models, dades i maquinari oberts: una eina que podeu verificar, reutilitzar i conservar, sense dependre d'un proveïdor."
+description: "Codi, models, dades i maquinari oberts: una tecnologia construïda col·lectivament, al servei de tots els territoris."
 ---
 
-## El que l'obertura canvia per a vosaltres
+## Què aporta l’obertura
 
-- **Cap dependència d'un proveïdor**: el codi té llicència lliure (Apache 2.0), sense cost de llicència. El podeu fer servir i modificar lliurement.
-- **Una eina verificable**: el vostre departament d'informàtica, o qualsevol expert que trieu, pot examinar el codi, els models i el maquinari.
-- **Continuïtat**: si Pyronear s'aturés, tot continuaria sent públic i utilitzable.
-- **Les vostres dades a França**: la plataforma d'alertes i les imatges s'allotgen en núvols francesos. També podem desplegar a la infraestructura del vostre servei.
+- **Autonomia:** pots utilitzar, adaptar i millorar la solució sense dependre d’un únic proveïdor.
+- **Transparència:** el teu departament d’informàtica o els experts que triïs poden examinar el codi, els models i el maquinari.
+- **Continuïtat:** l’accés als recursos permet que altres actors mantinguin i continuïn desenvolupant la solució.
+- **Benefici compartit:** les millores que comparteix un territori beneficien tots els usuaris.
 
-A Xile, això és el que permet al CENIA, el centre nacional d'intel·ligència artificial, ser autònom: transferència de coneixements i, després, formació en el muntatge de les estacions i en el desplegament del sistema. Hem publicat junts els nostres treballs de recerca ([llegir l'article](https://www.mdpi.com/2079-9292/15/12/2652)).
+## Un comú digital
+
+Pyronear és un comú digital: més enllà del codi obert, el nostre enfocament es basa en una comunitat de col·laboradors i una governança col·lectiva.
+
+Igual que a OpenStreetMap, cada contribució enriqueix un recurs compartit en benefici de tots els territoris.
+
+Pyronear figura entre els [comuns digitals utilitzats en el sector públic francès i identificats per la DINUM](https://code.gouv.fr/fr/communs/).
+
+Per saber-ne més: [l’enfocament dels comuns geogràfics de l’IGN](https://www.ign.fr/institut/la-demarche-geocommuns) i [Les communs numériques, un monde de partage (France Culture)](https://www.radiofrance.fr/franceculture/podcasts/un-monde-connecte/les-communs-numeriques-un-monde-de-partage-1621980) (en francès).
 
 ## Què és obert
 
-- **El codi**: el programari de les estacions, la plataforma d'alertes i les eines. [Veure a GitHub](https://github.com/pyronear)
-- **Els models d'IA**: els nostres models de detecció. [Veure a Hugging Face](https://huggingface.co/pyronear)
-- **Les dades**: un conjunt de dades d'imatges de càmeres anotades pels nostres voluntaris, en dades obertes (Apache 2.0). Més de 15 000 descàrregues. [Veure el conjunt de dades](https://huggingface.co/datasets/pyronear/pyro-sdis)
-- **El maquinari**: la llista de components i la configuració de les estacions, perquè qualsevol les pugui muntar. [Veure a GitHub](https://github.com/pyronear)
-- **La recerca**: els nostres treballs es fan amb socis i es publiquen. [Més informació](#recerca)
+- **El codi:** el programari de les estacions, la plataforma d’alertes i les eines es publiquen sota la llicència lliure Apache 2.0. [GitHub](https://github.com/pyronear)
+- **Els models d’IA:** els nostres models de detecció estan disponibles públicament. [Hugging Face](https://huggingface.co/pyronear)
+- **Les dades:** un conjunt d’imatges anotades per la nostra comunitat i compartides com a dades obertes sota la llicència Apache 2.0. [Conjunt de dades](https://huggingface.co/datasets/pyronear/pyro-sdis)
+- **El maquinari:** la llista de components i la configuració de les nostres estacions són públiques. [GitHub](https://github.com/pyronear)
+- **La recerca:** els nostres mètodes i treballs científics es comparteixen amb la comunitat.
 
-Per saber-ne més, aquest enfocament s'acosta a la noció de [comú digital](https://www.ign.fr/institut/la-demarche-geocommuns) (en francès), impulsada a França per organismes públics com l'IGN, l'institut geogràfic nacional.
+## Comparteix les teves imatges
 
-## Compartir les vostres imatges
+Els serveis de bombers que decideixen compartir les seves imatges contribueixen a millorar la detecció a tots els territoris.
 
-Compartir les imatges és decisió de cada servei. Les imatges compartides i anotades s'afegeixen al conjunt de dades obert i milloren la detecció a tots els territoris.
+Juntament amb la DINUM, hem documentat el marc jurídic i les modalitats per compartir aquestes imatges a França.
 
-Des d'un punt alt, les càmeres miren el bosc de lluny: a aquesta distància, les imatges no permeten identificar ni persones ni matrícules.
+[Consulta el nostre resum i les preguntes freqüents per als serveis francesos de bombers i rescat (SDIS)](https://pyronear.notion.site/Notes-de-synth-se-FAQ-du-webinaire-open-data-DINUM-SDIS-MSP-18c425b63668806cb5dbc7a35d7452b4) (en francès).
 
-A França, el marc jurídic afavoreix l'obertura d'aquestes dades. El vam identificar amb la DINUM, l'agència digital del Govern francès: el nostre [resum del webinari de dades obertes organitzat amb la DINUM per als bombers](https://pyronear.notion.site/Notes-de-synth-se-FAQ-du-webinaire-open-data-DINUM-SDIS-MSP-18c425b63668806cb5dbc7a35d7452b4) explica com fer-ho (en francès).
+## Una recerca oberta i col·laborativa
 
-## Una recerca oberta {#recerca}
+Compartim els nostres coneixements i avenços científics per accelerar col·lectivament el desenvolupament de la detecció precoç d’incendis forestals.
 
-Fem els nostres treballs en ciència oberta, amb els nostres socis, perquè mètodes i avenços beneficiïn tothom. [EarthToolsMaker](https://www.earthtoolsmaker.org/) explica en detall com hem millorat els nostres models (en anglès):
+**A Xile**, la nostra col·laboració amb el CENIA, el Centre Nacional d’Intel·ligència Artificial, té com a objectiu que els equips locals puguin muntar les estacions i desplegar la solució de manera autònoma. També hem publicat treballs científics conjuntament.
 
-- [Smoke Is a Behavior: Inside Pyronear's Temporal Wildfire Detection Model](https://www.earthtoolsmaker.org/posts/smoke-is-a-behavior/)
+[Consulta la publicació](https://www.mdpi.com/2079-9292/15/12/2652)
+
+El nostre soci EarthToolsMaker també documenta les millores introduïdes en els nostres models (en anglès):
+
+- [Smoke Is a Behavior: Inside Pyronear’s Temporal Wildfire Detection Model](https://www.earthtoolsmaker.org/posts/smoke-is-a-behavior/)
 - [Racing Models, Not Opinions: How We Ran Wildfire ML R&D for Pyronear](https://www.earthtoolsmaker.org/posts/racing-models-not-opinions/)
-- [Protecting the Forest: Building an early forest fire detector](https://www.earthtoolsmaker.org/posts/protecting-the-forest-early-forest-fire-detector/)
+- [Protecting the Forest: Building an Early Forest Fire Detector](https://www.earthtoolsmaker.org/posts/protecting-the-forest-early-forest-fire-detector/)
 
-## Parlem-ne
+## Participar
 
-El vostre departament d'informàtica vol examinar el codi o el maquinari? Voleu compartir imatges o desplegar a la vostra pròpia infraestructura? [Escriviu-nos](../#contact-form). Per a altres maneres de contribuir, vegeu [Actua amb nosaltres]({{< relref "/support" >}}).
+Vols utilitzar la solució, compartir dades o contribuir al seu desenvolupament?
+
+[Contacta’ns](/es-ct/#contact-form) · [Actua amb nosaltres](/es-ct/actua-amb-nosaltres/)

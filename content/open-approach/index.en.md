@@ -1,44 +1,58 @@
 ---
 title: Open approach
 slug: open-approach
-description: "Open code, models, data and hardware: a tool you can check, reuse and keep, without depending on a supplier."
+description: "Open code, models, data and hardware: technology built collectively for the benefit of all communities."
 ---
 
 ## What openness means for you
 
-- **No dependence on a supplier**: the code is under a free licence (Apache 2.0), with no licence fee. You can use it and change it freely.
-- **A tool you can check**: your IT department, or any expert you choose, can examine the code, the models and the hardware.
-- **Continuity**: if Pyronear stopped, everything would stay public and usable.
-- **Your data in France**: the alert platform and the images are hosted on French clouds. We can also deploy on your own service's infrastructure.
+- **Autonomy:** you can use, adapt and improve the solution without depending on a single vendor.
+- **Transparency:** your IT department or experts of your choice can examine the code, models and hardware.
+- **Continuity:** access to these resources allows others to maintain and further develop the solution.
+- **Shared benefits:** improvements shared by one community benefit all users.
 
-In Chile, this is what lets CENIA, the national centre for artificial intelligence, become autonomous: knowledge transfer, then training in assembling the stations and deploying the system. We published our research together ([read the paper](https://www.mdpi.com/2079-9292/15/12/2652)).
+## A digital commons
+
+Pyronear is a digital commons: beyond open-source software, our approach relies on a community of contributors and collective governance.
+
+Much like OpenStreetMap, every contribution enriches a shared resource for the benefit of all communities.
+
+Pyronear is listed by DINUM among the [digital commons used in the French public sector](https://code.gouv.fr/fr/communs/).
+
+Further reading: [IGN's geocommons approach](https://www.ign.fr/institut/la-demarche-geocommuns) and [Les communs numériques, un monde de partage (France Culture)](https://www.radiofrance.fr/franceculture/podcasts/un-monde-connecte/les-communs-numeriques-un-monde-de-partage-1621980) (in French).
 
 ## What is open
 
-- **The code**: the station software, the alert platform and the tools. [See on GitHub](https://github.com/pyronear)
-- **The AI models**: our detection models. [See on Hugging Face](https://huggingface.co/pyronear)
-- **The data**: a dataset of camera images annotated by our volunteers, as open data (Apache 2.0). More than 15,000 downloads. [See the dataset](https://huggingface.co/datasets/pyronear/pyro-sdis)
-- **The hardware**: the list of components and the configuration of the stations, so that anyone can assemble them. [See on GitHub](https://github.com/pyronear)
-- **The research**: our work is done with partners and published. [Learn more](#research)
+- **Code:** station software, alert platform and tools released under the Apache 2.0 open-source licence. [GitHub](https://github.com/pyronear)
+- **AI models:** our detection models are publicly available. [Hugging Face](https://huggingface.co/pyronear)
+- **Data:** a dataset of images annotated by our community and shared as open data under the Apache 2.0 licence. [Dataset](https://huggingface.co/datasets/pyronear/pyro-sdis)
+- **Hardware:** our stations' component lists and configurations are publicly available. [GitHub](https://github.com/pyronear)
+- **Research:** our scientific methods and findings are shared with the community.
 
-To go further, this approach is in line with the idea of a [digital common](https://www.ign.fr/institut/la-demarche-geocommuns) (in French), promoted in France by public bodies such as IGN, the national mapping agency.
+## Share your images
 
-## Sharing your images
+Fire services that choose to share their images help improve detection for all communities.
 
-Sharing images is each service's choice. Shared and annotated images join the open dataset and improve detection for every area.
+Together with DINUM, we have documented the legal framework and practical steps for sharing these images in France.
 
-From a high point, the cameras look at the forest far away: at that distance, the images identify neither people nor number plates.
+[Read our summary and FAQ for French fire and rescue services (SDIS)](https://pyronear.notion.site/Notes-de-synth-se-FAQ-du-webinaire-open-data-DINUM-SDIS-MSP-18c425b63668806cb5dbc7a35d7452b4) (in French).
 
-In France, the legal framework favours opening up this data. We identified it with DINUM, the French government's digital agency: our [summary of the open data webinar held with DINUM for fire services](https://pyronear.notion.site/Notes-de-synth-se-FAQ-du-webinaire-open-data-DINUM-SDIS-MSP-18c425b63668806cb5dbc7a35d7452b4) explains how to do it (in French).
+## Open, collaborative research
 
-## Open research {#research}
+We share our knowledge and scientific advances to accelerate the development of early wildfire detection together.
 
-We do our work as open science, with our partners, so that methods and progress benefit everyone. [EarthToolsMaker](https://www.earthtoolsmaker.org/) tells in detail how we improved our models:
+**In Chile**, our collaboration with CENIA, the national centre for artificial intelligence, aims to enable local teams to assemble stations and deploy the solution independently. We have also published joint research findings.
 
-- [Smoke Is a Behavior: Inside Pyronear's Temporal Wildfire Detection Model](https://www.earthtoolsmaker.org/posts/smoke-is-a-behavior/)
+[Read the publication](https://www.mdpi.com/2079-9292/15/12/2652)
+
+Our partner EarthToolsMaker also documents the improvements made to our models:
+
+- [Smoke Is a Behavior: Inside Pyronear’s Temporal Wildfire Detection Model](https://www.earthtoolsmaker.org/posts/smoke-is-a-behavior/)
 - [Racing Models, Not Opinions: How We Ran Wildfire ML R&D for Pyronear](https://www.earthtoolsmaker.org/posts/racing-models-not-opinions/)
-- [Protecting the Forest: Building an early forest fire detector](https://www.earthtoolsmaker.org/posts/protecting-the-forest-early-forest-fire-detector/)
+- [Protecting the Forest: Building an Early Forest Fire Detector](https://www.earthtoolsmaker.org/posts/protecting-the-forest-early-forest-fire-detector/)
 
-## Let's talk
+## Take part
 
-Does your IT department want to examine the code or the hardware? Would you like to share images or deploy on your own infrastructure? [Write to us](../#contact-form). For other ways to contribute, see [Get involved]({{< relref "/support" >}}).
+Would you like to use the solution, share data or contribute to its development?
+
+[Contact us](/en/#contact-form) · [Get involved](/en/get-involved/)
