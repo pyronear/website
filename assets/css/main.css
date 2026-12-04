@@ -2160,14 +2160,6 @@ h3 {
   font-size: 0.92rem;
 }
 
-.logo-strip {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1.5rem 2.5rem;
-  margin-top: 2rem;
-}
-
 /* Proof: key figures on the deep forest colour, under a conifer skyline */
 .proof {
   background: var(--deep);
@@ -2207,7 +2199,6 @@ h3 {
   line-height: 1.35;
 }
 
-
 .proof {
   position: relative;
   isolation: isolate;
@@ -2224,6 +2215,39 @@ h3 {
   pointer-events: none;
   -webkit-mask: var(--treeline) repeat-x left bottom / auto 100%;
   mask: var(--treeline) repeat-x left bottom / auto 100%;
+}
+
+/* Two portrait photos from install days, the second set lower */
+.snapshots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-s);
+  margin: 0;
+}
+
+.snapshots img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 7 / 9;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.snapshots img + img {
+  margin-top: var(--space-xl);
+}
+
+.snapshots figcaption {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+
+.logo-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 2.5rem;
+  margin-top: 2rem;
 }
 
 /* About opens straight onto the story: no treeline, the story's own edge rises into the opening */
@@ -2557,33 +2581,6 @@ h3 {
   color: rgb(255 255 255 / 64%);
   font-size: 0.85rem;
 }
-
-/* Two portrait photos from install days, the second set lower */
-.snapshots {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-s);
-  margin: 0;
-}
-
-.snapshots img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 7 / 9;
-  object-fit: cover;
-  border-radius: var(--radius);
-}
-
-.snapshots img + img {
-  margin-top: var(--space-xl);
-}
-
-.snapshots figcaption {
-  grid-column: 1 / -1;
-  margin-top: 0;
-}
-
-/* Home: where the cameras watch */
 
 /* Fixed boxes so logos without intrinsic size (some SVGs) still show */
 .logo-strip a {
