@@ -82,9 +82,7 @@ alert:
 
 Test our detection model in your browser: give it a video or a sequence of camera images, or failing that a single image, and watch it spot the smoke.
 
-{{< compare before="model-input.jpg" beforeCaption="Camera image" after="model-output.jpg" afterCaption="Detection" >}}
-
-{{< hf-space "pyronear/Pyronear-Wildfire-Detection" "https://pyronear-pyronear-wildfire-detection.hf.space" >}}
+{{< hf-space space="pyronear/Pyronear-Wildfire-Detection" src="https://pyronear-pyronear-wildfire-detection.hf.space" image="model-input.jpg" camera="Nemours camera" label="Smoke" box="33.3 37.4 6.4 15.9" caption="A real frame from the Nemours camera, in the Fontainebleau forest: the model spots a small smoke on the horizon, about 2.5 minutes after it appears." >}}
 
 ## An open approach
 

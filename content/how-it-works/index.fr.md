@@ -82,9 +82,7 @@ alert:
 
 Testez notre modèle de détection dans votre navigateur : donnez-lui une vidéo ou une séquence d'images de caméra, ou à défaut une simple image, et regardez-le repérer les fumées.
 
-{{< compare before="model-input.jpg" beforeCaption="Image de la caméra" after="model-output.jpg" afterCaption="Détection" >}}
-
-{{< hf-space "pyronear/Pyronear-Wildfire-Detection" "https://pyronear-pyronear-wildfire-detection.hf.space" >}}
+{{< hf-space space="pyronear/Pyronear-Wildfire-Detection" src="https://pyronear-pyronear-wildfire-detection.hf.space" image="model-input.jpg" camera="Caméra de Nemours" label="Fumée" box="33.3 37.4 6.4 15.9" caption="Image réelle de la caméra de Nemours, en forêt de Fontainebleau : le modèle repère une petite fumée à l'horizon, environ 2 min 30 après son apparition." >}}
 
 ## Une démarche ouverte
 

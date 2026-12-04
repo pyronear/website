@@ -2581,49 +2581,14 @@ h3 {
   aspect-ratio: 2 / 1;
 }
 
-.compare {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-s);
-  margin: var(--space-l) 0;
-}
-
-.compare figure {
-  position: relative;
-  margin: 0;
-}
-
-.prose .compare img {
-  width: 100%;
-  height: auto;
-  margin: 0;
-}
-
-.compare figcaption {
-  position: absolute;
-  bottom: 0.75rem;
-  left: 0.75rem;
-  padding: 0.25rem 0.65rem;
-  border-radius: 4px;
-  background: rgb(16 42 36 / 70%);
-  color: #fff;
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
-.compare figure:last-child figcaption {
-  background: var(--amber);
-  color: var(--ink);
-}
-
-@media (max-width: 560px) {
-  .compare {
-    grid-template-columns: 1fr;
-  }
+/* The camera frame is the button: the demo loads in its place. The HUD is the one of the opening feed (.feed__box, .feed__hud) */
+.demo {
+  margin-top: var(--space-l);
 }
 
 .demo summary {
   list-style: none;
+  cursor: pointer;
 }
 
 .demo summary::-webkit-details-marker {
@@ -2631,7 +2596,106 @@ h3 {
 }
 
 .demo[open] summary {
-  margin-bottom: 1rem;
+  display: none;
+}
+
+.demo__poster {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--deep);
+  box-shadow: 0 30px 60px -34px rgb(14 46 42 / 55%);
+  color: #fff;
+  font-size: 0.8rem;
+}
+
+/* A shade over the forest, so the button reads */
+.demo__poster::after {
+  content: "";
+  grid-area: 1 / 1;
+  background: linear-gradient(transparent 50%, rgb(6 46 44 / 60%));
+}
+
+/* On hover the camera closes in on the smoke */
+.prose .demo__poster img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 0;
+  transform-origin: calc((var(--x) + var(--w) / 2) * 1%) calc((var(--y) + var(--h) / 2) * 1%);
+  transition: scale 0.8s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.demo summary:hover img {
+  scale: 1.04;
+}
+
+/* The detection locks on: corner brackets, and a ring that keeps pulsing out */
+.demo .feed__box {
+  z-index: 1;
+  border-color: rgb(251 180 0 / 45%);
+  background:
+    linear-gradient(var(--amber), var(--amber)) top left / 9px 2px,
+    linear-gradient(var(--amber), var(--amber)) top left / 2px 9px,
+    linear-gradient(var(--amber), var(--amber)) top right / 9px 2px,
+    linear-gradient(var(--amber), var(--amber)) top right / 2px 9px,
+    linear-gradient(var(--amber), var(--amber)) bottom left / 9px 2px,
+    linear-gradient(var(--amber), var(--amber)) bottom left / 2px 9px,
+    linear-gradient(var(--amber), var(--amber)) bottom right / 9px 2px,
+    linear-gradient(var(--amber), var(--amber)) bottom right / 2px 9px,
+    rgb(251 180 0 / 12%);
+  background-repeat: no-repeat;
+  animation: lock 2.4s ease-out infinite;
+}
+
+@keyframes lock {
+  0% {
+    box-shadow: 0 0 0 0 rgb(251 180 0 / 55%);
+  }
+
+  70%,
+  100% {
+    box-shadow: 0 0 0 14px rgb(251 180 0 / 0%);
+  }
+}
+
+.demo .feed__hud {
+  z-index: 1;
+}
+
+.demo__poster .btn {
+  grid-area: 1 / 1;
+  z-index: 1;
+  place-self: end center;
+  margin-bottom: 7%;
+  box-shadow: 0 10px 30px rgb(10 36 32 / 45%);
+}
+
+.demo summary:hover .btn {
+  background: #f2ad00;
+  border-color: #f2ad00;
+}
+
+.demo summary:hover .btn::after {
+  transform: translateX(3px);
+}
+
+.demo summary:focus-visible {
+  outline: none;
+}
+
+.demo summary:focus-visible .demo__poster {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.demo__caption {
+  display: block;
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
 .prose .demo__frame {
@@ -2641,7 +2705,22 @@ h3 {
 }
 
 .demo__link {
-  font-size: 0.9rem;
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 560px) {
+  .demo__poster .btn {
+    --btn-h: 2.5rem;
+    margin-bottom: 5%;
+    font-size: 0.95rem;
+  }
+
+  /* Beside the box, clear of the button */
+  .demo .feed__box span {
+    top: 50%;
+    left: calc(100% + 6px);
+    transform: translateY(-50%);
+  }
 }
 
 .more {

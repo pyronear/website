@@ -82,9 +82,7 @@ alert:
 
 Prueba nuestro modelo de detección en tu navegador: dale un vídeo o una secuencia de imágenes de cámara, o en su defecto una sola imagen, y mira cómo detecta el humo.
 
-{{< compare before="model-input.jpg" beforeCaption="Imagen de la cámara" after="model-output.jpg" afterCaption="Detección" >}}
-
-{{< hf-space "pyronear/Pyronear-Wildfire-Detection" "https://pyronear-pyronear-wildfire-detection.hf.space" >}}
+{{< hf-space space="pyronear/Pyronear-Wildfire-Detection" src="https://pyronear-pyronear-wildfire-detection.hf.space" image="model-input.jpg" camera="Cámara de Nemours" label="Humo" box="33.3 37.4 6.4 15.9" caption="Imagen real de la cámara de Nemours, en el bosque de Fontainebleau: el modelo detecta un pequeño humo en el horizonte, unos 2 min 30 después de su aparición." >}}
 
 ## Un enfoque abierto
 

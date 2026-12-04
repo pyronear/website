@@ -53,7 +53,7 @@ Languages: French (default, served at `/`), English (`/en/`), Spanish (`/es/`) a
 - Put photos in the page folder (for example `content/how-it-works/`) and reference them by file name: `![Alt text](photo.jpg)`. They are converted to WebP at several sizes. Strip location metadata (GPS) before adding a photo.
 - `{{< gallery >}} ... {{< /gallery >}}` shows the images inside as a grid.
 - `{{< youtube id="VIDEO_ID" title="..." loading="lazy" >}}` embeds a video from youtube-nocookie.com.
-- `{{< hf-space "owner/name" "https://owner-name.hf.space" >}}` embeds a Hugging Face demo that only loads when opened.
+- `{{< hf-space space="owner/name" src="https://owner-name.hf.space" image="frame.jpg" camera="…" label="…" box="left top width height" caption="…" >}}` shows a camera frame with the detection drawn over it (box in percent of the image); clicking it loads the Hugging Face demo in its place.
 
 ### Deployment map
 

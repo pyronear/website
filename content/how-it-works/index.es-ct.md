@@ -82,9 +82,7 @@ alert:
 
 Prova el nostre model de detecció al navegador: dona-li un vídeo o una seqüència d'imatges de càmera, o si no una sola imatge, i mira com detecta el fum.
 
-{{< compare before="model-input.jpg" beforeCaption="Imatge de la càmera" after="model-output.jpg" afterCaption="Detecció" >}}
-
-{{< hf-space "pyronear/Pyronear-Wildfire-Detection" "https://pyronear-pyronear-wildfire-detection.hf.space" >}}
+{{< hf-space space="pyronear/Pyronear-Wildfire-Detection" src="https://pyronear-pyronear-wildfire-detection.hf.space" image="model-input.jpg" camera="Càmera de Nemours" label="Fum" box="33.3 37.4 6.4 15.9" caption="Imatge real de la càmera de Nemours, al bosc de Fontainebleau: el model detecta un petit fum a l'horitzó, uns 2 min 30 després que aparegui." >}}
 
 ## Un enfocament obert
 
