@@ -108,14 +108,16 @@ Cloudflare Workers Builds connects `pyronear/website` to `pyronear-website` in t
 
 | Git branch | Result | Deploy command |
 | --- | --- | --- |
-| `main` | Deploy the website at `https://pyronear.org/` | `npx --yes wrangler@4.157.0 deploy` |
-| All other branches | Update a separate Preview; Cloudflare adds its URL to the pull request | `npx --yes wrangler@4.157.0 preview` |
+| `main` | Deploy the website at `https://pyronear.org/` | `npx --yes --prefer-online 'wrangler@^4.157.0' deploy` |
+| All other branches | Update a separate Preview; Cloudflare adds its URL to the pull request | `npx --yes --prefer-online 'wrangler@^4.157.0' preview` |
 
-The website's Production and Previews Base build settings use the repository root, `HUGO_VERSION=0.166.0`, `NODE_VERSION=22.23.4`, and build command `node --test worker/index.test.mjs && npx --yes wrangler@4.157.0 deploy --dry-run --config worker/wrangler.toml && hugo --gc --minify --panicOnWarning`. Enable Previews and include all paths. Previews follow branches pushed to this repository; for a fork pull request, push a reviewed copy of its branch here.
+Wrangler commands ask npm for the latest stable release from `4.157.0` up to `5.0.0` exclusive. `--prefer-online` tells npm to recheck cached registry metadata so builds pick up new releases.
+
+The website's Production and Previews Base build settings use the repository root, `HUGO_VERSION=0.166.0`, `NODE_VERSION=22.23.4`, and build command `node --test worker/index.test.mjs && npx --yes --prefer-online 'wrangler@^4.157.0' deploy --dry-run --config worker/wrangler.toml && hugo --gc --minify --panicOnWarning`. Enable Previews and include all paths. Previews follow branches pushed to this repository; for a fork pull request, push a reviewed copy of its branch here.
 
 The production build also needs `HUGO_PARAMS_FORMACTION` (the contact Worker's HTTPS `/contact` URL) and `HUGO_PARAMS_TURNSTILESITEKEY` (the production widget's public sitekey). Leave these unset in Previews Base: previews show the website with an unavailable contact form and cannot send real mail. Deployment credentials stay in Cloudflare Builds, and mail secrets stay in the contact Worker.
 
-The separate `pyronear-contact` Worker connects to the same repository with production branch `main`, root directory `worker`, build command `node --test index.test.mjs`, deploy command `npx --yes wrangler@4.157.0 deploy`, and Previews disabled. Both Workers deploy on each push to `main`.
+The separate `pyronear-contact` Worker connects to the same repository with production branch `main`, root directory `worker`, build command `node --test index.test.mjs`, deploy command `npx --yes --prefer-online 'wrangler@^4.157.0' deploy`, and Previews disabled. Both Workers deploy on each push to `main`.
 
 The custom domains are declared in `wrangler.toml`: `pyronear.org` is the public address, and `website.pyronear.org` stays attached during the transition. Before changing domains, update `hugo.toml`, the website route, the contact Worker's allowed origins, and the Turnstile widget hostnames. The contact Worker already allows both `website.pyronear.org` and `pyronear.org`.
 
@@ -131,10 +133,10 @@ Mail goes from `forms@pyronear.org` to `inquiries@pyronear.org`, with the visito
 
 ```sh
 node --test index.test.mjs
-npx --yes wrangler@4.157.0 deploy --dry-run
-npx wrangler@4.157.0 login
-npx wrangler@4.157.0 secret put TURNSTILE_SECRET_KEY
-npx wrangler@4.157.0 deploy
+npx --yes --prefer-online 'wrangler@^4.157.0' deploy --dry-run
+npx --prefer-online 'wrangler@^4.157.0' login
+npx --prefer-online 'wrangler@^4.157.0' secret put TURNSTILE_SECRET_KEY
+npx --prefer-online 'wrangler@^4.157.0' deploy
 ```
 
 4. Set the production Cloudflare build variables described above. Store production keys named `*_SECRET_KEY` only as Worker secrets. Keep their values out of website code and Git. Local/preview builds without public form configuration show an unavailable form.
@@ -142,7 +144,7 @@ npx wrangler@4.157.0 deploy
 
 Failed submissions preserve the form and require a fresh CAPTCHA token. Unchanged manual retries reuse the same request ID. A Durable Object coordinates retries and keeps a fingerprint of each accepted message for 24 hours. If Cloudflare accepts an email but the Worker fails before recording acceptance, a retry can send a duplicate. Application logs exclude visitor addresses, messages, IPs and secrets. Tests mock the external services and send no email.
 
-For a manual local test with simulated delivery, use a separate real widget restricted to `127.0.0.1`. Store `TURNSTILE_SECRET_KEY` in the ignored `worker/.dev.vars` file (permissions `600`) with `ALLOWED_ORIGINS="http://127.0.0.1:14137"`. From `worker/`, run `npx wrangler@4.157.0 dev --local --ip 127.0.0.1 --port 14138 --inspector-port 14139`; restart after credential changes. From the repository root, set `HUGO_PARAMS_FORMACTION=http://127.0.0.1:14138/contact` and `HUGO_PARAMS_TURNSTILESITEKEY` to the public sitekey, then run:
+For a manual local test with simulated delivery, use a separate real widget restricted to `127.0.0.1`. Store `TURNSTILE_SECRET_KEY` in the ignored `worker/.dev.vars` file (permissions `600`) with `ALLOWED_ORIGINS="http://127.0.0.1:14137"`. From `worker/`, run `npx --prefer-online 'wrangler@^4.157.0' dev --local --ip 127.0.0.1 --port 14138 --inspector-port 14139`; restart after credential changes. From the repository root, set `HUGO_PARAMS_FORMACTION=http://127.0.0.1:14138/contact` and `HUGO_PARAMS_TURNSTILESITEKEY` to the public sitekey, then run:
 
 ```sh
 hugo server --bind 127.0.0.1 --port 14137 --baseURL http://127.0.0.1:14137 --disableFastRender
