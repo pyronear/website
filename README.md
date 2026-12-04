@@ -25,6 +25,7 @@ hugo --gc --minify
 | Key figures (home and About) | `data/figures.yaml` |
 | Deployments map: shaded departments, regions and countries | `data/deployments.yaml` |
 | Outlines of each country's departments or regions (generated, do not edit by hand) | `data/maps/<country>.json` |
+| Deployments opening (a coverage study on an illustrative terrain, with a real line-of-sight analysis) | `layouts/_partials/coverage.html`; `node scripts/coverage-study.mjs` writes its images in `content/deployments/` and `data/coverage.json` (needs ImageMagick) |
 | Partners | `data/partners.yaml` |
 | Supporters | `data/sponsors.yaml` |
 | News items | `data/news.yaml` |

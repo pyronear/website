@@ -1619,6 +1619,260 @@ h3 {
   }
 }
 
+/* Deployments: the coverage study, a relief map. Point i is kept at 1.2s + i x 1.6s and sweeps for 1.4s; the share of
+   forest in view steps up as each sweep ends. It plays once; the base styles are the end state. */
+/* The card itself */
+.coverage {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: 0 30px 60px -30px rgb(14 46 42 / 45%);
+}
+
+@property --sweep {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 360deg;
+}
+
+.coverage {
+  background: var(--paper);
+}
+
+.coverage__seen img,
+.coverage__sweep,
+.coverage__site.is-kept {
+  --kept-at: calc(1.2s + var(--i) * 1.6s);
+  --seen-at: calc(2.6s + var(--i) * 1.6s);
+}
+
+.coverage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.coverage__seen img {
+  position: absolute;
+  inset: 0;
+  -webkit-mask: conic-gradient(from 0deg at var(--x) var(--y), #000 var(--sweep), #0000 0);
+  mask: conic-gradient(from 0deg at var(--x) var(--y), #000 var(--sweep), #0000 0);
+  animation: coverage-sweep 1.4s var(--kept-at) cubic-bezier(0.45, 0, 0.55, 1) backwards;
+}
+
+@keyframes coverage-sweep {
+  from {
+    --sweep: 0deg;
+  }
+}
+
+.coverage svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.coverage__sweep {
+  stroke: var(--teal);
+  stroke-width: 1;
+  opacity: 0;
+  transform-box: view-box;
+  animation: coverage-radius 1.4s var(--kept-at) cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+@keyframes coverage-radius {
+  0% {
+    opacity: 0.7;
+    transform: none;
+  }
+
+  85% {
+    opacity: 0.7;
+  }
+
+  100% {
+    opacity: 0;
+    transform: rotate(360deg);
+  }
+}
+
+.coverage__site {
+  fill: var(--paper);
+  stroke: var(--teal);
+  stroke-width: 1.5;
+  opacity: 0.45;
+  animation: coverage-candidate 6.2s calc(0.2s + var(--n) * 0.08s) backwards;
+}
+
+@keyframes coverage-candidate {
+  0% {
+    opacity: 0;
+  }
+
+  5%,
+  92% {
+    opacity: 1;
+  }
+}
+
+.coverage__site.is-kept {
+  opacity: 1;
+  animation: fade-in 0.4s calc(0.2s + var(--n) * 0.08s) backwards;
+}
+
+.coverage__site.is-kept circle {
+  fill: var(--amber);
+  stroke: var(--teal);
+  stroke-width: 2;
+  animation: coverage-pick var(--kept-at) step-end backwards;
+}
+
+@keyframes coverage-pick {
+  from {
+    fill: var(--paper);
+    stroke-width: 1.5;
+    r: 4.5;
+  }
+}
+
+.coverage svg text {
+  fill: var(--ink);
+  font: 600 13px var(--sans);
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.coverage__site.is-kept text {
+  animation: fade-in 0.4s var(--seen-at) backwards;
+}
+
+.coverage__scale path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.coverage__scale text {
+  font-weight: 500;
+  font-size: 12px;
+  text-anchor: middle;
+}
+
+.coverage__readout {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgb(249 247 239 / 92%);
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.coverage__readout p {
+  margin: 0;
+}
+
+.coverage__readout p:first-child {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.coverage__readout .coverage__pct {
+  display: grid;
+  margin: 0.2rem 0 0.1rem;
+  color: var(--teal);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.coverage__pct span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  animation: coverage-show 1.6s calc(1s + var(--j) * 1.6s);
+}
+
+.coverage__pct span:first-child {
+  animation-delay: 0s;
+  animation-duration: 2.6s;
+}
+
+.coverage__pct span:last-child {
+  opacity: 1;
+  animation: coverage-hide calc(1s + var(--j) * 1.6s);
+}
+
+@keyframes coverage-show {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes coverage-hide {
+  from,
+  to {
+    opacity: 0;
+  }
+}
+
+.coverage__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.coverage__legend i {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 2px;
+}
+
+.coverage__legend .is-candidate,
+.coverage__legend .is-kept {
+  border: 1.5px solid var(--teal);
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.coverage__legend .is-kept {
+  border-width: 2px;
+  background: var(--amber);
+}
+
+.coverage__legend .is-seen {
+  background: #f4c552;
+}
+
+.coverage__legend .is-hidden {
+  background: #c6d6b4;
+}
+
+@media (max-width: 600px) {
+  .coverage__readout {
+    top: 0.5rem;
+    left: 0.5rem;
+    padding: 0.35rem 0.6rem;
+    font-size: 0.75rem;
+  }
+
+  .coverage__readout p:first-child {
+    display: none;
+  }
+
+  .coverage__readout .coverage__pct {
+    margin-top: 0;
+    font-size: 1.25rem;
+  }
+}
+
 /* Deployments page: the blocks of the cobuilt, install and service shortcodes */
 
 /* The steps of a deployment, in order, joined by a dashed line; the last one is the outcome, in amber */

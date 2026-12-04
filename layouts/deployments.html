@@ -1,7 +1,7 @@
 {{ define "main" }}
   {{- $lang := site.Language.Lang -}}
   {{- $js := resources.Get "js/deploy-map.js" | minify | fingerprint -}}
-  {{ partial "page-header.html" . }}
+  {{ partial "page-hero.html" (dict "title" .Title "lead" .Description "visual" (partial "coverage.html" .)) }}
   <section class="section">
     <div class="container prose prose--wide">{{ .Content }}</div>
   </section>
