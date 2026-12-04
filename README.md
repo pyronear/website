@@ -19,7 +19,7 @@ hugo --gc --minify
 
 | What | File |
 | --- | --- |
-| Home page copy (hero, intro, contact form, footer) | `content/_index.<lang>.md` |
+| Home page copy (hero, intro, contact form) | `content/_index.<lang>.md` |
 | Other pages (About, How it works, Deployments, Support us, News) | `content/<page>/index.<lang>.md` |
 | Buttons, form labels, short UI text | `i18n/<lang>.yaml` (`i18n/ca.yaml` for Catalan) |
 | Key figures (home and About) | `data/figures.yaml` |
@@ -29,6 +29,7 @@ hugo --gc --minify
 | Supporters | `data/sponsors.yaml` |
 | News items | `data/news.yaml` |
 | Site settings, languages, social links | `hugo.toml` |
+| Navigation and footer | `footer` in `hugo.toml` `[params]` sets three groups of pages (each a title key from `i18n/` and page paths): dropdowns in the nav, columns in the footer; its text is in the `footer*` keys of `i18n/<lang>.yaml`, and the social links show as icons on its bottom line |
 | Website / contact Worker settings | `wrangler.toml` / `worker/wrangler.toml` |
 | Templates | `layouts/` |
 | Contact section background (the aerial forest of the former pyronear.org hero, an Unsplash photo) | `assets/img/contact-forest.jpg` |
@@ -36,7 +37,7 @@ hugo --gc --minify
 | Images | `static/img/`; photos used in a page's Markdown go next to it in `content/<page>/` (the hero photo is in `assets/img/`) |
 | Link previews (Open Graph, X/Twitter; one share image for every page, made from the hero photo and the wordmark) | `layouts/_partials/social.html`, `static/img/og.jpg`, `shareImageAlt` in `i18n/` |
 
-Each page's URL is set by `slug` in its front matter. Shared menu order, templates and resource settings live in the `cascade` entries in `hugo.toml` and apply to every translation.
+Each page's URL is set by `slug` in its front matter. Shared templates and resource settings live in the `cascade` entries in `hugo.toml` and apply to every translation.
 
 Languages: French (default, served at `/`), English (`/en/`), Spanish (`/es/`) and Catalan (`/es-ct/`).
 
