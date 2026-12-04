@@ -114,7 +114,7 @@ The commands are defined in `package.json`. Configure Workers Builds to run them
 | `pyronear-website` on other branches | `/` | `pnpm run build` | `pnpm run preview` |
 | `pyronear-contact` on `main` | `worker` | `pnpm --dir .. run contact:test` | `pnpm --dir .. run contact:deploy` |
 
-The Cloudflare build image includes pnpm. The `wrangler` script uses `pnpx` to pick up Wrangler 4 fixes within `>=4.157.0 <5.0.0`.
+The Cloudflare build image includes pnpm. The `wrangler` script uses `pnpx` to pick up Wrangler 4 fixes within `>=4.171.0 <5.0.0`.
 
 Use `NODE_VERSION=22.23.4` for both Workers and `HUGO_VERSION=0.166.0` for the website. Enable Previews and include all paths for the website. Cloudflare adds the Preview URL to the pull request. Previews follow branches pushed to this repository. For a fork pull request, push a reviewed copy of its branch here.
 

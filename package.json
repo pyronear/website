@@ -6,6 +6,6 @@
     "preview": "pnpm run wrangler preview",
     "contact:test": "node --test worker/index.test.mjs",
     "contact:deploy": "pnpm run wrangler --cwd worker deploy",
-    "wrangler": "pnpx 'wrangler@^4.157.0'"
+    "wrangler": "pnpx 'wrangler@^4.171.0'"
   }
 }
