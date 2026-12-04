@@ -2,8 +2,24 @@
 title: Cómo funciona
 slug: como-funciona
 description: Estaciones en puntos altos, una IA sobria y una plataforma de alertas para los bomberos.
-solution:
-  title: "Una solución completa"
+# The opening: four steps played over a camera feed; step 3 (the operator takes the camera by hand) and step 4 (the engines leave)
+feed:
+  steps:
+    - title: "Detectar"
+      text: "La IA de la estación detecta el humo en las imágenes, in situ."
+    - title: "Alertar"
+      text: "Imágenes y posición aproximada llegan a la central."
+    - title: "Verificar"
+      text: "Un operador confirma a distancia, en directo y con zoom."
+    - title: "Intervenir antes"
+      text: "Los medios salen a menudo antes de las primeras llamadas de emergencia."
+  manual: "Control manual"
+  dispatch:
+    title: "Incendio confirmado"
+    time: "07:47"
+    label: "Medios movilizados"
+    units: ["Autobomba 1", "Autobomba 2"]
+    status: "En camino"
 station:
   title: "La estación de detección"
   parts:
@@ -53,8 +69,6 @@ alert:
     value: "20 min"
     text: "En abril de 2026, una estación detectó el primer incendio del año en el bosque de Fontainebleau, veinte minutos antes de la primera llamada de emergencia. Una ventaja de tiempo que constatamos con regularidad."
 ---
-
-{{< solution >}}
 
 {{< youtube id="f2z8mvvggI0" title="Minidocumental sobre Pyronear" loading="lazy" >}}
 

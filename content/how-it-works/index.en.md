@@ -2,8 +2,24 @@
 title: How it works
 slug: how-it-works
 description: Stations on high points, frugal AI and an alert platform for firefighters.
-solution:
-  title: "A complete solution"
+# The opening: four steps played over a camera feed; step 3 (the operator takes the camera by hand) and step 4 (the engines leave)
+feed:
+  steps:
+    - title: "Detect"
+      text: "The station's AI spots smoke in the images, on site."
+    - title: "Alert"
+      text: "Images and an approximate position reach the dispatch centre."
+    - title: "Check"
+      text: "An operator confirms remotely, with a live, zoomed view."
+    - title: "Respond earlier"
+      text: "Crews often leave before the first emergency calls."
+  manual: "Manual control"
+  dispatch:
+    title: "Fire confirmed"
+    time: "07:47"
+    label: "Resources dispatched"
+    units: ["Engine 1", "Engine 2"]
+    status: "En route"
 station:
   title: "The detection station"
   parts:
@@ -53,8 +69,6 @@ alert:
     value: "20 min"
     text: "In April 2026, a station spotted the first fire of the year in the Fontainebleau forest, twenty minutes before the first emergency call. A time gain we see regularly."
 ---
-
-{{< solution >}}
 
 {{< youtube id="f2z8mvvggI0" title="Pyronear mini-documentary" loading="lazy" >}}
 
