@@ -948,6 +948,63 @@ h3 {
   background: var(--haze) var(--grain);
 }
 
+/* ---- Section skins: a colour and an edge chosen by what the section says, not by alternation ----
+   paper / haze (cream): explanations, with a gentle swell at the top edge.
+   canopy (sage): "where" and "proof", the land itself: terrain contours and rolling hills.
+   The edge is drawn in the section's own colour and rises over the section above it. */
+.tone-paper { --bg: var(--paper); }
+.tone-haze { --bg: var(--haze); }
+.tone-canopy { --bg: var(--canopy); }
+
+.tone-paper,
+.tone-haze,
+.tone-canopy {
+  --edge: clamp(26px, 4vw, 56px);
+  --edge-mask: var(--ridge-soft);
+  position: relative;
+  isolation: isolate;
+  background: var(--bg) var(--grain);
+}
+
+.tone-canopy {
+  --edge: clamp(36px, 6vw, 80px);
+  --edge-mask: var(--ridge);
+}
+
+/* The edge wears the same grain as the section, or it reads as a flat strip */
+.tone-paper::after,
+.tone-haze::after,
+.tone-canopy::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: var(--edge);
+  background: var(--bg) var(--grain);
+  pointer-events: none;
+  -webkit-mask: var(--edge-mask) repeat-x left bottom / auto 100%;
+  mask: var(--edge-mask) repeat-x left bottom / auto 100%;
+}
+
+/* Contours run up into the edge: the mask is the contour lines, kept inside the edge shape plus the section */
+.tone-canopy::before {
+  content: "";
+  background: var(--teal);
+  opacity: 0.1;
+  position: absolute;
+  inset: calc(var(--edge) * -1) 0 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask: var(--contours) center / cover no-repeat, var(--edge-mask) left top / auto var(--edge) repeat-x,
+    linear-gradient(#000 0 0) left bottom / 100% calc(100% - var(--edge)) no-repeat;
+  -webkit-mask-composite: source-in, source-over;
+  mask: var(--contours) center / cover no-repeat, var(--edge-mask) left top / auto var(--edge) repeat-x,
+    linear-gradient(#000 0 0) left bottom / 100% calc(100% - var(--edge)) no-repeat;
+  mask-composite: intersect, add;
+}
+
 .eyebrow {
   margin: 0 0 var(--space-xs);
   color: var(--amber-ink);
@@ -1060,6 +1117,29 @@ h3 {
     height: 2px;
     background: repeating-linear-gradient(90deg, rgb(5 69 70 / 28%) 0 6px, transparent 6px 12px);
   }
+}
+
+/* Get involved opens straight onto its first path: no treeline, the path's own edge rises into the opening */
+.page-hero:has(+ .path) {
+  padding-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+.page-hero:has(+ .path)::after {
+  content: none;
+}
+
+/* Sponsors: logos in grey until hovered, so no brand colour competes with the page */
+.logo-strip--muted img {
+  filter: grayscale(1);
+  mix-blend-mode: multiply;
+  opacity: 0.7;
+  transition: filter 0.15s, opacity 0.15s;
+}
+
+.logo-strip--muted a:hover img,
+.logo-strip--muted a:focus-visible img {
+  filter: none;
+  opacity: 1;
 }
 
 /* Support: four ways in */
@@ -1431,63 +1511,6 @@ h3 {
     left: var(--ok-x);
     opacity: 0;
   }
-}
-
-/* ---- Section skins: a colour and an edge chosen by what the section says, not by alternation ----
-   paper / haze (cream): explanations, with a gentle swell at the top edge.
-   canopy (sage): "where" and "proof", the land itself: terrain contours and rolling hills.
-   The edge is drawn in the section's own colour and rises over the section above it. */
-.tone-paper { --bg: var(--paper); }
-.tone-haze { --bg: var(--haze); }
-.tone-canopy { --bg: var(--canopy); }
-
-.tone-paper,
-.tone-haze,
-.tone-canopy {
-  --edge: clamp(26px, 4vw, 56px);
-  --edge-mask: var(--ridge-soft);
-  position: relative;
-  isolation: isolate;
-  background: var(--bg) var(--grain);
-}
-
-.tone-canopy {
-  --edge: clamp(36px, 6vw, 80px);
-  --edge-mask: var(--ridge);
-}
-
-/* The edge wears the same grain as the section, or it reads as a flat strip */
-.tone-paper::after,
-.tone-haze::after,
-.tone-canopy::after {
-  content: "";
-  position: absolute;
-  z-index: -2;
-  right: 0;
-  bottom: 100%;
-  left: 0;
-  height: var(--edge);
-  background: var(--bg) var(--grain);
-  pointer-events: none;
-  -webkit-mask: var(--edge-mask) repeat-x left bottom / auto 100%;
-  mask: var(--edge-mask) repeat-x left bottom / auto 100%;
-}
-
-/* Contours run up into the edge: the mask is the contour lines, kept inside the edge shape plus the section */
-.tone-canopy::before {
-  content: "";
-  background: var(--teal);
-  opacity: 0.1;
-  position: absolute;
-  inset: calc(var(--edge) * -1) 0 0;
-  z-index: -1;
-  pointer-events: none;
-  -webkit-mask: var(--contours) center / cover no-repeat, var(--edge-mask) left top / auto var(--edge) repeat-x,
-    linear-gradient(#000 0 0) left bottom / 100% calc(100% - var(--edge)) no-repeat;
-  -webkit-mask-composite: source-in, source-over;
-  mask: var(--contours) center / cover no-repeat, var(--edge-mask) left top / auto var(--edge) repeat-x,
-    linear-gradient(#000 0 0) left bottom / 100% calc(100% - var(--edge)) no-repeat;
-  mask-composite: intersect, add;
 }
 
 /* Collapsible blocks (fold shortcode) */
