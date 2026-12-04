@@ -2108,6 +2108,414 @@ h3 {
   margin-top: 2rem;
 }
 
+/* Proof: key figures on the deep forest colour, under a conifer skyline */
+.proof {
+  background: var(--deep);
+  color: #fff;
+}
+
+.proof__figures {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-block: 0;
+  padding-block: var(--space-l) var(--space-xl);
+}
+
+.proof__figures > div {
+  padding: 0 var(--space-m);
+  border-left: 1px solid rgb(255 255 255 / 16%);
+}
+
+.proof__figures > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.proof__figures dt {
+  font-size: clamp(2.1rem, 3.6vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.proof__figures dd {
+  max-width: 22ch;
+  margin: 0.6rem 0 0;
+  color: rgb(255 255 255 / 70%);
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+
+.proof {
+  position: relative;
+  isolation: isolate;
+}
+
+.proof::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: clamp(46px, 6vw, 84px);
+  background: var(--deep);
+  pointer-events: none;
+  -webkit-mask: var(--treeline) repeat-x left bottom / auto 100%;
+  mask: var(--treeline) repeat-x left bottom / auto 100%;
+}
+
+/* About: the story, the figures, the mission, the values and the community */
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.story__year {
+  margin: 0;
+  color: var(--teal);
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.story__year::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 4px;
+  margin-top: var(--space-s);
+  background: var(--amber);
+}
+
+.story__label {
+  margin: 0 0 var(--space-s);
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.story__idea {
+  margin: 0 0 var(--space-m);
+  color: var(--ink);
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  line-height: 1.35;
+}
+
+.story__choice {
+  max-width: 56ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.mission__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-l);
+  margin: var(--space-xl) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mission__item {
+  padding-top: var(--space-m);
+  border-top: 3px solid var(--teal);
+}
+
+.mission__icon {
+  display: block;
+  margin-bottom: var(--space-s);
+  color: var(--teal);
+}
+
+.mission__icon svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.mission__item h3 {
+  margin: 0 0 var(--space-xs);
+  font-size: 1.6rem;
+}
+
+.mission__item p {
+  margin: 0 0 var(--space-s);
+  color: var(--muted);
+}
+
+.vgroups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xl);
+  margin-top: var(--space-xl);
+}
+
+.vgroup__title {
+  margin: 0;
+  padding-bottom: var(--space-s);
+  border-bottom: 2px solid var(--teal);
+  font-size: 2rem;
+}
+
+.vgroup ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vgroup li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 0 var(--space-s);
+  padding: var(--space-s) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.vgroup li:last-child {
+  border-bottom: 0;
+}
+
+.vgroup__icon {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line);
+  color: var(--teal);
+}
+
+.vgroup__icon svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.vgroup li h4 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.vgroup li p {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.community {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.roles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-s) var(--space-m);
+  margin: var(--space-m) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.roles li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 600;
+}
+
+.roles__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: rgb(5 69 70 / 8%);
+  color: var(--teal);
+}
+
+.roles__icon svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.community__note {
+  margin: 0;
+  color: var(--muted);
+}
+
+.community__legal {
+  margin: var(--space-m) 0 0;
+  padding-top: var(--space-s);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.band__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.proof__figures--six {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+@media (max-width: 1100px) {
+  .proof__figures--six {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: var(--space-m);
+  }
+
+  .proof__figures--six > div:nth-child(3n + 1) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .mission__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .story,
+  .community {
+    grid-template-columns: 1fr;
+    gap: var(--space-l);
+  }
+
+  .vgroups {
+    grid-template-columns: 1fr;
+    gap: var(--space-l);
+  }
+
+  .proof__figures--six {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .proof__figures--six > div:nth-child(3n + 1) {
+    padding-left: var(--space-m);
+    border-left: 1px solid rgb(255 255 255 / 16%);
+  }
+
+  .proof__figures--six > div:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .mission__list,
+  .roles {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* About: a year of commits, one column per week. Cells come in week by week. */
+.activity {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: 0 30px 60px -30px rgb(14 46 42 / 45%);
+  padding: 1rem 1.1rem 1.1rem;
+  background: rgb(6 46 44 / 96%);
+  color: #fff;
+}
+
+.activity__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 0.9rem;
+  font-size: 0.85rem;
+}
+
+.activity__head span:first-child {
+  font-weight: 700;
+}
+
+.activity__head span:last-child {
+  color: rgb(255 255 255 / 64%);
+}
+
+.activity__grid {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.activity__grid rect {
+  animation: fade-in 0.3s calc(0.4s + var(--w) * 0.03s) ease-out backwards;
+}
+
+.activity__grid .l0 { fill: rgb(255 255 255 / 7%); }
+.activity__grid .l1 { fill: rgb(251 180 0 / 25%); }
+.activity__grid .l2 { fill: rgb(251 180 0 / 50%); }
+.activity__grid .l3 { fill: rgb(251 180 0 / 75%); }
+.activity__grid .l4 { fill: var(--amber); }
+
+.activity__figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.1rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgb(255 255 255 / 10%);
+}
+
+.activity__figures dt {
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.activity__figures dd {
+  margin: 0;
+  color: rgb(255 255 255 / 64%);
+  font-size: 0.85rem;
+}
+
+/* Two portrait photos from install days, the second set lower */
+.snapshots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-s);
+  margin: 0;
+}
+
+.snapshots img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 7 / 9;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.snapshots img + img {
+  margin-top: var(--space-xl);
+}
+
+.snapshots figcaption {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+
+/* Home: where the cameras watch */
+
 /* Fixed boxes so logos without intrinsic size (some SVGs) still show */
 .logo-strip a {
   display: block;
