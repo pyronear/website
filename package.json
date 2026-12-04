@@ -1,11 +1,13 @@
 {
   "private": true,
   "scripts": {
-    "build": "pnpm run contact:test && pnpm run contact:deploy --dry-run && hugo --gc --minify --panicOnWarning",
+    "build": "pnpm run contact:test && pnpm run contact:check && hugo --gc --minify --panicOnWarning",
     "deploy": "pnpm run wrangler deploy",
+    "deploy:check": "pnpm run wrangler deploy --dry-run",
     "preview": "pnpm run wrangler preview",
     "contact:test": "node --test worker/index.test.mjs",
     "contact:deploy": "pnpm run wrangler --cwd worker deploy",
-    "wrangler": "pnpx 'wrangler@^4.171.0'"
+    "contact:check": "pnpm run wrangler --cwd worker deploy --dry-run",
+    "wrangler": "pnpx \"wrangler@^4.171.0\""
   }
 }
