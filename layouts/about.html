@@ -7,7 +7,7 @@
 
   {{/* The story: a date, then two beats, set as text rather than as a prose column */}}
   {{- with .Params.story }}
-  <section class="section">
+  <section class="section tone-paper">
     <div class="container story">
       <p class="story__year">{{ .year }}</p>
       <div>
@@ -30,7 +30,7 @@
 
   {{/* The mission: four verbs, each with an icon */}}
   {{- with .Params.mission }}
-  <section class="section">
+  <section class="section tone-paper">
     <div class="container">
       <h2>{{ .title }}</h2>
       <p class="intro">{{ .intro }}</p>
@@ -53,7 +53,7 @@
 
   {{/* The values: nine ruled rows in three themes instead of eight cards */}}
   {{- with .Params.values }}
-  <section class="section section--alt" id="values">
+  <section class="section tone-canopy" id="values">
     <div class="container">
       <h2>{{ .title }}</h2>
       <div class="vgroups">
@@ -78,7 +78,7 @@
 
   {{/* The community: who contributes, and the install days */}}
   {{- with .Params.community }}
-  <section class="section">
+  <section class="section tone-paper">
     <div class="container community">
       <div>
         <h2>{{ .title }}</h2>
