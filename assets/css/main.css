@@ -1703,7 +1703,7 @@ h3 {
   }
 }
 
-/* "Where": a static map of France beside the key figures and the countries, on the deep forest colour */
+/* "Where": static maps (one per country) beside the key figures and the list of countries that picks the map, on the deep forest colour */
 .deploy-where {
   position: relative;
   isolation: isolate;
@@ -1724,15 +1724,75 @@ h3 {
   margin-top: var(--space-l);
 }
 
+/* Country list, under the figures: native radios, visually hidden, their labels as pills; deploy-map.js shows the map of the checked one */
+.deploy-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: var(--space-l) 0 0;
+  padding: var(--space-m) 0 0;
+  border: 0;
+  border-top: 1px solid rgb(255 255 255 / 16%);
+}
+
+.deploy-pick[hidden] {
+  display: none;
+}
+
+.deploy-pick legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 0.4rem;
+  padding: 0;
+  font-weight: 600;
+}
+
+.deploy-pick__radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.deploy-pick label {
+  padding: 0.3rem 0.9rem;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 999px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.deploy-pick label:hover {
+  background: rgb(255 255 255 / 14%);
+}
+
+.deploy-pick__radio:checked + label {
+  border-color: var(--amber);
+  background: var(--amber);
+  color: var(--ink);
+}
+
+.deploy-pick__radio:focus-visible + label {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
 .deploy-map {
   position: relative;
   margin: 0;
 }
 
+/* Name of the country shown, so the change is visible when another one is picked */
+.deploy-map figcaption {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* Every country is drawn in the same square box, so switching does not move the page; long ones (Chile) are centred in it */
 .deploy-map svg {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 1;
 }
 
 .deploy-map path {
@@ -1750,7 +1810,7 @@ h3 {
   fill: #fff;
 }
 
-/* Name of the department under the pointer, placed by deploy-map.js */
+/* Name of the department or region under the pointer, placed by deploy-map.js */
 .deploy-map__tip {
   position: absolute;
   z-index: 1;
@@ -1766,20 +1826,20 @@ h3 {
   pointer-events: none;
 }
 
-.deploy-map figcaption {
+.deploy-maps__legend {
   margin-top: var(--space-s);
   color: rgb(255 255 255 / 70%);
   font-size: 0.9rem;
   line-height: 1.45;
 }
 
-.deploy-map figcaption a {
+.deploy-maps__legend a {
   color: #fff;
   text-decoration: underline 1.5px var(--amber);
   text-underline-offset: 4px;
 }
 
-.deploy-map figcaption::before {
+.deploy-maps__legend::before {
   content: "";
   display: inline-block;
   width: 0.75rem;
@@ -1790,10 +1850,10 @@ h3 {
   vertical-align: -0.05rem;
 }
 
-/* The figures: big numbers split by thin rules; the countries span both columns and carry their list */
+/* The figures: big numbers split by thin rules */
 .deploy-figures {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-l) 0;
   margin: 0;
 }
@@ -1803,16 +1863,9 @@ h3 {
   border-left: 1px solid rgb(255 255 255 / 16%);
 }
 
-.deploy-figures > div:first-child,
-.deploy-figures > .deploy-figures__countries {
+.deploy-figures > div:first-child {
   padding-left: 0;
   border-left: 0;
-}
-
-.deploy-figures__countries {
-  grid-column: 1 / -1;
-  padding-top: var(--space-l);
-  border-top: 1px solid rgb(255 255 255 / 16%);
 }
 
 .deploy-figures dt {
@@ -1826,28 +1879,42 @@ h3 {
 .deploy-figures dd {
   margin: 0.6rem 0 0;
   color: rgb(255 255 255 / 70%);
+  hyphens: auto;
 }
 
-.deploy-countries {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: var(--space-s) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.deploy-countries li {
-  padding: 0.15rem 0.7rem;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 12%);
-  color: #fff;
-}
-
-@media (max-width: 700px) {
+/* Stacked below 900px: the three figures need about 360px side by side. The figures come first, then the country list, right above the map it changes */
+@media (max-width: 900px) {
   .deploy-where__grid {
     grid-template-columns: 1fr;
     gap: var(--space-l);
+  }
+
+  .deploy-where__side {
+    display: contents;
+  }
+
+  .deploy-figures {
+    order: -2;
+  }
+
+  .deploy-pick {
+    order: -1;
+    margin: 0;
+  }
+}
+
+/* Small phones: tighter figures so the three still fit */
+@media (max-width: 420px) {
+  .deploy-figures > div {
+    padding: 0 var(--space-s);
+  }
+
+  .deploy-figures dt {
+    font-size: 2rem;
+  }
+
+  .deploy-figures dd {
+    font-size: 0.9rem;
   }
 }
 
@@ -1897,7 +1964,7 @@ h3 {
 
 .compare figcaption {
   position: absolute;
-  top: 0.75rem;
+  bottom: 0.75rem;
   left: 0.75rem;
   padding: 0.25rem 0.65rem;
   border-radius: 4px;
@@ -2101,7 +2168,7 @@ h3 {
 }
 
 .band::before,
-.contact-section::before,
+.contact__intro::before,
 .deploy-where::before,
 .footer::before {
   content: "";
@@ -2131,11 +2198,11 @@ h3 {
   mask: var(--treeline) repeat-x left bottom / auto 100%;
 }
 
-.band--dark::after,
-.contact-section::after {
+.band--dark::after {
   background: var(--teal-dark);
 }
 
+.contact-section::after,
 .deploy-where::after,
 .footer::after {
   background: var(--deep);
@@ -2247,29 +2314,52 @@ h3 {
   font-size: 0.85rem;
 }
 
-/* Home contact: one card on the dark band, a teal introduction beside the form */
+/* Home contact: one card on an aerial forest photo, under a dark conifer skyline; a teal introduction beside the form */
 .contact-section {
   position: relative;
   isolation: isolate;
-  padding: clamp(3.5rem, 8vw, 5rem) 0 calc(clamp(3.5rem, 8vw, 5rem) + 3rem);
-  background: var(--teal-dark);
+  padding: calc(var(--section) * 1.6) 0 var(--section);
+  background: var(--forest);
+}
+
+.contact-section__bg img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.contact-section::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 30%;
+  /* The skyline on top and the dark aerial forest read as one */
+  background: linear-gradient(var(--deep), rgb(29 64 53 / 0));
 }
 
 .contact {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   overflow: hidden;
-  background: var(--paper);
-  border-radius: var(--radius);
-  box-shadow: 0 2px 6px rgb(0 0 0 / 12%), 0 30px 80px rgb(0 0 0 / 30%);
-  text-align: left;
+  background: rgb(250 251 248 / 88%);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgb(14 46 42 / 12%), 0 30px 80px rgb(14 46 42 / 30%);
+  backdrop-filter: blur(14px) saturate(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
 }
 
 .contact__intro {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   padding: var(--space-xl) var(--space-l);
-  background: var(--teal);
+  background: rgb(5 69 70 / 86%);
   color: #fff;
 }
 
@@ -2284,13 +2374,6 @@ h3 {
   margin: 0;
   color: rgb(255 255 255 / 82%);
   font-size: 1.1rem;
-}
-
-.contact__intro .contact__note {
-  margin-top: auto;
-  padding-top: var(--space-l);
-  color: rgb(255 255 255 / 62%);
-  font-size: 0.92rem;
 }
 
 .form {
@@ -2346,6 +2429,7 @@ h3 {
 }
 
 .form input:not([type="radio"]),
+.form select,
 .form textarea {
   width: 100%;
   min-height: 3rem;
@@ -2368,11 +2452,13 @@ h3 {
 }
 
 .form input:not([type="radio"]):hover,
+.form select:hover,
 .form textarea:hover {
   border-color: var(--muted);
 }
 
 .form input:not([type="radio"]):focus,
+.form select:focus,
 .form textarea:focus {
   border-color: var(--teal);
   outline: none;
@@ -2388,6 +2474,18 @@ h3 {
   min-height: 9rem;
   line-height: 1.5;
   resize: vertical;
+}
+
+/* The phone topic dropdown, with a chevron in place of the native arrow */
+.topics-select {
+  display: none;
+}
+
+.form select {
+  padding-right: 2.6rem;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2353605b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 0.9rem center / 1.1rem no-repeat;
+  appearance: none;
+  cursor: pointer;
 }
 
 .form__hint {
@@ -2555,8 +2653,36 @@ h3 {
 }
 
 @media (max-width: 480px) {
+  /* form.js switches the subject to the dropdown at this same width */
   .topics {
-    grid-template-columns: 1fr;
+    display: none;
+  }
+
+  .topics-select {
+    display: grid;
+  }
+
+  /* The Turnstile widget needs 300px: a narrower margin and padding keep it inside the card's padding from 348px wide, and inside the card from 316px with .form__captcha */
+  .contact-section .container {
+    width: calc(100% - 1rem);
+  }
+
+  .contact__intro,
+  .contact .form {
+    padding-inline: 1rem;
+  }
+
+  .form__actions .btn {
+    flex: 1 1 100%;
+  }
+
+  /* Phones go straight from the title to the form */
+  .contact__intro h2 {
+    margin-bottom: 0;
+  }
+
+  .contact__intro p {
+    display: none;
   }
 }
 

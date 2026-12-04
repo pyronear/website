@@ -23,8 +23,8 @@ hugo --gc --minify
 | Other pages (About, How it works, Deployments, Support us, News) | `content/<page>/index.<lang>.md` |
 | Buttons, form labels, short UI text | `i18n/<lang>.yaml` (`i18n/ca.yaml` for Catalan) |
 | Key figures (home and About) | `data/figures.yaml` |
-| Deployments map: shaded departments and countries | `data/deployments.yaml` |
-| Outlines of the French departments (generated, do not edit by hand) | `data/france_departments.json` |
+| Deployments map: shaded departments, regions and countries | `data/deployments.yaml` |
+| Outlines of each country's departments or regions (generated, do not edit by hand) | `data/maps/<country>.json` |
 | Partners | `data/partners.yaml` |
 | Supporters | `data/sponsors.yaml` |
 | News items | `data/news.yaml` |
@@ -32,9 +32,10 @@ hugo --gc --minify
 | Navigation and footer | `footer` in `hugo.toml` `[params]` sets three groups of pages (each a title key from `i18n/` and page paths): dropdowns in the nav, columns in the footer; its text is in the `footer*` keys of `i18n/<lang>.yaml`, and the social links show as icons on its bottom line |
 | Website / contact Worker settings | `wrangler.toml` / `worker/wrangler.toml` |
 | Templates | `layouts/` |
+| Contact section background (the aerial forest of the former pyronear.org hero, an Unsplash photo) | `assets/img/contact-forest.jpg` |
 | Styles and scripts | `assets/css/main.css`, `assets/js/` |
 | Images | `static/img/`; photos used in a page's Markdown go next to it in `content/<page>/` (the hero photo is in `assets/img/`) |
-| Default social share image | `static/img/og.jpg` |
+| Link previews (Open Graph, X/Twitter; one share image for every page, made from the hero photo and the wordmark) | `layouts/_partials/social.html`, `static/img/og.jpg`, `shareImageAlt` in `i18n/` |
 
 Each page's URL is set by `slug` in its front matter. Shared templates and resource settings live in the `cascade` entries in `hugo.toml` and apply to every translation.
 
@@ -51,27 +52,35 @@ Languages: French (default, served at `/`), English (`/en/`), Spanish (`/es/`) a
 - `{{< gallery >}} ... {{< /gallery >}}` shows the images inside as a grid.
 - `{{< youtube id="VIDEO_ID" title="..." loading="lazy" >}}` embeds a video from youtube-nocookie.com.
 - `{{< hf-space "owner/name" "https://owner-name.hf.space" >}}` embeds a Hugging Face demo that only loads when opened.
-- A page's share image can be set with `images: [photo.jpg]` in its front matter.
 
 ### Deployment map
 
-The Deployments page shows a static map of France with the departments where at least one camera runs, next to key figures and the list of countries. Everything comes from `data/deployments.yaml`:
+The Deployments page shows a static map of one country at a time, with the departments (France) or regions (elsewhere) where at least one camera runs shaded. Key figures sit next to the map, above the list of countries that picks which map is shown. Everything comes from `data/deployments.yaml`:
 
-- An entry with `dept` (the department code, in quotes: `"07"`, `"2A"`) shades that department. `name` is optional and shows when hovering the department.
-- An entry without `dept` is a country: it is added to the list of countries.
-- The number of departments and the number of countries on the page are counted from these entries. The "countries" figure of the home and About pages is separate: update it in `data/figures.yaml`.
+- In France, an entry with `dept` (the department code, in quotes: `"07"`, `"2A"`) shades that department.
+- Elsewhere, an entry has `country` (the two-letter code of its map in `data/maps/`) and `region` (the code of the region in that map, e.g. `ES-B`). An entry with only `country` adds the country without shading anything.
+- `name` is optional and shows with `place` when hovering the area.
+- The number of French departments and the number of countries on the page are counted from these entries. The "countries" figure of the home and About pages is separate: update it in `data/figures.yaml`.
 
 ```yaml
 - name: SDIS 07
   dept: "07"
-  lat: 44.73
-  lng: 4.60
   place: { fr: Ardèche, en: Ardèche, es: Ardèche, es-ct: Ardèche }
+- name: ADF Subirats
+  country: es
+  region: ES-B
+  place: { fr: Barcelone, en: Barcelona, es: Barcelona, es-ct: Barcelona }
 ```
 
-Keep `lat` and `lng` approximate (department or region level), never the exact position of a station.
+Stay at department or region level, never the exact position of a station. A new country also needs its name in `i18n/` (`country_<code>`) and its map.
 
-The department outlines in `data/france_departments.json` are simplified from IGN open data (Admin Express, Licence Ouverte 2.0).
+The French outlines (`data/maps/fr.json`) are simplified from IGN open data (Admin Express, Licence Ouverte 2.0). The others come from [Natural Earth](https://www.naturalearthdata.com/) admin-1 (10m, public domain), with the ISO 3166-2 codes (Italy merged into regions):
+
+```bash
+npx --yes mapshaper@0.6.102 ne_10m_admin_1_states_provinces.shp -filter "iso_a2 == 'ES'" -clip bbox=-10,35.5,5,44 \
+  -each "code = iso_3166_2" -dissolve code -simplify 10% keep-shapes -proj +proj=laea +lat_0=40 +lon_0=-3.5 \
+  -o es.geojson format=geojson && node scripts/region-map.mjs code 300 < es.geojson > data/maps/es.json
+```
 
 ### Adding a partner or supporter
 
@@ -111,32 +120,31 @@ The custom domains are declared in `wrangler.toml`: `pyronear.org` is the public
 
 ## Contact form
 
-The form uses Managed Cloudflare Turnstile and the Worker in `worker/` to validate requests before sending through Resend. Browser email validation is native HTML; CAPTCHA rendering, expiry and challenge retries are handled by Turnstile. The Worker also validates fields, checks the token's hostname and `contact` action, and limits attempts to 5/minute/IP (per Cloudflare location).
+The form uses Managed Cloudflare Turnstile and the Worker in `worker/` to validate requests before sending through Cloudflare Email Sending. Browser email validation is native HTML; CAPTCHA rendering, expiry and challenge retries are handled by Turnstile. The Worker also validates fields, checks the token's hostname and `contact` action, and limits attempts to 5/minute/IP (per Cloudflare location).
 
 Mail goes from `forms@pyronear.org` to `inquiries@pyronear.org`, with the visitor in `Reply-To`, `[Contact form]` before the subject, and only the message in the body. Keep the recipient as a shared team inbox with clear reply ownership. For a Google Group, allow the external sender and preserve the visitor's Reply-To. No automated copy goes to the visitor and no spreadsheet entries are created.
 
-1. Verify `pyronear.org` in Resend and create a sending key restricted to that domain. Add its exact DKIM and return-path DNS records in Cloudflare; Pyronear uses `resend._domainkey` (TXT) and `rsend`/`send` (DNS-only CNAMEs). Preserve Google's root MX/SPF records and the existing DMARC policy. Never add a second SPF record at the same hostname. Check SPF, aligned DKIM and DMARC in a received message; authentication cannot guarantee inbox placement. Disable open/click tracking for these notifications.
+1. In the Pyronear Cloudflare account, open **Compute → Email Service → Email Routing → Destination Addresses** and add `inquiries@pyronear.org`. Open Cloudflare's message in the shared inbox, select **Verify email address**, and confirm the dashboard shows it as verified. This is an account-level destination. In **Email Sending → Onboard Domain**, select `pyronear.org` and review the records for `cf-bounce.pyronear.org`. Keep Google's root MX and SPF records and the existing DMARC policy. See [destination verification](https://developers.cloudflare.com/email-service/configuration/destination-addresses/) and [sender setup](https://developers.cloudflare.com/email-service/get-started/send-emails/).
 2. Create a Managed Turnstile widget with both `website.pyronear.org` and `pyronear.org` in its hostname allowlist before deployment. Keep it aligned with `ALLOWED_ORIGINS` in `worker/wrangler.toml`. Production widgets should exclude localhost and preview domains; the existing local test widget is separate. Check the rate-limit namespace ID is unused by other Workers in the account.
-3. From `worker/`, check and deploy using the Pyronear Cloudflare account:
+3. For initial setup or a manual deploy, run these commands from `worker/` in the Pyronear Cloudflare account:
 
 ```sh
 node --test index.test.mjs
 npx --yes wrangler@4.157.0 deploy --dry-run
 npx wrangler@4.157.0 login
 npx wrangler@4.157.0 secret put TURNSTILE_SECRET_KEY
-npx wrangler@4.157.0 secret put RESEND_API_KEY
 npx wrangler@4.157.0 deploy
 ```
 
-4. Set the production Cloudflare build variables described above. Keys named `*_SECRET_KEY` and `RESEND_API_KEY` belong only in Worker secrets, never in the website or Git. Local/preview builds without public form configuration show an unavailable form.
-5. Test a real submission, delivery, Reply-To and token replay rejection before cutover. Then disable all old Google Apps Script web deployments that can send contact mail; removing their URL does not close them. Preserve the old Sheet as history.
+4. Set the production Cloudflare build variables described above. Store production keys named `*_SECRET_KEY` only as Worker secrets. Keep their values out of website code and Git. Local/preview builds without public form configuration show an unavailable form.
+5. After deploying, submit the form at `pyronear.org`. Confirm delivery, authentication (SPF, DKIM and DMARC), the visitor's Reply-To, and rejection of reused CAPTCHA tokens. After confirming delivery, retire the Resend Worker secret and any DNS records used solely by this form. Disable any old Google Apps Script web deployments that can send contact mail and preserve the old Sheet as history.
 
-Failed submissions preserve the form and require a fresh CAPTCHA token. Unchanged manual retries reuse the Resend idempotency key to avoid duplicate emails after timeouts. Application logs exclude visitor addresses, messages, IPs and secrets. Tests mock the external services and send no email.
+Failed submissions preserve the form and require a fresh CAPTCHA token. Unchanged manual retries reuse the same request ID. A Durable Object coordinates retries and keeps a fingerprint of each accepted message for 24 hours. If Cloudflare accepts an email but the Worker fails before recording acceptance, a retry can send a duplicate. Application logs exclude visitor addresses, messages, IPs and secrets. Tests mock the external services and send no email.
 
-For a manual local test with real mail, use a separate real widget restricted to `127.0.0.1`. Store credentials in the ignored `worker/.dev.vars` file (permissions `600`) with `ALLOWED_ORIGINS="http://127.0.0.1:14137"`. From `worker/`, run `npx wrangler@4.157.0 dev --local --ip 127.0.0.1 --port 14138 --inspector-port 14139`; restart after credential changes. From the repository root, set `HUGO_PARAMS_FORMACTION=http://127.0.0.1:14138/contact` and `HUGO_PARAMS_TURNSTILESITEKEY` to the public sitekey, then run:
+For a manual local test with simulated delivery, use a separate real widget restricted to `127.0.0.1`. Store `TURNSTILE_SECRET_KEY` in the ignored `worker/.dev.vars` file (permissions `600`) with `ALLOWED_ORIGINS="http://127.0.0.1:14137"`. From `worker/`, run `npx wrangler@4.157.0 dev --local --ip 127.0.0.1 --port 14138 --inspector-port 14139`; restart after credential changes. From the repository root, set `HUGO_PARAMS_FORMACTION=http://127.0.0.1:14138/contact` and `HUGO_PARAMS_TURNSTILESITEKEY` to the public sitekey, then run:
 
 ```sh
 hugo server --bind 127.0.0.1 --port 14137 --baseURL http://127.0.0.1:14137 --disableFastRender
 ```
 
-Open `http://127.0.0.1:14137/#contact-form` in a regular browser. Automated UI tests should use [Turnstile test keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/) and a mock mail endpoint.
+Open `http://127.0.0.1:14137/#contact-form` in a regular browser. Wrangler [simulates and logs delivery](https://developers.cloudflare.com/email-service/observability/local-development/sending/), so use test data. Automated UI tests should use [Turnstile test keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/) and a simulated email binding.

@@ -9,50 +9,58 @@
     <div class="container">
       <h2>{{ i18n "whereDeployed" }}</h2>
       {{- with .Params.network }}
-      {{- /* Entries with a `dept` are French departments to shade; the others are the countries, after France */ -}}
-      {{- $countries := slice .home }}
-      {{- $equipped := dict }}
+      {{- /* Group the areas by country (France first, then in file order): a French `dept` or a foreign `region` is shaded with its label */ -}}
+      {{- $countries := slice "fr" }}
+      {{- $shaded := dict }}
       {{- range $area := hugo.Data.deployments }}
+      {{- $cc := $area.country | default "fr" }}
+      {{- if not (in $countries $cc) }}{{ $countries = $countries | append $cc }}{{ end }}
+      {{- with $area.region | default $area.dept }}
       {{- $place := index $area.place $lang }}
-      {{- with $area.dept }}
-      {{- $equipped = merge $equipped (dict . (cond (not $area.name) $place (printf "%s · %s" $area.name $place))) }}
-      {{- else }}
-      {{- $countries = $countries | append $place }}
+      {{- $shaded = merge $shaded (dict $cc (dict . (cond (not $area.name) $place (printf "%s · %s" $area.name $place)))) }}
       {{- end }}
       {{- end }}
       <div class="deploy-where__grid">
-        {{- /* Static map of France: one shape per department, the equipped ones filled */ -}}
-        {{- with hugo.Data.france_departments }}
-        <figure class="deploy-map">
-          <svg viewBox="-1 -1 {{ .width }} {{ .height }}" role="img" aria-label="{{ $.Params.network.legend }}{{ range $equipped }}, {{ . }}{{ end }}">
-            {{- range $code, $d := .paths }}
-            {{- with index $equipped $code }}
-            <path class="is-on" d="{{ $d }}" data-label="{{ . }}"/>
-            {{- else }}
-            <path d="{{ $d }}"/>
-            {{- end }}
-            {{- end }}
-          </svg>
-          <span class="deploy-map__tip" hidden></span>
-          <figcaption>{{ $.Params.network.legend }} <a href="#partners">{{ $.Params.network.legendLink }}</a></figcaption>
-        </figure>
-        {{- end }}
-        <dl class="deploy-figures">
-          {{- range .figures }}
-          <div><dt>{{ .value }}</dt><dd>{{ .label }}</dd></div>
+        <div class="deploy-where__map">
+          {{- /* One map per country; deploy-map.js shows the one picked in the list beside it (France without JS) */ -}}
+          {{- range $i, $cc := $countries }}
+          {{- $name := i18n (printf "country_%s" $cc) }}
+          {{- $on := index $shaded $cc | default dict }}
+          {{- with index hugo.Data.maps $cc }}
+          <figure class="deploy-map" data-country="{{ $cc }}"{{ if ne $i 0 }} hidden{{ end }}>
+            <figcaption>{{ $name }}</figcaption>
+            <svg viewBox="-1 -1 {{ .width }} {{ .height }}" role="img" aria-label="{{ $name }}{{ range $on }}, {{ . }}{{ end }}">
+              {{- range $code, $d := .paths }}
+              {{- with index $on $code }}
+              <path class="is-on" d="{{ $d }}" data-label="{{ . }}"/>
+              {{- else }}
+              <path d="{{ $d }}"/>
+              {{- end }}
+              {{- end }}
+            </svg>
+            <span class="deploy-map__tip" hidden></span>
+          </figure>
           {{- end }}
-          <div><dt>{{ len $equipped }}</dt><dd>{{ .departments }}</dd></div>
-          <div class="deploy-figures__countries">
-            <dt>{{ len $countries }} {{ .countries }}</dt>
-            <dd>
-              <ul class="deploy-countries">
-                {{- range $countries }}
-                <li>{{ . }}</li>
-                {{- end }}
-              </ul>
-            </dd>
-          </div>
-        </dl>
+          {{- end }}
+          <p class="deploy-maps__legend">{{ .legend }} <a href="#partners">{{ .legendLink }}</a></p>
+        </div>
+        <div class="deploy-where__side">
+          <dl class="deploy-figures">
+            {{- range .figures }}
+            <div><dt>{{ .value }}</dt><dd>{{ .label }}</dd></div>
+            {{- end }}
+            <div><dt>{{ len (index $shaded "fr") }}</dt><dd>{{ .departments }}</dd></div>
+            <div><dt>{{ len $countries }}</dt><dd>{{ .countries }}</dd></div>
+          </dl>
+          {{- /* Country list: native radios with their labels as pills; hidden until deploy-map.js can act on them */ -}}
+          <fieldset class="deploy-pick" hidden>
+            <legend>{{ i18n "deployCountries" }}</legend>
+            {{- range $i, $cc := $countries }}
+            <input type="radio" class="deploy-pick__radio" name="deploy-country" id="deploy-{{ $cc }}" value="{{ $cc }}"{{ if eq $i 0 }} checked{{ end }}>
+            <label for="deploy-{{ $cc }}">{{ i18n (printf "country_%s" $cc) }}</label>
+            {{- end }}
+          </fieldset>
+        </div>
       </div>
       {{- end }}
     </div>

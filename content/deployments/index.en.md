@@ -56,14 +56,13 @@ service:
     title: "Ongoing improvement"
     text: "User feedback is what guides every change to the system."
 network:
-  legend: "Departments with at least one camera, with public or private partners."
+  legend: "Departments and regions with at least one camera, with public or private partners."
   legendLink: "See our partners"
   figures:
   - value: "150+"
     label: "cameras deployed"
   departments: "French departments"
   countries: "countries"
-  home: "France"
 partners:
   eyebrow: Collaboration & Innovation
   title: Our Partners

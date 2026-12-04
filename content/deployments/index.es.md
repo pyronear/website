@@ -56,14 +56,13 @@ service:
     title: "Mejora continua"
     text: "Son los comentarios de los usuarios los que guían cada evolución del sistema."
 network:
-  legend: "Departamentos con al menos una cámara, con socios públicos o privados."
+  legend: "Departamentos y regiones con al menos una cámara, con socios públicos o privados."
   legendLink: "Ver nuestros socios"
   figures:
   - value: "150+"
     label: "cámaras desplegadas"
   departments: "departamentos franceses"
   countries: "países"
-  home: "Francia"
 partners:
   eyebrow: Colaboración e Innovación
   title: Nuestros Socios
