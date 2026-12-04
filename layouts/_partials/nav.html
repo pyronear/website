@@ -14,12 +14,12 @@
     <a class="nav__brand" href="{{ $home.RelPermalink }}">
       <img src="{{ "img/logo_letters.webp" | relURL }}" alt="Pyronear" width="1108" height="226">
     </a>
-    {{- /* Wide screens: a dropdown per group, or a plain link for a group of one page */}}
+    {{- /* Wide screens: a dropdown per group, or a link to the page itself for a group of one page */}}
     <nav class="nav__links" aria-label="Pages">
       {{- range $groups }}
       {{- $title := .title }}
       {{- if eq (len .pages) 1 }}{{ with index .pages 0 }}
-      <a href="{{ .RelPermalink }}"{{ if $current.Eq . }} aria-current="page"{{ end }}>{{ $title }}</a>
+      <a href="{{ .RelPermalink }}"{{ if $current.Eq . }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>
       {{- end }}{{ else }}
       <details class="nav__group">
         <summary{{ if .on }} class="is-current"{{ end }}>{{ $title }}</summary>

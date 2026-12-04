@@ -2804,7 +2804,8 @@ h3 {
   }
 }
 
-@media (max-width: 900px) {
+/* Below 960px the burger replaces the bar's links: the longest bar, in Catalan, needs about 915px */
+@media (max-width: 960px) {
   .nav__links {
     display: none;
   }
