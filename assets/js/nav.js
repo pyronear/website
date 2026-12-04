@@ -26,3 +26,13 @@ document.addEventListener("keydown", function (event) {
     }
   });
 });
+
+// Nav groups open on hover with a mouse; a click on the label while hovered keeps them open rather than toggling.
+var hover = matchMedia("(hover: hover)");
+document.querySelectorAll(".nav__group").forEach(function (group) {
+  group.addEventListener("mouseenter", function () { if (hover.matches) group.open = true; });
+  group.addEventListener("mouseleave", function () { if (hover.matches) group.open = false; });
+  group.querySelector("summary").addEventListener("click", function (event) {
+    if (hover.matches && group.open && group.matches(":hover")) event.preventDefault();
+  });
+});

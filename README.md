@@ -29,14 +29,14 @@ hugo --gc --minify
 | Supporters | `data/sponsors.yaml` |
 | News items | `data/news.yaml` |
 | Site settings, languages, social links | `hugo.toml` |
-| Navigation and footer | Pages with `menus.main` (set in the `cascade` entries of `hugo.toml`) show in the nav. The footer lists pages in three columns set by `footer` in `hugo.toml` `[params]` (each a title key from `i18n/` and page paths); its text is in the `footer*` keys of `i18n/<lang>.yaml`, and the social links show as icons on its bottom line |
+| Navigation and footer | `footer` in `hugo.toml` `[params]` sets three groups of pages (each a title key from `i18n/` and page paths): dropdowns in the nav, columns in the footer; its text is in the `footer*` keys of `i18n/<lang>.yaml`, and the social links show as icons on its bottom line |
 | Website / contact Worker settings | `wrangler.toml` / `worker/wrangler.toml` |
 | Templates | `layouts/` |
 | Styles and scripts | `assets/css/main.css`, `assets/js/` |
 | Images | `static/img/`; photos used in a page's Markdown go next to it in `content/<page>/` (the hero photo is in `assets/img/`) |
 | Default social share image | `static/img/og.jpg` |
 
-Each page's URL is set by `slug` in its front matter. Shared menu order, templates and resource settings live in the `cascade` entries in `hugo.toml` and apply to every translation.
+Each page's URL is set by `slug` in its front matter. Shared templates and resource settings live in the `cascade` entries in `hugo.toml` and apply to every translation.
 
 Languages: French (default, served at `/`), English (`/en/`), Spanish (`/es/`) and Catalan (`/es-ct/`).
 

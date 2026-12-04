@@ -1,16 +1,37 @@
 {{- $home := site.Home -}}
 {{- $current := . -}}
-{{- define "_partials/nav-links.html" -}}
-  {{- range site.Menus.main }}
-  <a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>
-  {{- end }}
+{{- /* The footer's groups (params.footer) without the contact form, which has its own button */ -}}
+{{- $groups := slice -}}
+{{- range site.Params.footer }}
+  {{- $pages := slice }}{{ $on := false }}
+  {{- range .pages }}{{ if ne . "#contact" }}{{ with site.GetPage . }}
+    {{- $pages = $pages | append . }}{{ if or ($current.Eq .) (.IsAncestor $current) }}{{ $on = true }}{{ end }}
+  {{- end }}{{ end }}{{ end }}
+  {{- $groups = $groups | append (dict "title" (i18n .title) "pages" $pages "on" $on) }}
 {{- end -}}
 <header class="nav{{ if .IsHome }} nav--sky{{ end }}">
   <div class="container nav__inner">
     <a class="nav__brand" href="{{ $home.RelPermalink }}">
       <img src="{{ "img/logo_letters.webp" | relURL }}" alt="Pyronear" width="1108" height="226">
     </a>
-    <nav class="nav__links" aria-label="Pages">{{ partial "nav-links.html" $current }}</nav>
+    {{- /* Wide screens: a dropdown per group, or a plain link for a group of one page */}}
+    <nav class="nav__links" aria-label="Pages">
+      {{- range $groups }}
+      {{- $title := .title }}
+      {{- if eq (len .pages) 1 }}{{ with index .pages 0 }}
+      <a href="{{ .RelPermalink }}"{{ if $current.Eq . }} aria-current="page"{{ end }}>{{ $title }}</a>
+      {{- end }}{{ else }}
+      <details class="nav__group">
+        <summary{{ if .on }} class="is-current"{{ end }}>{{ $title }}</summary>
+        <ul>
+          {{- range .pages }}
+          <li><a href="{{ .RelPermalink }}"{{ if $current.Eq . }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a></li>
+          {{- end }}
+        </ul>
+      </details>
+      {{- end }}
+      {{- end }}
+    </nav>
     <a class="btn btn--small nav__contact" href="{{ $home.RelPermalink }}#contact-form">{{ i18n "contactUs" }}</a>
     <details class="lang">
       <summary aria-label="{{ i18n "language" }} ({{ site.Language.Label }})">{{ partial "icon.html" "globe" }}{{ index (split site.Language.Locale "-") 0 | upper }}</summary>
@@ -25,7 +46,12 @@
     <details class="menu">
       <summary aria-label="{{ i18n "menu" }}"><span class="menu__bars" aria-hidden="true"></span></summary>
       <nav aria-label="Pages">
-        {{ partial "nav-links.html" $current }}
+        {{- range $groups }}
+        <p class="menu__title">{{ .title }}</p>
+        {{- range .pages }}
+        <a href="{{ .RelPermalink }}"{{ if $current.Eq . }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>
+        {{- end }}
+        {{- end }}
         <a class="btn btn--accent btn--go" href="{{ $home.RelPermalink }}#contact-form">{{ i18n "contactUs" }}</a>
       </nav>
     </details>

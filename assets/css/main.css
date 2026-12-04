@@ -265,6 +265,7 @@ h3 {
 /* The logo link is a 44px tap target even where the wordmark is small */
 .nav__brand {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   min-height: 2.75rem;
 }
@@ -277,25 +278,78 @@ h3 {
 
 .nav__links {
   display: flex;
-  gap: 1.25rem;
+  align-items: center;
+  gap: 0.25rem;
   margin-left: auto;
 }
 
-.nav__links a {
+/* Top level: three groups, as in the footer; a group's label opens its pages, a group of one page is a link */
+.nav__links > a,
+.nav__group summary {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 6px;
   color: var(--ink);
   font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  list-style: none;
+}
+
+.nav__links > a:hover,
+.nav__group summary:hover,
+.nav__group[open] summary {
+  background: var(--haze-deep);
+}
+
+.nav__links > a[aria-current],
+.nav__group summary.is-current {
+  color: var(--teal);
+  text-decoration: underline 2px var(--amber);
+  text-underline-offset: 6px;
+}
+
+.nav__group {
+  position: relative;
+}
+
+.nav__group ul {
+  position: absolute;
+  left: 0;
+  min-width: 12rem;
+  margin: 0.5rem 0 0;
+  padding: 0.35rem;
+  list-style: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* Bridges the gap under the label, so the pointer reaches the list without closing it */
+.nav__group ul::before {
+  content: "";
+  position: absolute;
+  inset: -0.6rem 0 100%;
+}
+
+.nav__group li a {
+  display: block;
+  padding: 0.5rem 0.9rem;
+  border-radius: 4px;
+  color: var(--ink);
   text-decoration: none;
   white-space: nowrap;
 }
 
-.nav__links a:hover,
-.nav__links a[aria-current] {
+.nav__group li a:hover,
+.nav__group li a[aria-current] {
+  background: var(--haze-deep);
   color: var(--teal);
-}
-
-.nav__links a[aria-current] {
-  text-decoration: underline 2px var(--amber);
-  text-underline-offset: 6px;
 }
 
 .menu {
@@ -395,6 +449,16 @@ h3 {
   padding-left: 0.85rem;
 }
 
+/* Group titles, as in the footer */
+.menu nav .menu__title {
+  margin: var(--space-m) 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 /* The panel's contact button stands in for the bar's one, which phones hide */
 .menu nav .btn {
   display: none;
@@ -403,7 +467,8 @@ h3 {
 }
 
 .menu summary::-webkit-details-marker,
-.lang summary::-webkit-details-marker {
+.lang summary::-webkit-details-marker,
+.nav__group summary::-webkit-details-marker {
   display: none;
 }
 
@@ -448,7 +513,8 @@ h3 {
   height: 1.15rem;
 }
 
-.lang summary::after {
+.lang summary::after,
+.nav__group summary::after {
   content: "";
   width: 0.4rem;
   height: 0.4rem;
@@ -458,7 +524,8 @@ h3 {
   transform: rotate(45deg);
 }
 
-.lang[open] summary::after {
+.lang[open] summary::after,
+.nav__group[open] summary::after {
   margin-top: 0.2rem;
   transform: rotate(-135deg);
 }
@@ -2603,8 +2670,10 @@ h3 {
   }
 }
 
+/* Small phones: two link columns, so long Catalan and Spanish titles keep their own column */
 @media (max-width: 480px) {
   .footer__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 1rem;
   }
 }
@@ -2629,7 +2698,8 @@ h3 {
   }
 }
 
-@media (max-width: 420px) {
+/* Phones: the contact button moves into the panel; the bar needs about 540px for it in Catalan, the longest label */
+@media (max-width: 540px) {
   .nav__inner {
     gap: 0.5rem;
   }
@@ -2645,7 +2715,9 @@ h3 {
   .lang {
     margin-left: auto;
   }
+}
 
+@media (max-width: 420px) {
   .news-list {
     grid-template-columns: 1fr;
   }

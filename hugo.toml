@@ -18,7 +18,7 @@ enableRobotsTXT = true
     { name = "GitHub", url = "https://github.com/pyronear", icon = "github" },
     { name = "Hugging Face", url = "https://huggingface.co/pyronear", icon = "huggingface" },
   ]
-  # Footer columns: a title (i18n key) and the pages it lists by path; "#contact" is the home page contact form
+  # Nav groups and footer columns: a title (i18n key) and the pages it lists by path; "#contact" is the home page contact form
   footer = [
     { title = "footerSolution", pages = ["/how-it-works", "/deployments"] },
     { title = "footerAssociation", pages = ["/about", "/open-approach", "/news"] },
@@ -56,17 +56,14 @@ build = { publishResources = false }
 
 [[cascade]]
 target = { path = "/how-it-works" }
-menus = { main = { weight = 1 } }
 layout = "how-it-works"
 
 [[cascade]]
 target = { path = "/deployments" }
-menus = { main = { weight = 2 } }
 layout = "deployments"
 
 [[cascade]]
 target = { path = "/support" }
-menus = { main = { weight = 3 } }
 layout = "support"
 
 [[cascade]]
@@ -75,5 +72,4 @@ layout = "news"
 
 [[cascade]]
 target = { path = "/about" }
-menus = { main = { weight = 4 } }
 layout = "about"
