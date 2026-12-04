@@ -33,6 +33,9 @@
   /* The identity kit: terrain contours and a conifer skyline (masks, so any colour), a hand-drawn stroke, a paper grain */
   --contours: url("/img/contours.svg");
   --treeline: url("/img/treeline.svg");
+  --ridge: url("/img/ridge.svg");
+  --ridge-soft: url("/img/ridge-soft.svg");
+  --canopy: #d5dfc7;
   --stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 176 12'%3E%3Cpath fill='%23fbb400' d='M2 7.500C20 3 42 3.500 64 4.500S118 4 150 2C158 1.500 166 2 174 3.500 150 7 118 9.500 84 9.500 52 9.500 24 10.500 2 7.500Z'/%3E%3C/svg%3E");
   --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .22 0 0 0 0 .12 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -231,6 +234,16 @@ h3 {
 .btn--go:hover::after,
 .text-link:hover::after {
   transform: translateX(3px);
+}
+
+/* Read by screen readers, not shown (the "opens a new tab" hint on outside links) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Navigation */
@@ -935,6 +948,63 @@ h3 {
   background: var(--haze) var(--grain);
 }
 
+/* ---- Section skins: a colour and an edge chosen by what the section says, not by alternation ----
+   paper / haze (cream): explanations, with a gentle swell at the top edge.
+   canopy (sage): "where" and "proof", the land itself: terrain contours and rolling hills.
+   The edge is drawn in the section's own colour and rises over the section above it. */
+.tone-paper { --bg: var(--paper); }
+.tone-haze { --bg: var(--haze); }
+.tone-canopy { --bg: var(--canopy); }
+
+.tone-paper,
+.tone-haze,
+.tone-canopy {
+  --edge: clamp(26px, 4vw, 56px);
+  --edge-mask: var(--ridge-soft);
+  position: relative;
+  isolation: isolate;
+  background: var(--bg) var(--grain);
+}
+
+.tone-canopy {
+  --edge: clamp(36px, 6vw, 80px);
+  --edge-mask: var(--ridge);
+}
+
+/* The edge wears the same grain as the section, or it reads as a flat strip */
+.tone-paper::after,
+.tone-haze::after,
+.tone-canopy::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: var(--edge);
+  background: var(--bg) var(--grain);
+  pointer-events: none;
+  -webkit-mask: var(--edge-mask) repeat-x left bottom / auto 100%;
+  mask: var(--edge-mask) repeat-x left bottom / auto 100%;
+}
+
+/* Contours run up into the edge: the mask is the contour lines, kept inside the edge shape plus the section */
+.tone-canopy::before {
+  content: "";
+  background: var(--teal);
+  opacity: 0.1;
+  position: absolute;
+  inset: calc(var(--edge) * -1) 0 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask: var(--contours) center / cover no-repeat, var(--edge-mask) left top / auto var(--edge) repeat-x,
+    linear-gradient(#000 0 0) left bottom / 100% calc(100% - var(--edge)) no-repeat;
+  -webkit-mask-composite: source-in, source-over;
+  mask: var(--contours) center / cover no-repeat, var(--edge-mask) left top / auto var(--edge) repeat-x,
+    linear-gradient(#000 0 0) left bottom / 100% calc(100% - var(--edge)) no-repeat;
+  mask-composite: intersect, add;
+}
+
 .eyebrow {
   margin: 0 0 var(--space-xs);
   color: var(--amber-ink);
@@ -1170,6 +1240,57 @@ h3 {
   color: var(--muted);
   font-size: clamp(1.05rem, 1.5vw, 1.2rem);
   opacity: 1;
+}
+
+/* The same opening with a visual of its own (page-hero.html): a larger title and lead beside it, stacked below 900px */
+.page-hero {
+  padding-top: clamp(3rem, 7vw, 5.5rem);
+}
+
+.page-hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.page-hero h1 {
+  margin-bottom: var(--space-m);
+  font-size: clamp(2.6rem, 5.6vw, 4.5rem);
+}
+
+.page-hero .lead {
+  max-width: 26ch;
+  color: var(--ink);
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+}
+
+/* Its visual: a card in the viewfinder corners, a line of caption under it */
+.visual {
+  margin: 0;
+}
+
+.visual figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin-top: var(--space-s);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 900px) {
+  .page-hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-l);
+  }
+}
+
+/* Long one-word titles ("Desplegaments") fit whole on the narrowest phones */
+@media (max-width: 360px) {
+  .page-hero h1 {
+    font-size: 2.2rem;
+  }
 }
 
 /* Viewfinder corners, the detection brackets, around a photo */
@@ -1555,6 +1676,269 @@ h3 {
   .alert-block {
     grid-template-columns: 1fr;
     gap: var(--space-l);
+  }
+}
+
+/* Deployments opens straight onto the page: no treeline, the next section's own edge rises into the opening */
+.page-hero:has(.coverage) {
+  padding-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+.page-hero:has(.coverage)::after {
+  content: none;
+}
+
+/* Deployments: the coverage study, a relief map. Point i is kept at 1.2s + i x 1.6s and sweeps for 1.4s; the share of
+   forest in view steps up as each sweep ends. It plays once; the base styles are the end state. */
+/* The card itself */
+.coverage {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: 0 30px 60px -30px rgb(14 46 42 / 45%);
+}
+
+@property --sweep {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 360deg;
+}
+
+.coverage {
+  background: var(--paper);
+}
+
+.coverage__seen img,
+.coverage__sweep,
+.coverage__site.is-kept {
+  --kept-at: calc(1.2s + var(--i) * 1.6s);
+  --seen-at: calc(2.6s + var(--i) * 1.6s);
+}
+
+.coverage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.coverage__seen img {
+  position: absolute;
+  inset: 0;
+  -webkit-mask: conic-gradient(from 0deg at var(--x) var(--y), #000 var(--sweep), #0000 0);
+  mask: conic-gradient(from 0deg at var(--x) var(--y), #000 var(--sweep), #0000 0);
+  animation: coverage-sweep 1.4s var(--kept-at) cubic-bezier(0.45, 0, 0.55, 1) backwards;
+}
+
+@keyframes coverage-sweep {
+  from {
+    --sweep: 0deg;
+  }
+}
+
+.coverage svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.coverage__sweep {
+  stroke: var(--teal);
+  stroke-width: 1;
+  opacity: 0;
+  transform-box: view-box;
+  animation: coverage-radius 1.4s var(--kept-at) cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+@keyframes coverage-radius {
+  0% {
+    opacity: 0.7;
+    transform: none;
+  }
+
+  85% {
+    opacity: 0.7;
+  }
+
+  100% {
+    opacity: 0;
+    transform: rotate(360deg);
+  }
+}
+
+.coverage__site {
+  fill: var(--paper);
+  stroke: var(--teal);
+  stroke-width: 1.5;
+  opacity: 0.45;
+  animation: coverage-candidate 6.2s calc(0.2s + var(--n) * 0.08s) backwards;
+}
+
+@keyframes coverage-candidate {
+  0% {
+    opacity: 0;
+  }
+
+  5%,
+  92% {
+    opacity: 1;
+  }
+}
+
+.coverage__site.is-kept {
+  opacity: 1;
+  animation: fade-in 0.4s calc(0.2s + var(--n) * 0.08s) backwards;
+}
+
+.coverage__site.is-kept circle {
+  fill: var(--amber);
+  stroke: var(--teal);
+  stroke-width: 2;
+  animation: coverage-pick var(--kept-at) step-end backwards;
+}
+
+@keyframes coverage-pick {
+  from {
+    fill: var(--paper);
+    stroke-width: 1.5;
+    r: 4.5;
+  }
+}
+
+.coverage svg text {
+  fill: var(--ink);
+  font: 600 13px var(--sans);
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.coverage__site.is-kept text {
+  animation: fade-in 0.4s var(--seen-at) backwards;
+}
+
+.coverage__scale path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.coverage__scale text {
+  font-weight: 500;
+  font-size: 12px;
+  text-anchor: middle;
+}
+
+.coverage__readout {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgb(249 247 239 / 92%);
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.coverage__readout p {
+  margin: 0;
+}
+
+.coverage__readout p:first-child {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.coverage__readout .coverage__pct {
+  display: grid;
+  margin: 0.2rem 0 0.1rem;
+  color: var(--teal);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.coverage__pct span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  animation: coverage-show 1.6s calc(1s + var(--j) * 1.6s);
+}
+
+.coverage__pct span:first-child {
+  animation-delay: 0s;
+  animation-duration: 2.6s;
+}
+
+.coverage__pct span:last-child {
+  opacity: 1;
+  animation: coverage-hide calc(1s + var(--j) * 1.6s);
+}
+
+@keyframes coverage-show {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes coverage-hide {
+  from,
+  to {
+    opacity: 0;
+  }
+}
+
+.coverage__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.coverage__legend i {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 2px;
+}
+
+.coverage__legend .is-candidate,
+.coverage__legend .is-kept {
+  border: 1.5px solid var(--teal);
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.coverage__legend .is-kept {
+  border-width: 2px;
+  background: var(--amber);
+}
+
+.coverage__legend .is-seen {
+  background: #f4c552;
+}
+
+.coverage__legend .is-hidden {
+  background: #c6d6b4;
+}
+
+@media (max-width: 600px) {
+  .coverage__readout {
+    top: 0.5rem;
+    left: 0.5rem;
+    padding: 0.35rem 0.6rem;
+    font-size: 0.75rem;
+  }
+
+  .coverage__readout p:first-child {
+    display: none;
+  }
+
+  .coverage__readout .coverage__pct {
+    margin-top: 0;
+    font-size: 1.25rem;
   }
 }
 
@@ -2308,43 +2692,71 @@ h3 {
 }
 
 /* Partners and sponsors */
+/* Partners on the Deployments page: a quiet directory, not a wall of cards. Each partner is a row under a hairline:
+   its logo with no box, greyed and multiplied into the section colour (in colour on hover), then its name and one line. */
 .logos {
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0 var(--space-l);
 }
 
 .logo-card {
   display: flex;
-  flex-direction: column;
-  padding: 1.25rem;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
   color: inherit;
   text-decoration: none;
-  transition: box-shadow 0.15s, transform 0.15s;
 }
 
+.logo-card:hover {
+  box-shadow: none;
+  transform: none;
+}
+
+/* A fixed slot; the logo keeps its aspect ratio and is capped in pixels, not percent, so it never overflows the slot */
 .logo-card__img {
-  display: grid;
-  place-items: center;
-  height: 96px;
-  margin-bottom: 1rem;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 48px;
+  overflow: hidden;
 }
 
 .logo-card__img img {
-  max-height: 96px;
-  max-width: 80%;
-  object-fit: contain;
+  width: auto;
+  height: auto;
+  max-width: 80px;
+  max-height: 48px;
+  filter: grayscale(1);
+  mix-blend-mode: multiply;
+  opacity: 0.7;
+  transition: filter 0.2s, opacity 0.2s;
+}
+
+.logo-card:hover .logo-card__img img,
+.logo-card:focus-visible .logo-card__img img {
+  filter: none;
+  opacity: 1;
 }
 
 .logo-card h3 {
-  font-size: 1.15rem;
+  margin: 0;
+  font-size: 1rem;
+  transition: color 0.15s;
+}
+
+.logo-card:hover h3 {
+  color: var(--teal);
 }
 
 .logo-card p {
-  margin: 0;
+  margin: 0.1rem 0 0;
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
 }
 
 /* Media */
