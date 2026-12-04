@@ -2226,6 +2226,15 @@ h3 {
   mask: var(--treeline) repeat-x left bottom / auto 100%;
 }
 
+/* About opens straight onto the story: no treeline, the story's own edge rises into the opening */
+.page-hero:has(.activity) {
+  padding-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+.page-hero:has(.activity)::after {
+  content: none;
+}
+
 /* About: the story, the figures, the mission, the values and the community */
 .story {
   display: grid;
