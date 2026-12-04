@@ -2,7 +2,7 @@
   {{- $lang := site.Language.Lang -}}
   {{- $js := resources.Get "js/deploy-map.js" | minify | fingerprint -}}
   {{ partial "page-hero.html" (dict "title" .Title "lead" .Description "visual" (partial "coverage.html" .)) }}
-  <section class="section">
+  <section class="section tone-paper">
     <div class="container prose prose--wide">{{ .Content }}</div>
   </section>
   <section class="deploy-where">
