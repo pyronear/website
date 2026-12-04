@@ -3,7 +3,7 @@
 
   {{/* Four ways in, each with the people it is for and concrete things to do */}}
   {{- range $i, $p := .Params.paths }}
-  <section class="section path{{ if modBool $i 2 }}{{ else }} section--alt{{ end }}">
+  <section class="section path {{ index (slice "tone-paper" "tone-canopy" "tone-paper" "tone-haze") $i }}">
     <div class="container path__inner">
       <header class="path__head">
         <span class="path__icon">{{ partial "icon.html" $p.icon }}</span>
@@ -36,7 +36,7 @@
   </section>
   {{- end }}
 
-  {{ partial "logos.html" (dict "id" "sponsors" "items" hugo.Data.sponsors "copy" .Params.sponsors "alt" false) }}
+  {{ partial "logos.html" (dict "id" "sponsors" "items" hugo.Data.sponsors "copy" .Params.sponsors "tone" "tone-paper") }}
 
   {{- with .Params.cta }}
   <section class="band">
