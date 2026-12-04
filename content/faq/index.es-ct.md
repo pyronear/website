@@ -38,7 +38,7 @@ groups:
   - q: "Quant costa?"
     a: "Depèn del nombre de punts alts que calgui equipar i de les càmeres ja instal·lades. Gràcies a una R+D voluntària i a un model sense ànim de lucre, els nostres preus són molt competitius. Alguns mecenes també financen estacions per a serveis amb pocs mitjans, com el Crédit Agricole d'Île-de-France per a bombers francesos. Escriviu-nos per a una estimació."
   - q: "On està ja desplegat Pyronear?"
-    a: "Més de 150 càmeres vigilen a França, amb 9 serveis de bombers socis. Pyronear és present a 6 països: Alemanya, l'Argentina, Bèlgica, Espanya, França i Xile."
+    a: "Més de 150 càmeres vigilen a França, amb 9 serveis de bombers socis. Pyronear és present a 7 països: Alemanya, l'Argentina, Bèlgica, Espanya, França, Itàlia i Xile."
     page: /deployments
     link: "Veure el mapa"
 - title: "Obertura i continuïtat"

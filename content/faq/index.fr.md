@@ -38,7 +38,7 @@ groups:
   - q: "Combien cela coûte-t-il ?"
     a: "Cela dépend du nombre de points hauts à équiper et des caméras déjà en place. Grâce à une R&D bénévole et à un modèle non lucratif, nos prix sont très compétitifs. Des mécènes financent aussi des stations pour les services aux moyens limités, comme le Crédit Agricole d'Île-de-France pour des SDIS. Écrivez-nous pour une estimation."
   - q: "Où Pyronear est-il déjà déployé ?"
-    a: "Plus de 150 caméras veillent en France, chez 9 SDIS partenaires. Pyronear est présent dans 6 pays : Allemagne, Argentine, Belgique, Chili, Espagne et France."
+    a: "Plus de 150 caméras veillent en France, chez 9 SDIS partenaires. Pyronear est présent dans 7 pays : Allemagne, Argentine, Belgique, Chili, Espagne, France et Italie."
     page: /deployments
     link: "Voir la carte"
 - title: "Ouverture et pérennité"

@@ -38,7 +38,7 @@ groups:
   - q: "How much does it cost?"
     a: "It depends on the number of high points to equip and on the cameras already in place. Thanks to volunteer R&D and a non-profit model, our prices are very competitive. Sponsors also fund stations for services with limited means, such as Crédit Agricole d'Île-de-France for French fire services. Write to us for an estimate."
   - q: "Where is Pyronear already deployed?"
-    a: "More than 150 cameras keep watch in France, with 9 partner fire services. Pyronear is present in 6 countries: Argentina, Belgium, Chile, France, Germany and Spain."
+    a: "More than 150 cameras keep watch in France, with 9 partner fire services. Pyronear is present in 7 countries: Argentina, Belgium, Chile, France, Germany, Italy and Spain."
     page: /deployments
     link: "See the map"
 - title: "Openness and continuity"
