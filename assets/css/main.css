@@ -1059,6 +1059,377 @@ h3 {
   }
 }
 
+/* Support: four ways in */
+.path__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.path__head {
+  position: sticky;
+  top: 6rem;
+}
+
+.path__icon {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: var(--space-m);
+  border-radius: 50%;
+  background: var(--teal);
+  color: #fff;
+}
+
+.path__icon svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.path__head h2 {
+  margin: 0 0 var(--space-xs);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+
+.path__who {
+  margin: 0;
+  color: var(--muted);
+}
+
+.path__items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--space-l);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.path__items li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 0 var(--space-s);
+  padding: var(--space-s) 0;
+  border-top: 1px solid var(--line);
+}
+
+.path__item-icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line);
+  color: var(--teal);
+}
+
+.path__item-icon svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.path__items h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.path__items h3 a {
+  color: inherit;
+  text-decoration: underline 1.5px var(--amber);
+  text-underline-offset: 4px;
+}
+
+.path__items p {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.path__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: var(--space-m) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.path__links a,
+.path__links li > span {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--teal);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.path__note {
+  margin: var(--space-m) 0 0;
+  padding: var(--space-s) var(--space-m);
+  border-left: 3px solid var(--amber);
+  background: rgb(251 180 0 / 10%);
+}
+
+.path__body > .text-link {
+  display: inline-block;
+  margin-top: var(--space-m);
+}
+
+@media (max-width: 900px) {
+  .path__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-m);
+  }
+
+  .path__head {
+    position: static;
+  }
+
+  .path__items {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Get involved: a pointer boxes the smoke, labels it and confirms, in an 8 s cycle played twice (pointer, box, label,
+   button, toast each follow the same clock). The base styles are the finished annotation: it stays after the second
+   cycle, and shows at once when motion is reduced. Hovering pauses it. */
+.annot:hover * {
+  animation-play-state: paused;
+}
+
+.annot {
+  --tl-x: calc(var(--x) * 1%);
+  --tl-y: calc(var(--y) * 1%);
+  --br-x: calc((var(--x) + var(--w)) * 1%);
+  --br-y: calc((var(--y) + var(--h)) * 1%);
+  --ok-x: calc(100% - 3rem);
+  --ok-y: calc(100% - 1.5rem);
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--deep);
+  box-shadow: 0 30px 60px -30px rgb(14 46 42 / 45%);
+  color: #fff;
+  font-size: 0.8rem;
+}
+
+.annot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.annot__tool,
+.annot__done {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: rgb(6 46 44 / 85%);
+  font-weight: 600;
+}
+
+.annot__tool {
+  top: 0.75rem;
+  left: 0.75rem;
+}
+
+.annot__tool svg,
+.annot__done svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.annot__box {
+  position: absolute;
+  top: var(--tl-y);
+  left: var(--tl-x);
+  width: calc(var(--w) * 1%);
+  height: calc(var(--h) * 1%);
+  border: 2px solid var(--amber);
+  border-radius: 3px;
+  animation: annot-box 8s 2;
+}
+
+@keyframes annot-box {
+  0%,
+  25% {
+    width: 0;
+    height: 0;
+    opacity: 0;
+  }
+
+  26% {
+    width: 0;
+    height: 0;
+    opacity: 1;
+  }
+
+  44%,
+  93% {
+    width: calc(var(--w) * 1%);
+    height: calc(var(--h) * 1%);
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.annot__box span {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--amber);
+  color: var(--ink);
+  font-weight: 700;
+  transform: translateX(-50%);
+  animation: annot-label 8s 2;
+}
+
+@keyframes annot-label {
+  0%,
+  46% {
+    opacity: 0;
+  }
+
+  50%,
+  93% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.annot__ok {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 6px;
+  background: var(--amber);
+  color: var(--ink);
+  font-weight: 700;
+  animation: annot-press 8s 2;
+}
+
+@keyframes annot-press {
+  0%,
+  70%,
+  77%,
+  100% {
+    transform: none;
+  }
+
+  73% {
+    background: var(--amber-deep);
+    transform: scale(0.92);
+  }
+}
+
+.annot__done {
+  bottom: 0.75rem;
+  left: 0.75rem;
+  max-width: calc(100% - 8rem);
+  animation: annot-done 8s 2;
+}
+
+@keyframes annot-done {
+  0%,
+  75% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  79%,
+  93% {
+    opacity: 1;
+    transform: none;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* The pointer's tip is its top-left corner */
+.annot__pointer {
+  position: absolute;
+  top: var(--ok-y);
+  left: var(--ok-x);
+  width: 1.4rem;
+  height: 1.4rem;
+  margin: -0.2rem 0 0 -0.3rem;
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  opacity: 0;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 35%));
+  animation: annot-pointer 8s 2;
+}
+
+@keyframes annot-pointer {
+  0% {
+    top: 85%;
+    left: 45%;
+    opacity: 0;
+  }
+
+  8% {
+    top: 85%;
+    left: 45%;
+    opacity: 1;
+  }
+
+  22%,
+  26% {
+    top: var(--tl-y);
+    left: var(--tl-x);
+    opacity: 1;
+  }
+
+  44%,
+  52% {
+    top: var(--br-y);
+    left: var(--br-x);
+    opacity: 1;
+  }
+
+  68%,
+  86% {
+    top: var(--ok-y);
+    left: var(--ok-x);
+    opacity: 1;
+  }
+
+  92%,
+  100% {
+    top: var(--ok-y);
+    left: var(--ok-x);
+    opacity: 0;
+  }
+}
+
 /* Collapsible blocks (fold shortcode) */
 .fold {
   margin: 1rem 0;

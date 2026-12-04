@@ -27,6 +27,7 @@ hugo --gc --minify
 | Outlines of each country's departments or regions (generated, do not edit by hand) | `data/maps/<country>.json` |
 | Partners | `data/partners.yaml` |
 | Supporters | `data/sponsors.yaml` |
+| Get involved opening (an image being annotated) | `layouts/_partials/annotation.html`, on `content/support/annotation.jpg`, an AI-generated camera view; if it changes, update the smoke box (`--x --y --w --h`, percent of the image) |
 | News items | `data/news.yaml` |
 | FAQ (questions by theme, linked from the footer; also published as schema.org `FAQPage` data for search engines) | `groups` in `content/faq/index.<lang>.md` (`q`, `a`, and optionally `page` plus `link` for a link to another page), markup in `layouts/faq.html`. Only state what Pyronear can back up |
 | Site settings, languages, social links | `hugo.toml` |
