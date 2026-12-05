@@ -33,6 +33,9 @@
   /* The identity kit: terrain contours and a conifer skyline (masks, so any colour), a hand-drawn stroke, a paper grain */
   --contours: url("/img/contours.svg");
   --treeline: url("/img/treeline.svg");
+  --ridge: url("/img/ridge.svg");
+  --ridge-soft: url("/img/ridge-soft.svg");
+  --canopy: #d5dfc7;
   --stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 176 12'%3E%3Cpath fill='%23fbb400' d='M2 7.500C20 3 42 3.500 64 4.500S118 4 150 2C158 1.500 166 2 174 3.500 150 7 118 9.500 84 9.500 52 9.500 24 10.500 2 7.500Z'/%3E%3C/svg%3E");
   --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .22 0 0 0 0 .12 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -231,6 +234,16 @@ h3 {
 .btn--go:hover::after,
 .text-link:hover::after {
   transform: translateX(3px);
+}
+
+/* Read by screen readers, not shown (the "opens a new tab" hint on outside links) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Navigation */
@@ -935,6 +948,63 @@ h3 {
   background: var(--haze) var(--grain);
 }
 
+/* ---- Section skins: a colour and an edge chosen by what the section says, not by alternation ----
+   paper / haze (cream): explanations, with a gentle swell at the top edge.
+   canopy (sage): "where" and "proof", the land itself: terrain contours and rolling hills.
+   The edge is drawn in the section's own colour and rises over the section above it. */
+.tone-paper { --bg: var(--paper); }
+.tone-haze { --bg: var(--haze); }
+.tone-canopy { --bg: var(--canopy); }
+
+.tone-paper,
+.tone-haze,
+.tone-canopy {
+  --edge: clamp(26px, 4vw, 56px);
+  --edge-mask: var(--ridge-soft);
+  position: relative;
+  isolation: isolate;
+  background: var(--bg) var(--grain);
+}
+
+.tone-canopy {
+  --edge: clamp(36px, 6vw, 80px);
+  --edge-mask: var(--ridge);
+}
+
+/* The edge wears the same grain as the section, or it reads as a flat strip */
+.tone-paper::after,
+.tone-haze::after,
+.tone-canopy::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: var(--edge);
+  background: var(--bg) var(--grain);
+  pointer-events: none;
+  -webkit-mask: var(--edge-mask) repeat-x left bottom / auto 100%;
+  mask: var(--edge-mask) repeat-x left bottom / auto 100%;
+}
+
+/* Contours run up into the edge: the mask is the contour lines, kept inside the edge shape plus the section */
+.tone-canopy::before {
+  content: "";
+  background: var(--teal);
+  opacity: 0.1;
+  position: absolute;
+  inset: calc(var(--edge) * -1) 0 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask: var(--contours) center / cover no-repeat, var(--edge-mask) left top / auto var(--edge) repeat-x,
+    linear-gradient(#000 0 0) left bottom / 100% calc(100% - var(--edge)) no-repeat;
+  -webkit-mask-composite: source-in, source-over;
+  mask: var(--contours) center / cover no-repeat, var(--edge-mask) left top / auto var(--edge) repeat-x,
+    linear-gradient(#000 0 0) left bottom / 100% calc(100% - var(--edge)) no-repeat;
+  mask-composite: intersect, add;
+}
+
 .eyebrow {
   margin: 0 0 var(--space-xs);
   color: var(--amber-ink);
@@ -1047,6 +1117,238 @@ h3 {
     height: 2px;
     background: repeating-linear-gradient(90deg, rgb(5 69 70 / 28%) 0 6px, transparent 6px 12px);
   }
+}
+
+/* Get involved opens straight onto the ways in: no treeline, their section's own edge rises into the opening */
+.page-hero:has(+ .tone-canopy > .ways) {
+  padding-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+.page-hero:has(+ .tone-canopy > .ways)::after {
+  content: none;
+}
+
+/* Sponsors: logos in grey until hovered, so no brand colour competes with the page */
+.logo-strip--muted img {
+  filter: grayscale(1);
+  mix-blend-mode: multiply;
+  opacity: 0.7;
+  transition: filter 0.15s, opacity 0.15s;
+}
+
+.logo-strip--muted a:hover img,
+.logo-strip--muted a:focus-visible img {
+  filter: none;
+  opacity: 1;
+}
+
+/* Support: four ways in, collapsible cards. Closed, they read as a list of choices; open, the things to do */
+.way {
+  margin-top: var(--space-s);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.way:first-child {
+  margin-top: 0;
+}
+
+.way:hover,
+.way[open] {
+  border-color: var(--teal);
+  box-shadow: var(--shadow);
+}
+
+.way summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-m);
+  padding: var(--space-m) var(--space-l);
+  cursor: pointer;
+  list-style: none;
+}
+
+.way summary::-webkit-details-marker {
+  display: none;
+}
+
+.way .path__icon {
+  margin: 0;
+}
+
+.way h2 {
+  margin: 0 0 0.2rem;
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+}
+
+.section .way h2::after {
+  content: none;
+}
+
+.way[open] .fold__chevron {
+  transform: rotate(-135deg);
+}
+
+/* The body lines up with the title, past the icon */
+.way__body {
+  padding: 0 var(--space-l) var(--space-l) calc(var(--space-l) + 3.5rem + var(--space-m));
+}
+
+.path__icon {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: var(--space-m);
+  border-radius: 50%;
+  background: var(--teal);
+  color: #fff;
+}
+
+.path__icon svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.path__who {
+  margin: 0;
+  color: var(--muted);
+}
+
+.path__items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--space-l);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.path__items li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 0 var(--space-s);
+  padding: var(--space-s) 0;
+  border-top: 1px solid var(--line);
+}
+
+.path__item-icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line);
+  color: var(--teal);
+}
+
+.path__item-icon svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.path__items h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.path__items h3 a {
+  color: inherit;
+  text-decoration: underline 1.5px var(--amber);
+  text-underline-offset: 4px;
+}
+
+.path__items p {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.path__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: var(--space-m) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.path__links a,
+.path__links li > span {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--teal);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.path__note {
+  margin: var(--space-m) 0 0;
+  padding: var(--space-s) var(--space-m);
+  border-left: 3px solid var(--amber);
+  background: rgb(251 180 0 / 10%);
+}
+
+.path__body > .text-link {
+  display: inline-block;
+  margin-top: var(--space-m);
+}
+
+@media (max-width: 900px) {
+  .way summary {
+    gap: var(--space-s);
+    padding: var(--space-s) var(--space-m);
+  }
+
+  .way .path__icon {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .way__body {
+    padding: 0 var(--space-m) var(--space-m);
+  }
+
+  .path__items {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Get involved opening: a pulse runs from each way in to the tower, then the camera frames the smoke (5 s loop) */
+.contribute svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: 0 30px 60px -30px rgb(14 46 42 / 45%);
+}
+
+.contribute__pulse {
+  stroke-dasharray: 8 100;
+  stroke-dashoffset: 8;
+  animation: contribute-pulse 5s calc(var(--i) * 0.3s) ease-in-out infinite;
+}
+
+.contribute__spot {
+  animation: contribute-spot 5s ease-out infinite;
+}
+
+@keyframes contribute-pulse {
+  0% { stroke-dashoffset: 8; }
+  40%, 100% { stroke-dashoffset: -100; }
+}
+
+@keyframes contribute-spot {
+  0%, 52% { opacity: 0; }
+  60%, 92% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 /* Collapsible blocks (fold shortcode) */
@@ -1170,6 +1472,57 @@ h3 {
   color: var(--muted);
   font-size: clamp(1.05rem, 1.5vw, 1.2rem);
   opacity: 1;
+}
+
+/* The same opening with a visual of its own (page-hero.html): a larger title and lead beside it, stacked below 900px */
+.page-hero {
+  padding-top: clamp(3rem, 7vw, 5.5rem);
+}
+
+.page-hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.page-hero h1 {
+  margin-bottom: var(--space-m);
+  font-size: clamp(2.6rem, 5.6vw, 4.5rem);
+}
+
+.page-hero .lead {
+  max-width: 26ch;
+  color: var(--ink);
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+}
+
+/* Its visual: a card in the viewfinder corners, a line of caption under it */
+.visual {
+  margin: 0;
+}
+
+.visual figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin-top: var(--space-s);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 900px) {
+  .page-hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-l);
+  }
+}
+
+/* Long one-word titles ("Desplegaments") fit whole on the narrowest phones */
+@media (max-width: 360px) {
+  .page-hero h1 {
+    font-size: 2.2rem;
+  }
 }
 
 /* Viewfinder corners, the detection brackets, around a photo */
