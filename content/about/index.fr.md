@@ -1,53 +1,83 @@
 ---
 title: À propos
 slug: a-propos
-description: Une association d'intérêt général qui construit un commun numérique pour détecter les feux de forêt.
+description: Une association d'intérêt général qui développe des outils ouverts pour détecter les feux de forêt.
+story:
+  title: "Notre histoire"
+  beats:
+  - label: "Mars 2020"
+    text: "Pyronear est née de la rencontre d'ingénieurs et de data scientists bénévoles, lors d'une saison de Data for Good. Ils étaient convaincus que l'intelligence artificielle pouvait aider les pompiers à repérer les départs de feu avant qu'ils ne deviennent incontrôlables."
+  - label: "Dès le départ"
+    text: "Face à des solutions propriétaires coûteuses, inaccessibles aux petits services d'incendie, ils ont choisi de bâtir une solution de détection précoce ouverte, sobre en énergie et en coût, co-construite avec les sapeurs-pompiers."
+  - label: "Aujourd'hui"
+    text: "Les caméras Pyronear veillent sur les forêts aux côtés des sapeurs-pompiers, en France et au-delà. Une quinzaine de contributeurs réguliers, des projets étudiants, des hackathons et du mécénat de compétences font avancer le projet toute l'année."
+  legal: "Pyronear est une association loi 1901 à but non lucratif et d'intérêt général, basée à Paris."
+mission:
+  title: "Notre mission"
+  intro: "Démocratiser des solutions technologiques sobres, ouvertes et collaboratives de lutte contre les incendies de forêt, au service des écosystèmes et des citoyens."
+  items:
+  - icon: camera
+    title: "Détecter"
+    text: "Repérer les départs de feu le plus tôt possible, pour une intervention rapide qui limite les surfaces brûlées, les émissions et les pertes de biodiversité."
+  - icon: shield
+    title: "Rendre accessible"
+    text: "Mettre cette technologie à la portée de tous les services d'incendie et de secours, y compris les petits SDIS ruraux."
+  - icon: share
+    title: "Partager"
+    text: "Ouvrir nos connaissances : code, modèles, jeux de données et retours d'expérience."
+    page: /open-approach
+    link: "Notre démarche ouverte"
+  - icon: people
+    title: "Fédérer"
+    text: "Réunir bénévoles, chercheurs et pompiers autour d'un commun numérique utile à l'adaptation au changement climatique."
 values:
-  title: Nos valeurs
-  cards:
-  - icon: /img/cards_icons/opensource.svg
-    title: Open source
-    text: Tout notre code est disponible en accès libre et co-développé par nos bénévoles. Nous pensons que l'intelligence collective est la meilleure façon de résoudre un problème complexe.
-  - icon: /img/cards_icons/radar-2.svg
-    title: Détection précoce
-    text: Pour lutter efficacement contre les feux de forêt il est important de les détecter de façon précoce pour permettre une intervention rapide des services d’incendie et de secours et ainsi limiter leur impact.
-  - icon: /img/cards_icons/share.svg
-    title: Open data
-    text: Nous construisons, à l’aide de nos partenaires et bénévoles, un dataset que nous partageons en open data, afin que les images collectées et annotées puissent servir au plus grand nombre.
-  - icon: /img/cards_icons/savings-solid.svg
-    title: Économique
-    text: Notre R&D est faite par des bénévoles, notre dispositif est sobre et notre association est à but non lucratif, ce qui nous permet de proposer des prix très compétitifs afin de faciliter un déploiement sur le territoire.
-  - icon: /img/cards_icons/eco.svg
-    title: Énergétiquement sobre
-    text: Nous sommes dans une démarche dite low-tech, nous avons construit un dispositif peu consommateur permettant un déploiement plus facile et une utilisation plus raisonnée de nos précieuses ressources.
-  - icon: /img/cards_icons/rocket.svg
-    title: Performance
-    text: Nos experts en intelligence artificielle suivent activement l’actualité de ce domaine en pleine ébullition afin de faire bénéficier Pyronear de ses dernières avancées.
-  - icon: /img/cards_icons/auto-awesome.svg
-    title: Automatique
-    text: Nous proposons une solution complètement automatisée afin de libérer du temps aux pompiers.
-  - icon: /img/cards_icons/grid-view-solid.svg
-    title: Modulable
-    text: Nous proposons un système de détection complet mais notre dispositif a été pensé pour fonctionner avec le matériel existant (utilisation de caméras déjà en place, connexion avec nexSIS …)
+  title: "Nos valeurs"
+  groups:
+  - title: "Ouvert"
+    items:
+    - icon: code
+      title: "Open source"
+      text: "Tout notre code est libre et co-développé par nos bénévoles."
+    - icon: share
+      title: "Open data"
+      text: "Les images collectées et annotées avec nos partenaires sont partagées en open data, pour servir au plus grand nombre."
+    - icon: grid
+      title: "Modulable"
+      text: "Un système de détection complet, pensé pour fonctionner avec les caméras et logiciels déjà en place, dont nexSIS."
+  - title: "Sobre"
+    items:
+    - icon: coin
+      title: "Économique"
+      text: "R&D bénévole et modèle non lucratif : des prix très compétitifs."
+    - icon: leaf
+      title: "Sobre en énergie"
+      text: "Un dispositif low-tech, peu consommateur."
+    - icon: spark
+      title: "Automatique"
+      text: "Entièrement automatisé, pour libérer du temps aux pompiers."
+  - title: "Efficace"
+    items:
+    - icon: smoke
+      title: "Détection précoce"
+      text: "Une fumée repérée tôt, c'est une intervention plus rapide et plus petite."
+    - icon: bolt
+      title: "Performance"
+      text: "Nos experts en IA intègrent les dernières avancées."
+    - icon: flame
+      title: "Avec les pompiers"
+      text: "Chaque déploiement est co-construit avec les équipes locales."
+community:
+  text: "**Plus de 150 bénévoles** font avancer Pyronear depuis 2020, convaincus que l'intelligence collective est la meilleure façon de résoudre un problème complexe."
+  roles:
+  - icon: chart
+    label: "Data scientists"
+  - icon: code
+    label: "Développeurs"
+  - icon: pen
+    label: "Designers"
+  - icon: flame
+    label: "Sapeurs-pompiers"
+join:
+  title: "Vous avez sûrement votre place parmi nous"
+  link: "Voir comment aider"
 ---
-
-## Notre histoire
-
-Pyronear est née en mars 2020 de la rencontre d'ingénieurs et de data scientists bénévoles, lors d'une saison de Data for Good. Ils étaient convaincus que l'intelligence artificielle pouvait aider les pompiers à repérer les départs de feu avant qu'ils ne deviennent incontrôlables.
-
-Face à des solutions propriétaires coûteuses, inaccessibles aux petits services d'incendie, ils ont choisi de bâtir un commun numérique : une détection précoce open source, sobre en énergie et en coût, co-construite avec les sapeurs-pompiers.
-
-## Notre mission
-
-Démocratiser des solutions technologiques sobres, ouvertes et collaboratives de lutte contre les incendies de forêt, au service des écosystèmes et des citoyens. Concrètement :
-
-- **Détecter** les départs de feu le plus tôt possible, pour une intervention rapide qui limite les surfaces brûlées, les émissions et les pertes de biodiversité.
-- **Rendre accessible** cette technologie à tous les services d'incendie et de secours, y compris les petits SDIS ruraux.
-- **Partager** des connaissances ouvertes : code, modèles, jeux de données et retours d'expérience. [Notre démarche ouverte]({{< relref "/open-approach" >}}).
-- **Fédérer** une communauté de bénévoles, de chercheurs et de pompiers autour d'un commun utile à l'adaptation au changement climatique.
-
-## Une communauté
-
-Plus de 150 bénévoles ont contribué au projet depuis 2020 : data scientists, développeurs, designers et sapeurs-pompiers. Une quinzaine de contributeurs réguliers, des projets étudiants avec des écoles d'ingénieurs, des hackathons et du mécénat de compétences font avancer Pyronear toute l'année.
-
-Pyronear est une association loi 1901 à but non lucratif et d'intérêt général, basée à Paris.
