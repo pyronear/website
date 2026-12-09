@@ -29,7 +29,7 @@ mission:
     link: "El nostre enfocament obert"
   - icon: people
     title: "Aplegar"
-    text: "Unir voluntaris, investigadors i bombers al voltant d'un projecte útil per adaptar-se al canvi climàtic."
+    text: "Unir voluntaris, investigadors i bombers al voltant d'un bé comú digital útil per adaptar-se al canvi climàtic."
 values:
   title: "Els nostres valors"
   groups:

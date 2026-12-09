@@ -2251,11 +2251,11 @@ h3 {
 }
 
 /* About opens straight onto the story: no treeline, the story's own edge rises into the opening */
-.page-hero:has(.crew) {
+.page-hero:has(.community) {
   padding-bottom: clamp(3rem, 6vw, 4.5rem);
 }
 
-.page-hero:has(.crew)::after {
+.page-hero:has(.community)::after {
   content: none;
 }
 
@@ -2520,23 +2520,23 @@ h3 {
   }
 }
 
-/* About opening: the people around a camera, drawn on a card */
-.crew svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: var(--radius);
-  box-shadow: 0 30px 60px -30px rgb(14 46 42 / 45%);
+/* The roles under the community line, each with its icon */
+.community__roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin: var(--space-m) 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
 }
 
-/* The roles under it, each with the icon of its badge */
-.crew figcaption span {
+.community__roles span {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
 }
 
-.crew figcaption svg {
+.community__roles .icon {
   width: 1rem;
   height: 1rem;
   color: var(--teal);

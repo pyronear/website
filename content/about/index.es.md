@@ -29,7 +29,7 @@ mission:
     link: "Nuestro enfoque abierto"
   - icon: people
     title: "Reunir"
-    text: "Unir a voluntarios, investigadores y bomberos en torno a un proyecto útil para adaptarse al cambio climático."
+    text: "Unir a voluntarios, investigadores y bomberos en torno a un bien común digital útil para adaptarse al cambio climático."
 values:
   title: "Nuestros valores"
   groups:

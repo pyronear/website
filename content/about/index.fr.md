@@ -29,7 +29,7 @@ mission:
     link: "Notre démarche ouverte"
   - icon: people
     title: "Fédérer"
-    text: "Réunir bénévoles, chercheurs et pompiers autour d'un projet utile à l'adaptation au changement climatique."
+    text: "Réunir bénévoles, chercheurs et pompiers autour d'un commun numérique utile à l'adaptation au changement climatique."
 values:
   title: "Nos valeurs"
   groups:

@@ -29,7 +29,7 @@ mission:
     link: "Our open approach"
   - icon: people
     title: "Unite"
-    text: "Bring volunteers, researchers and firefighters together around a project that helps regions adapt to climate change."
+    text: "Bring volunteers, researchers and firefighters together around a digital commons that helps regions adapt to climate change."
 values:
   title: "Our values"
   groups:

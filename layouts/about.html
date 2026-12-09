@@ -1,18 +1,16 @@
 {{ define "main" }}
   {{- $lang := site.Language.Lang }}
 
-  {{/* Opening: the title, the mission in one line and the community in one more, beside the people who make the project.
-     The page-hero markup, with the community line under the lead. */}}
+  {{/* Opening: the title, the mission in one line, the community in one more and the roles in it.
+     Text only until a team photo can sit beside it, as on the other pages. */}}
   <section class="page-header page-hero">
-    <div class="container page-hero__inner">
-      <div>
-        <h1>{{ .Title }}</h1>
-        <p class="lead">{{ .Description }}</p>
-        {{- with .Params.community }}
-        <p class="community">{{ .text | markdownify }}</p>
-        {{- end }}
-      </div>
-      {{ partial "crew.html" . }}
+    <div class="container">
+      <h1>{{ .Title }}</h1>
+      <p class="lead">{{ .Description }}</p>
+      {{- with .Params.community }}
+      <p class="community">{{ .text | markdownify }}</p>
+      <p class="community__roles">{{ range .roles }}<span>{{ partial "icon.html" .icon }}{{ .label }}</span>{{ end }}</p>
+      {{- end }}
     </div>
   </section>
 
