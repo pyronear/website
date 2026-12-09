@@ -1057,8 +1057,7 @@ h3 {
   color: var(--muted);
 }
 
-.logo-card:hover,
-.media-card:hover {
+.logo-card:hover {
   box-shadow: var(--shadow);
   transform: translateY(-2px);
 }
@@ -1240,6 +1239,57 @@ h3 {
   color: var(--muted);
   font-size: clamp(1.05rem, 1.5vw, 1.2rem);
   opacity: 1;
+}
+
+/* The same opening with a visual of its own (page-hero.html): a larger title and lead beside it, stacked below 900px */
+.page-hero {
+  padding-top: clamp(3rem, 7vw, 5.5rem);
+}
+
+.page-hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.page-hero h1 {
+  margin-bottom: var(--space-m);
+  font-size: clamp(2.6rem, 5.6vw, 4.5rem);
+}
+
+.page-hero .lead {
+  max-width: 26ch;
+  color: var(--ink);
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+}
+
+/* Its visual: a card in the viewfinder corners, a line of caption under it */
+.visual {
+  margin: 0;
+}
+
+.visual figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin-top: var(--space-s);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 900px) {
+  .page-hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-l);
+  }
+}
+
+/* Long one-word titles ("Desplegaments") fit whole on the narrowest phones */
+@media (max-width: 360px) {
+  .page-hero h1 {
+    font-size: 2.2rem;
+  }
 }
 
 /* Viewfinder corners, the detection brackets, around a photo */
@@ -1625,6 +1675,269 @@ h3 {
   .alert-block {
     grid-template-columns: 1fr;
     gap: var(--space-l);
+  }
+}
+
+/* Deployments opens straight onto the page: no treeline, the next section's own edge rises into the opening */
+.page-hero:has(.coverage) {
+  padding-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+.page-hero:has(.coverage)::after {
+  content: none;
+}
+
+/* Deployments: the coverage study, a relief map. Point i is kept at 1.2s + i x 1.6s and sweeps for 1.4s; the share of
+   forest in view steps up as each sweep ends. It plays once; the base styles are the end state. */
+/* The card itself */
+.coverage {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: 0 30px 60px -30px rgb(14 46 42 / 45%);
+}
+
+@property --sweep {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 360deg;
+}
+
+.coverage {
+  background: var(--paper);
+}
+
+.coverage__seen img,
+.coverage__sweep,
+.coverage__site.is-kept {
+  --kept-at: calc(1.2s + var(--i) * 1.6s);
+  --seen-at: calc(2.6s + var(--i) * 1.6s);
+}
+
+.coverage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.coverage__seen img {
+  position: absolute;
+  inset: 0;
+  -webkit-mask: conic-gradient(from 0deg at var(--x) var(--y), #000 var(--sweep), #0000 0);
+  mask: conic-gradient(from 0deg at var(--x) var(--y), #000 var(--sweep), #0000 0);
+  animation: coverage-sweep 1.4s var(--kept-at) cubic-bezier(0.45, 0, 0.55, 1) backwards;
+}
+
+@keyframes coverage-sweep {
+  from {
+    --sweep: 0deg;
+  }
+}
+
+.coverage svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.coverage__sweep {
+  stroke: var(--teal);
+  stroke-width: 1;
+  opacity: 0;
+  transform-box: view-box;
+  animation: coverage-radius 1.4s var(--kept-at) cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+@keyframes coverage-radius {
+  0% {
+    opacity: 0.7;
+    transform: none;
+  }
+
+  85% {
+    opacity: 0.7;
+  }
+
+  100% {
+    opacity: 0;
+    transform: rotate(360deg);
+  }
+}
+
+.coverage__site {
+  fill: var(--paper);
+  stroke: var(--teal);
+  stroke-width: 1.5;
+  opacity: 0.45;
+  animation: coverage-candidate 6.2s calc(0.2s + var(--n) * 0.08s) backwards;
+}
+
+@keyframes coverage-candidate {
+  0% {
+    opacity: 0;
+  }
+
+  5%,
+  92% {
+    opacity: 1;
+  }
+}
+
+.coverage__site.is-kept {
+  opacity: 1;
+  animation: fade-in 0.4s calc(0.2s + var(--n) * 0.08s) backwards;
+}
+
+.coverage__site.is-kept circle {
+  fill: var(--amber);
+  stroke: var(--teal);
+  stroke-width: 2;
+  animation: coverage-pick var(--kept-at) step-end backwards;
+}
+
+@keyframes coverage-pick {
+  from {
+    fill: var(--paper);
+    stroke-width: 1.5;
+    r: 4.5;
+  }
+}
+
+.coverage svg text {
+  fill: var(--ink);
+  font: 600 13px var(--sans);
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.coverage__site.is-kept text {
+  animation: fade-in 0.4s var(--seen-at) backwards;
+}
+
+.coverage__scale path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.coverage__scale text {
+  font-weight: 500;
+  font-size: 12px;
+  text-anchor: middle;
+}
+
+.coverage__readout {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgb(249 247 239 / 92%);
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.coverage__readout p {
+  margin: 0;
+}
+
+.coverage__readout p:first-child {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.coverage__readout .coverage__pct {
+  display: grid;
+  margin: 0.2rem 0 0.1rem;
+  color: var(--teal);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.coverage__pct span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  animation: coverage-show 1.6s calc(1s + var(--j) * 1.6s);
+}
+
+.coverage__pct span:first-child {
+  animation-delay: 0s;
+  animation-duration: 2.6s;
+}
+
+.coverage__pct span:last-child {
+  opacity: 1;
+  animation: coverage-hide calc(1s + var(--j) * 1.6s);
+}
+
+@keyframes coverage-show {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes coverage-hide {
+  from,
+  to {
+    opacity: 0;
+  }
+}
+
+.coverage__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.coverage__legend i {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 2px;
+}
+
+.coverage__legend .is-candidate,
+.coverage__legend .is-kept {
+  border: 1.5px solid var(--teal);
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.coverage__legend .is-kept {
+  border-width: 2px;
+  background: var(--amber);
+}
+
+.coverage__legend .is-seen {
+  background: #f4c552;
+}
+
+.coverage__legend .is-hidden {
+  background: #c6d6b4;
+}
+
+@media (max-width: 600px) {
+  .coverage__readout {
+    top: 0.5rem;
+    left: 0.5rem;
+    padding: 0.35rem 0.6rem;
+    font-size: 0.75rem;
+  }
+
+  .coverage__readout p:first-child {
+    display: none;
+  }
+
+  .coverage__readout .coverage__pct {
+    margin-top: 0;
+    font-size: 1.25rem;
   }
 }
 
@@ -2254,57 +2567,136 @@ h3 {
   margin-top: 4rem;
 }
 
-.news-list {
+/* News archive: one block per year, the year large in a narrow column (it stays in view while its rows scroll past),
+   then ruled rows of outlet and format, headline and month */
+.press-year {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 0.75rem 1.25rem;
-  margin: 2rem 0 0;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: var(--space-m);
+  padding-top: var(--space-m);
+  border-top: 2px solid var(--ink);
+}
+
+.press-year + .press-year {
+  margin-top: var(--space-l);
+}
+
+.press-year h3 {
+  position: sticky;
+  top: 6rem;
+  align-self: start;
+  margin: 0;
+  color: var(--teal);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.press-log {
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.news-list a {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  height: 100%;
-  padding: 0.9rem 1rem;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+.press-log li + li {
+  border-top: 1px solid var(--line);
+}
+
+.press-log a {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr) 6.5rem 1rem;
+  gap: var(--space-m);
+  align-items: baseline;
+  padding: 0.85rem 0;
   color: inherit;
   text-decoration: none;
 }
 
-.news-list a:hover {
-  border-color: var(--teal);
+.press-log li:first-child a {
+  padding-top: 0.2rem;
 }
 
-.news-list__logo {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 72px;
-  height: 44px;
+.press-log__outlet {
+  color: var(--teal);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-.news-list__logo img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.news-list__outlet {
+.press-log__outlet small {
   display: block;
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.press-log__title {
+  color: var(--ink);
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.press-log__month {
   color: var(--muted);
   font-size: 0.85rem;
+  text-align: right;
 }
 
-.news-list__title {
-  display: block;
-  font-weight: 600;
-  line-height: 1.35;
+.press-log svg {
+  align-self: center;
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s ease;
 }
+
+.press-log a:hover .press-log__title,
+.press-log a:focus-visible .press-log__title {
+  text-decoration: underline 1.5px var(--amber);
+  text-underline-offset: 4px;
+}
+
+.press-log a:hover svg {
+  stroke: var(--teal);
+  transform: translate(2px, -2px);
+}
+
+/* Narrow screens: the year above its rows; outlet and month on one line, the headline under them */
+@media (max-width: 760px) {
+  .press-year {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-s);
+  }
+
+  .press-year h3 {
+    position: static;
+  }
+
+  .press-log a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.3rem var(--space-s);
+  }
+
+  .press-log__title {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .press-log svg {
+    display: none;
+  }
+}
+
 
 /* FAQ: one block per theme, the theme in a narrow column, then ruled questions that open in place */
 .faq-group {
@@ -2911,96 +3303,153 @@ h3 {
 }
 
 /* Partners and sponsors */
+/* Partners on the Deployments page: a quiet directory, not a wall of cards. Each partner is a row under a hairline:
+   its logo with no box, greyed and multiplied into the section colour (in colour on hover), then its name and one line. */
 .logos {
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0 var(--space-l);
 }
 
 .logo-card {
   display: flex;
-  flex-direction: column;
-  padding: 1.25rem;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
   color: inherit;
   text-decoration: none;
-  transition: box-shadow 0.15s, transform 0.15s;
 }
 
+.logo-card:hover {
+  box-shadow: none;
+  transform: none;
+}
+
+/* A fixed slot; the logo keeps its aspect ratio and is capped in pixels, not percent, so it never overflows the slot */
 .logo-card__img {
-  display: grid;
-  place-items: center;
-  height: 96px;
-  margin-bottom: 1rem;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 48px;
+  overflow: hidden;
 }
 
 .logo-card__img img {
-  max-height: 96px;
-  max-width: 80%;
-  object-fit: contain;
+  width: auto;
+  height: auto;
+  max-width: 80px;
+  max-height: 48px;
+  filter: grayscale(1);
+  mix-blend-mode: multiply;
+  opacity: 0.7;
+  transition: filter 0.2s, opacity 0.2s;
+}
+
+.logo-card:hover .logo-card__img img,
+.logo-card:focus-visible .logo-card__img img {
+  filter: none;
+  opacity: 1;
 }
 
 .logo-card h3 {
-  font-size: 1.15rem;
+  margin: 0;
+  font-size: 1rem;
+  transition: color 0.15s;
+}
+
+.logo-card:hover h3 {
+  color: var(--teal);
 }
 
 .logo-card p {
-  margin: 0;
+  margin: 0.1rem 0 0;
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
 }
 
-/* Media */
+/* Press: the featured mentions, each under the outlet's own share image, all cropped alike to 16:9, then the outlet in
+   small capitals, the headline, and format and month */
 .media {
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-l);
 }
 
 .media-card {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  gap: var(--space-s);
   color: inherit;
   text-decoration: none;
-  transition: box-shadow 0.15s, transform 0.15s;
 }
 
-.media-card__img {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  background: var(--bg-alt);
+.media-card__image {
+  overflow: hidden;
+  margin-bottom: var(--space-xs);
+  border-radius: 6px;
+  background: var(--line);
 }
 
-.media-card__img img {
+.media-card__image img {
+  display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
+  transition: transform 0.4s ease;
 }
 
-.media-card__img .media-card__logo {
-  position: absolute;
-  left: 0.75rem;
-  bottom: 0.75rem;
-  width: auto;
-  max-width: 55%;
-  height: 32px;
-  padding: 0.35rem 0.6rem;
-  object-fit: contain;
-  background: #fff;
-  border-radius: 8px;
+.media-card:hover .media-card__image img {
+  transform: scale(1.03);
 }
 
-.media-card__body {
-  padding: 1rem 1.25rem 1.25rem;
+.media-card__outlet {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--teal);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.media-card__outlet svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s ease;
+}
+
+.media-card:hover .media-card__outlet svg {
+  stroke: var(--teal);
+  transform: translate(2px, -2px);
 }
 
 .media-card h3 {
-  font-size: 1.05rem;
+  margin: 0 0 var(--space-xs);
+  color: var(--ink);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: pretty;
 }
 
-.media-card time {
+.media-card:hover h3,
+.media-card:focus-visible h3 {
+  text-decoration: underline 1.5px var(--amber);
+  text-underline-offset: 4px;
+}
+
+.media-card__meta {
+  margin-top: auto;
   color: var(--muted);
   font-size: 0.85rem;
 }
@@ -3536,10 +3985,6 @@ h3 {
 }
 
 @media (max-width: 420px) {
-  .news-list {
-    grid-template-columns: 1fr;
-  }
-
   .follow-box {
     flex-direction: column;
     align-items: flex-start;
