@@ -19,7 +19,7 @@ hugo --gc --minify
 
 | What | File |
 | --- | --- |
-| Home page copy (hero, intro, contact form) | `content/_index.<lang>.md` |
+| Home page (hero, the four steps, the open tool, the map, the ways to join, contact form; `hero.emph` is the phrase of the title that gets the amber stroke) | copy in `content/_index.<lang>.md`, markup in `layouts/home.html`; the map of France is the one of Deployments (`layouts/_partials/deploy-map.html`); the figures take their values from `data/figures.yaml` by `id`, and their labels from the copy |
 | Other pages (About, How it works, Deployments, Support us, News, FAQ) | `content/<page>/index.<lang>.md` |
 | Buttons, form labels, short UI text | `i18n/<lang>.yaml` (`i18n/ca.yaml` for Catalan) |
 | Key figures (home and About) | `data/figures.yaml` |

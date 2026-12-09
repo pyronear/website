@@ -2,9 +2,11 @@
 title: Pyronear
 description: Détection précoce de feux de forêt
 hero:
-  title: Détection précoce des départs de feux
-  subtitle: Pyronear est un projet open-source au service du bien commun
-  imageAlt: "Photo illustrative : une caméra sur une tour de guet surveille la forêt. Au loin, un petit panache de fumée est repéré et sa position GPS calculée."
+  title: "Détecter les feux de forêt plus tôt."
+  emph: "plus tôt"
+  subtitle: "Une solution ouverte qui détecte les fumées par caméra, localise les départs de feu et alerte les services de secours."
+  contact: "Nous contacter"
+  imageAlt: "Illustration : une caméra longue portée sur une tour de guet surveille une vallée boisée. Au loin, un premier filet de fumée est repéré et sa position GPS calculée."
   alert:
     tag: "Fumée · 164°"
     title: "Départ de feu"
@@ -16,24 +18,71 @@ hero:
       value: "07:45:20"
     - label: "Position GPS"
       value: "48.405° N, 2.692° E"
-    - label: "Pompiers alertés"
+    - label: "CODIS alerté"
       value: "07:45:41"
+# Key figures under the hero: the value comes from data/figures.yaml, the label from here
+figures:
+- id: cameras
+  label: "caméras déployées"
+- id: fires
+  label: "départs de feu détectés"
+- id: sdis
+  label: "SDIS partenaires en France"
+- id: countries
+  label: "pays équipés"
+steps:
+  title: "De la détection à l’intervention"
+  cta: "Découvrir la solution"
+  items:
+  - icon: camera
+    title: "Détecter"
+    text: "Notre IA sobre analyse les images des caméras pour repérer les fumées."
+  - icon: bell
+    title: "Alerter"
+    text: "Les images et la localisation estimée du départ de feu sont transmises aux opérateurs."
+  - icon: screen
+    title: "Vérifier"
+    text: "Les opérateurs lèvent le doute à distance grâce aux images et à la vidéo en direct."
+  - icon: clock
+    title: "Intervenir plus tôt"
+    text: "Les équipes disposent rapidement des informations nécessaires pour engager les moyens adaptés."
 about:
-  title: Qui sommes-nous ?
-  intro: <b>Pyronear</b> est une association à but non lucratif loi 1901 dont l’objectif est de démocratiser des solutions technologiques sobres et ouvertes de lutte contre les incendies de forêts, au service des écosystèmes et des citoyens. Pour cela, nous co-construisons une solution open source de détection précoce, performante, automatique, énergétiquement sobre, économique et modulable des départs de feux dans les espaces naturels.
+  title: "Un outil ouvert, un service accompagné"
+  intro: "Pyronear est une association d’intérêt général qui développe une solution open source avec les sapeurs-pompiers. Notre ambition : rendre la détection précoce accessible à tous les territoires."
+  photoCaption: "Des déploiements construits avec les équipes locales."
+  more: "Découvrir Pyronear"
+  values:
+  - title: "Ouvert"
+    text: "Code, modèles, données et matériel accessibles à tous."
+  - title: "Adaptable"
+    text: "Des stations autonomes ou une solution intégrée à vos réseaux de caméras existants."
+  - title: "Accompagné"
+    text: "Formation, support, maintenance et amélioration continue."
+network:
+  title: "Des territoires équipés en France et à l’étranger"
+  intro: "Des services d’incendie, collectivités et gestionnaires forestiers utilisent Pyronear pour protéger leurs territoires."
+  figures:
+  - id: range
+    label: "de portée de détection"
+  also: "Aussi en veille :"
+  cta: "Découvrir les déploiements"
+  partners: "Nos partenaires"
 media:
-  eyebrow: Actualités & Perspectives
-  title: En vedette
-howItWorks:
-  title: "Comment ça marche"
-  intro: "Une détection de bout en bout, de la caméra au pompier."
-  steps:
-  - title: "Détecter et localiser"
-    text: "Des caméras sur des points hauts surveillent l'horizon. Une IA sobre analyse les images sur place, et le départ de feu est localisé."
-  - title: "Alerter"
-    text: "L'alerte est diffusée sur plusieurs canaux, sans dépendre d'une seule application, puis analysée sur notre plateforme."
-  - title: "Intervenir"
-    text: "Les utilisateurs qualifient rapidement le risque et déclenchent plus tôt les opérations : de précieuses dizaines de minutes gagnées contre les flammes."
+  title: "Ils parlent de Pyronear"
+join:
+  title: "Agir avec Pyronear"
+  items:
+  - who: "Pompiers, collectivités, gestionnaires forestiers"
+    title: "Équiper votre territoire"
+    link: "Parlons de votre projet"
+  - who: "Développeurs, chercheurs, bénévoles"
+    title: "Contribuer au projet"
+    page: /support
+    link: "Rejoindre la communauté"
+  - who: "Entreprises, fondations, institutions"
+    title: "Soutenir le projet"
+    page: /support
+    link: "Découvrir comment agir"
 contactForm:
   title: "Écrivez-nous"
   text: "Un projet de déploiement, une question, une envie de contribuer : chaque message est lu par un membre de l'association."

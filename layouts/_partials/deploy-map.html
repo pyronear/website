@@ -1,0 +1,29 @@
+{{- /* One country's map from data/maps, with its areas in data/deployments.yaml (a French `dept`, a foreign `region`) shaded and
+   labelled for assets/js/deploy-map.js. Used by Deployments (one per country) and the home page (France).
+   {{ partial "deploy-map.html" (dict "cc" "fr" "hidden" false) }} */ -}}
+{{- $lang := site.Language.Lang -}}
+{{- $on := dict -}}
+{{- range $area := hugo.Data.deployments }}
+{{- if eq ($area.country | default "fr") $.cc }}
+{{- with $area.region | default $area.dept }}
+{{- $place := index $area.place $lang }}
+{{- $on = merge $on (dict . (cond (not $area.name) $place (printf "%s · %s" $area.name $place))) }}
+{{- end }}
+{{- end }}
+{{- end }}
+{{- $name := i18n (printf "country_%s" .cc) }}
+{{- with index hugo.Data.maps .cc }}
+<figure class="deploy-map" data-country="{{ $.cc }}"{{ if $.hidden }} hidden{{ end }}>
+  <figcaption>{{ $name }}</figcaption>
+  <svg viewBox="-1 -1 {{ .width }} {{ .height }}" role="img" aria-label="{{ $name }}{{ range $on }}, {{ . }}{{ end }}">
+    {{- range $code, $d := .paths }}
+    {{- with index $on $code }}
+    <path class="is-on" d="{{ $d }}" data-label="{{ . }}"/>
+    {{- else }}
+    <path d="{{ $d }}"/>
+    {{- end }}
+    {{- end }}
+  </svg>
+  <span class="deploy-map__tip" hidden></span>
+</figure>
+{{- end }}
