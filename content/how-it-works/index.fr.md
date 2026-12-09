@@ -2,7 +2,7 @@
 title: Comment ça marche
 slug: comment-ca-marche
 description: Des stations sur des points hauts, une IA sobre et une plateforme d'alerte pour les pompiers.
-# The opening: four steps played over a camera feed; step 3 (the operator takes the camera by hand) and step 4 (the confirmed alert, with its position and images)
+# The opening: four steps played over a camera feed; step 3 (the operator takes the camera by hand) and step 4 (the confirmed alert, then the dispatch centre's own decision to send crews)
 feed:
   steps:
     - title: "Détecter"
@@ -11,14 +11,16 @@ feed:
       text: "Images et position approximative arrivent au CODIS."
     - title: "Vérifier"
       text: "Un opérateur lève le doute à distance, en direct et au zoom."
-    - title: "Gagner du temps"
-      text: "L'alerte confirmée arrive souvent avant les premiers appels au 18."
+    - title: "Intervenir plus tôt"
+      text: "Le CODIS engage les moyens, souvent avant les premiers appels au 18."
   manual: "Contrôle manuel"
   confirmed:
     title: "Feu confirmé"
     time: "07:47"
     label: "Transmis au CODIS"
     images: "Séquence d'images"
+    engaged: "Moyens engagés par le CODIS"
+    engagedTime: "07:48"
 station:
   title: "La station de détection"
   parts:

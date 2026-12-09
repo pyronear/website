@@ -1849,7 +1849,7 @@ h3 {
   }
 }
 
-/* Step 4: the confirmed alert, its position then its images */
+/* Step 4: the confirmed alert, its position then its images, then the dispatch centre's decision, set apart */
 .feed__confirmed p {
   margin: 0;
   padding: 0.5rem 0.9rem 0.1rem;
@@ -1876,6 +1876,30 @@ h3 {
 
 .feed[data-step="4"] .feed__confirmed li {
   animation: fade-up 0.4s calc(0.7s + var(--i) * 0.5s) ease-out backwards;
+}
+
+/* Not Pyronear's doing: muted, under a dashed rule, and last to appear */
+.feed__engaged {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem 0.55rem;
+  border-top: 1px dashed rgb(255 255 255 / 25%);
+  color: rgb(255 255 255 / 72%);
+}
+
+.feed__engaged time {
+  margin-left: auto;
+  color: rgb(255 255 255 / 56%);
+}
+
+.feed[data-step="4"] .feed__engaged {
+  animation: fade-up 0.4s 1.9s ease-out backwards;
+}
+
+.feed__confirmed .feed__engaged .icon {
+  flex: none;
+  color: inherit;
 }
 
 .feed__confirmed .icon {
@@ -1990,9 +2014,21 @@ h3 {
     white-space: nowrap;
   }
 
+  .feed__engaged {
+    padding: 0.3rem 0.6rem 0.4rem;
+    white-space: nowrap;
+  }
+
   .feed__chip {
     max-width: calc(100% - 1.5rem);
     font-size: 0.75rem;
+  }
+}
+
+/* The smallest feeds have no room for it: the step's sentence under the feed says it */
+@media (max-width: 369px) {
+  .feed__engaged {
+    display: none;
   }
 }
 
