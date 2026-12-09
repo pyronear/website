@@ -1,75 +1,51 @@
 ---
 title: Actua amb nosaltres
 slug: actua-amb-nosaltres
-description: "Voluntaris, socis, finançadors, universitats: tria la teva manera d'actuar."
+description: "Pyronear detecta el fum dels incendis forestals amb càmeres i una IA oberta, construïdes entre tots. Hi ha un lloc per a tu."
 sponsors:
   eyebrow: Suport i Compromís
   title: Els Nostres Partidaris
 cta:
   title: "Preparat per actuar amb nosaltres?"
   text: "Una pregunta, una idea, una proposta de suport: escriu-nos."
+photo: "Instal·lació d'una estació a dalt d'un dipòsit d'aigua"
+territory:
+  title: "Un municipi, un servei de bombers, un bosc per protegir?"
+  text: "Mira on vigila ja Pyronear i com es desenvolupa un desplegament."
+  link: "Descobrir els desplegaments"
 paths:
 - icon: people
-  title: "Dedicar el teu temps i les teves competències"
-  who: "Voluntaris, treballadors amb mecenatge de competències"
-  items:
-  - icon: chart
-    title: "IA i dades"
-    text: "Millorar els models de detecció, reduir les falses alarmes, ampliar els conjunts de dades."
-  - icon: code
-    title: "Desenvolupament"
-    text: "Fer evolucionar la plataforma d'alertes i el programari de les estacions, tot de codi obert a GitHub."
-    url: https://github.com/pyronear
-  - icon: camera
-    title: "Anotació d'imatges"
-    text: "Assenyalar el fum a les imatges de les càmeres per entrenar el model. No cal cap coneixement tècnic."
-  - icon: pin
-    title: "Terreny"
-    text: "Ajudar a triar els punts alts, instal·lar les estacions i adaptar l'eina a les necessitats reals."
-  - icon: pen
-    title: "Comunicació i disseny"
-    text: "Imatges, vídeos, xarxes socials i relat del projecte."
-  - icon: coin
-    title: "Finançament"
-    text: "Preparar dossiers, trobar fundacions i socis."
-  note: "Més de 150 voluntaris des del 2020. El mecenatge de competències permet als equips d'una empresa dedicar jornades de feina al projecte."
+  title: "Donar el teu temps i les teves competències"
+  who: "Voluntaris, treballadors en mecenatge de competències"
+  text: "Desenvolupadors, científics de dades, dissenyadors o sense coneixements tècnics: anotar imatges de càmeres ja ajuda el model a detectar millor el fum."
+  roles: ["IA i dades", "Desenvolupament", "Anotació d'imatges", "Terreny", "Comunicació i disseny", "Recerca de finançament"]
+  note: "El mecenatge de competències permet als equips d'una empresa dedicar jornades de feina al projecte."
+  action: { label: "Oferir la teva ajuda", url: contact }
+  also: { label: "El codi a GitHub", url: https://github.com/pyronear }
 - icon: heart
   title: "Finançar el projecte"
   who: "Fundacions, fons de dotació, empreses, administracions locals"
-  items:
-  - icon: shield
-    title: "Finançar estacions"
-    text: "Per a serveis de bombers amb mitjans limitats."
-  - icon: share
-    title: "Donar suport a la recerca oberta"
-    text: "Cada millora dels models beneficia totes les estacions, a França i a l'estranger."
-  - icon: leaf
-    title: "Acompanyar-nos a llarg termini"
-    text: "Desplegament, manteniment i seguiment de les estacions, temporada rere temporada."
+  text: "El teu suport finança estacions per a serveis de bombers amb mitjans limitats, la recerca oberta que beneficia totes les estacions i el seu seguiment temporada rere temporada."
+  figure: sdis
   note: "Pyronear és una associació d'interès general: les donacions donen dret a una reducció d'impostos a França, amb rebuts fiscals."
+  action: { label: "Parlar del teu suport", url: contact }
 - icon: book
   title: "Ensenyar i investigar junts"
   who: "Escoles, universitats, laboratoris"
-  items:
-  - icon: book
-    title: "Ciència oberta"
-    text: "Treballem en obert amb el món acadèmic sobre la detecció precoç."
-  - icon: code
-    title: "Projectes d'estudiants"
-    text: "Temes concrets d'IA, dades, programari i terreny."
-  links:
-  - label: "Mines Paris"
-  - label: "CentraleSupélec · Latitudes"
-    url: https://www.latitudes.cc/
+  text: "Temes concrets en IA, dades, programari i terreny per als teus estudiants i els teus equips, amb models i dades oberts."
+  with:
+    label: "Ja amb nosaltres:"
+    links:
+    - label: "Mines Paris"
+    - label: "CentraleSupélec · Latitudes"
+  proof: "Les nostres dades són obertes: un [conjunt d'imatges anotades](https://huggingface.co/datasets/pyronear/pyro-sdis) amb llicència Apache 2.0, i una [publicació conjunta amb el CENIA](https://www.mdpi.com/2079-9292/15/12/2652), a Xile."
+  action: { label: "Proposar un projecte", url: contact }
 - icon: share
   title: "Donar a conèixer Pyronear"
-  who: "Tothom"
-  items:
-  - icon: people
-    title: "Parla de nosaltres"
-    text: "Serveis de bombers, municipis, gestors d'espais, empreses, associacions."
-  - icon: news
-    title: "Segueix i comparteix"
-    text: "Les nostres novetats a LinkedIn."
-    url: https://www.linkedin.com/company/pyronearfr
+  who: "Càrrecs electes, bombers, forestals, ciutadans"
+  text: "Parla de Pyronear al teu servei de bombers, al teu municipi o a la teva empresa. Aquest missatge està a punt per enviar:"
+  pitch: "Pyronear detecta el fum dels incendis forestals amb càmeres en punts alts i una IA de codi obert, i alerta els serveis de bombers. Un projecte associatiu impulsat per voluntaris:"
+  copy: { label: "Copiar el missatge", done: "Missatge copiat" }
+  action: { label: "Segueix-nos a LinkedIn", url: https://www.linkedin.com/company/pyronearfr }
+  also: { label: "Les nostres notícies", page: /news }
 ---

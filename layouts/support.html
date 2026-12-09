@@ -1,44 +1,75 @@
 {{ define "main" }}
-  {{ partial "page-hero.html" (dict "title" .Title "lead" .Description "visual" (partial "contribute.html" .)) }}
+  {{- $lang := site.Language.Lang }}
+  {{- $deployments := site.GetPage "/deployments" }}
+  {{/* Opening: why join (the lead), and a team at work on a site with the number of volunteers so far */}}
+  <section class="page-header page-hero">
+    <div class="container page-hero__inner">
+      <div>
+        <h1>{{ .Title }}</h1>
+        <p class="lead">{{ .Description }}</p>
+      </div>
+      {{- with $deployments }}{{ with .Resources.Get "install-water-tower.jpg" }}
+      {{- $img := .Fill "1200x800 webp q75 Center" }}
+      <figure class="frame visual join-photo">
+        <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $.Params.photo }}">
+        {{- range where hugo.Data.figures "id" "volunteers" }}
+        <p class="join-photo__count"><strong>{{ .value }}</strong> {{ index .label $lang }}</p>
+        {{- end }}
+      </figure>
+      {{- end }}{{ end }}
+    </div>
+  </section>
 
-  {{/* Four ways in, closed by default so each reader opens only theirs: who it is for on the summary, concrete things
-     to do inside */}}
+  {{/* Four ways in, side by side: who it is for, what it changes, a proof or the roles, and where to start.
+     An action's `url` is "contact" (the contact form), a `page` of the site, or an outside address. */}}
   <section class="section tone-canopy">
     <div class="container ways">
       {{- range $p := .Params.paths }}
-      <details class="way" id="{{ $p.title | anchorize }}">
-        <summary>
+      <article class="way" id="{{ $p.title | anchorize }}">
+        <div class="way__head">
           <span class="path__icon">{{ partial "icon.html" $p.icon }}</span>
-          <span class="way__head">
+          <div>
             <h2>{{ $p.title }}</h2>
-            <span class="path__who">{{ $p.who }}</span>
-          </span>
-          <span class="fold__chevron" aria-hidden="true"></span>
-        </summary>
-        <div class="path__body way__body">
-          <ul class="path__items">
-            {{- range $p.items }}
-            <li>
-              <span class="path__item-icon">{{ partial "icon.html" .icon }}</span>
-              <div>
-                <h3>{{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}<span class="visually-hidden"> {{ i18n "newTab" }}</span></a>{{ else }}{{ .title }}{{ end }}</h3>
-                <p>{{ .text }}</p>
-              </div>
-            </li>
-            {{- end }}
-          </ul>
-          {{- with $p.links }}
-          <ul class="path__links">
-            {{- range . }}
-            <li>{{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .label }}<span class="visually-hidden"> {{ i18n "newTab" }}</span></a>{{ else }}<span>{{ .label }}</span>{{ end }}</li>
-            {{- end }}
-          </ul>
-          {{- end }}
-          {{- with $p.note }}<p class="path__note">{{ . }}</p>{{ end }}
-          <a class="text-link" href="{{ site.Home.RelPermalink }}#contact-form">{{ i18n "contactUs" }}</a>
+            <p class="path__who">{{ $p.who }}</p>
+          </div>
         </div>
-      </details>
+        <p>{{ $p.text }}</p>
+        {{- with $p.roles }}
+        <ul class="way__roles">
+          {{- range . }}<li>{{ . }}</li>{{ end }}
+        </ul>
+        {{- end }}
+        {{- with $p.figure }}{{ range where hugo.Data.figures "id" . }}
+        <p class="way__figure"><strong>{{ .value }}</strong> {{ index .label $lang }}</p>
+        {{- end }}{{ end }}
+        {{- with $p.with }}
+        <p class="way__with">{{ .label }} {{ range $i, $l := .links }}{{ if $i }} · {{ end }}{{ with $l.url }}<a href="{{ . }}" target="_blank" rel="noopener">{{ $l.label }}<span class="visually-hidden"> {{ i18n "newTab" }}</span></a>{{ else }}{{ $l.label }}{{ end }}{{ end }}</p>
+        {{- end }}
+        {{- with $p.proof }}<p class="way__with">{{ . | markdownify }}</p>{{ end }}
+        {{- with $p.pitch }}
+        {{/* A message ready to send, ending on the site's address; the button shows only where the clipboard can be used */}}
+        <blockquote class="way__pitch"><p>{{ . }} {{ site.Home.Permalink }}</p></blockquote>
+        {{- with $p.copy }}<button type="button" class="way__copy" data-done="{{ .done }}" hidden>{{ .label }}</button>{{ end }}
+        {{- end }}
+        {{- with $p.note }}<p class="path__note">{{ . }}</p>{{ end }}
+        <p class="way__actions">
+          {{- range $i, $a := slice $p.action $p.also }}{{ with $a }}
+          {{- $out := not (or (eq .url "contact") .page) }}
+          {{- $href := .url }}
+          {{- if eq .url "contact" }}{{ $href = printf "%s#contact-form" site.Home.RelPermalink }}{{ end }}
+          {{- with .page }}{{ with site.GetPage . }}{{ $href = .RelPermalink }}{{ end }}{{ end }}
+          <a class="{{ if eq $i 0 }}text-link{{ else }}way__also{{ end }}" href="{{ $href }}"{{ if $out }} target="_blank" rel="noopener"{{ end }}>{{ .label }}{{ if $out }}<span class="visually-hidden"> {{ i18n "newTab" }}</span>{{ end }}</a>
+          {{- end }}{{ end }}
+        </p>
+      </article>
       {{- end }}
+      {{- with .Params.territory }}{{ $t := . }}{{ with $deployments }}
+      <a class="way-territory" href="{{ .RelPermalink }}">
+        <span class="path__icon">{{ partial "icon.html" "pin" }}</span>
+        <span><strong>{{ $t.title }}</strong> {{ $t.text }}</span>
+        <span class="way-territory__go">{{ $t.link }}</span>
+      </a>
+      {{- end }}{{ end }}
     </div>
   </section>
 
@@ -54,6 +85,10 @@
       </div>
     </div>
   </section>
+  {{- end }}
+
+  {{- with resources.Get "js/copy.js" | minify | fingerprint }}
+  <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
   {{- end }}
 
   {{- with .Params.cta }}

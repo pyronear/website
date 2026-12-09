@@ -1,75 +1,51 @@
 ---
 title: Actúa con nosotros
 slug: actua-con-nosotros
-description: "Voluntarios, socios, financiadores, universidades: elige tu forma de actuar."
+description: "Pyronear detecta el humo de los incendios forestales con cámaras y una IA abierta, construidas entre todos. Hay un sitio para ti."
 sponsors:
   eyebrow: Apoyo y Compromiso
   title: Nuestros Partidarios
 cta:
   title: "¿Listo para actuar con nosotros?"
   text: "Una pregunta, una idea, una propuesta de apoyo: escríbenos."
+photo: "Instalación de una estación en lo alto de un depósito de agua"
+territory:
+  title: "¿Un municipio, un servicio de bomberos, un bosque que proteger?"
+  text: "Mira dónde vigila ya Pyronear y cómo se desarrolla un despliegue."
+  link: "Descubrir los despliegues"
 paths:
 - icon: people
-  title: "Dedicar tu tiempo y tus competencias"
-  who: "Voluntarios, empleados con mecenazgo de competencias"
-  items:
-  - icon: chart
-    title: "IA y datos"
-    text: "Mejorar los modelos de detección, reducir las falsas alarmas, ampliar los conjuntos de datos."
-  - icon: code
-    title: "Desarrollo"
-    text: "Hacer evolucionar la plataforma de alertas y el software de las estaciones, todo en código abierto en GitHub."
-    url: https://github.com/pyronear
-  - icon: camera
-    title: "Anotación de imágenes"
-    text: "Señalar el humo en las imágenes de las cámaras para entrenar el modelo. No hace falta ninguna competencia técnica."
-  - icon: pin
-    title: "Terreno"
-    text: "Ayudar a elegir los puntos altos, instalar las estaciones y adaptar la herramienta a las necesidades reales."
-  - icon: pen
-    title: "Comunicación y diseño"
-    text: "Imágenes, vídeos, redes sociales y relato del proyecto."
-  - icon: coin
-    title: "Financiación"
-    text: "Preparar solicitudes, encontrar fundaciones y socios."
-  note: "Más de 150 voluntarios desde 2020. El mecenazgo de competencias permite a los equipos de una empresa dedicar días de trabajo al proyecto."
+  title: "Dar tu tiempo y tus competencias"
+  who: "Voluntarios, empleados en mecenazgo de competencias"
+  text: "Desarrolladores, científicos de datos, diseñadores o sin conocimientos técnicos: anotar imágenes de cámaras ya ayuda al modelo a detectar mejor el humo."
+  roles: ["IA y datos", "Desarrollo", "Anotación de imágenes", "Terreno", "Comunicación y diseño", "Búsqueda de financiación"]
+  note: "El mecenazgo de competencias permite a los equipos de una empresa dedicar días de trabajo al proyecto."
+  action: { label: "Ofrecer tu ayuda", url: contact }
+  also: { label: "El código en GitHub", url: https://github.com/pyronear }
 - icon: heart
   title: "Financiar el proyecto"
   who: "Fundaciones, fondos de dotación, empresas, administraciones locales"
-  items:
-  - icon: shield
-    title: "Financiar estaciones"
-    text: "Para servicios de bomberos con medios limitados."
-  - icon: share
-    title: "Apoyar la investigación abierta"
-    text: "Cada mejora de los modelos beneficia a todas las estaciones, en Francia y en el extranjero."
-  - icon: leaf
-    title: "Acompañarnos en el tiempo"
-    text: "Despliegue, mantenimiento y seguimiento de las estaciones, temporada tras temporada."
+  text: "Tu apoyo financia estaciones para servicios de bomberos con medios limitados, la investigación abierta que beneficia a todas las estaciones y su seguimiento temporada tras temporada."
+  figure: sdis
   note: "Pyronear es una asociación de interés general: las donaciones dan derecho a una reducción de impuestos en Francia, con recibos fiscales."
+  action: { label: "Hablar de tu apoyo", url: contact }
 - icon: book
   title: "Enseñar e investigar juntos"
   who: "Escuelas, universidades, laboratorios"
-  items:
-  - icon: book
-    title: "Ciencia abierta"
-    text: "Trabajamos en abierto con el mundo académico sobre la detección temprana."
-  - icon: code
-    title: "Proyectos de estudiantes"
-    text: "Temas concretos de IA, datos, software y terreno."
-  links:
-  - label: "Mines Paris"
-  - label: "CentraleSupélec · Latitudes"
-    url: https://www.latitudes.cc/
+  text: "Temas concretos en IA, datos, software y terreno para tus estudiantes y tus equipos, con modelos y datos abiertos."
+  with:
+    label: "Ya con nosotros:"
+    links:
+    - label: "Mines Paris"
+    - label: "CentraleSupélec · Latitudes"
+  proof: "Nuestros datos son abiertos: un [conjunto de imágenes anotadas](https://huggingface.co/datasets/pyronear/pyro-sdis) con licencia Apache 2.0, y una [publicación conjunta con el CENIA](https://www.mdpi.com/2079-9292/15/12/2652), en Chile."
+  action: { label: "Proponer un proyecto", url: contact }
 - icon: share
   title: "Dar a conocer Pyronear"
-  who: "Todo el mundo"
-  items:
-  - icon: people
-    title: "Habla de nosotros"
-    text: "Servicios de bomberos, municipios, gestores de espacios, empresas, asociaciones."
-  - icon: news
-    title: "Seguir y compartir"
-    text: "Nuestras novedades en LinkedIn."
-    url: https://www.linkedin.com/company/pyronearfr
+  who: "Cargos electos, bomberos, forestales, ciudadanos"
+  text: "Habla de Pyronear a tu servicio de bomberos, a tu municipio o a tu empresa. Este mensaje está listo para enviar:"
+  pitch: "Pyronear detecta el humo de los incendios forestales con cámaras en puntos altos y una IA de código abierto, y alerta a los servicios de bomberos. Un proyecto asociativo impulsado por voluntarios:"
+  copy: { label: "Copiar el mensaje", done: "Mensaje copiado" }
+  action: { label: "Síguenos en LinkedIn", url: https://www.linkedin.com/company/pyronearfr }
+  also: { label: "Nuestras noticias", page: /news }
 ---

@@ -27,7 +27,7 @@ hugo --gc --minify
 | Outlines of each country's departments or regions (generated, do not edit by hand) | `data/maps/<country>.json` |
 | Partners | `data/partners.yaml` |
 | Supporters | `data/sponsors.yaml` |
-| Get involved opening (the ways in sending a pulse to a camera) | `layouts/_partials/contribute.html`; its badges take the icons of `paths` in the copy, in order |
+| Get involved (an installation photo with the volunteers count, then the ways in as cards) | `paths` and `territory` in `content/support/index.<lang>.md`, markup in `layouts/support.html`; an action's `url` is `contact` (the contact form), a `page` of the site, or an outside address; `figure` picks a value of `data/figures.yaml` by `id` |
 | News items | `data/news.yaml` |
 | FAQ (questions by theme, linked from the footer; also published as schema.org `FAQPage` data for search engines) | `groups` in `content/faq/index.<lang>.md` (`q`, `a`, and optionally `page` plus `link` for a link to another page), markup in `layouts/faq.html`. Only state what Pyronear can back up |
 | Site settings, languages, social links | `hugo.toml` |
