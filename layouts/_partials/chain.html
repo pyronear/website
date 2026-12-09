@@ -54,15 +54,14 @@
         </svg>
         <p class="feed__chip feed__chip--live">{{ partial "icon.html" "shield" }}{{ (index .Params.alert.items 2).title }}</p>
 
-        {{/* Step 4: the fire is confirmed and the engines leave, then what it changes, from the Fontainebleau example */}}
-        {{- with .Params.feed.dispatch }}{{ $status := .status }}
-        <div class="feed__dispatch alert-mock__card">
+        {{/* Step 4: the confirmed alert as the dispatch centre has it, with its position and images, then what it changes, from the Fontainebleau example */}}
+        {{- with .Params.feed.confirmed }}
+        <div class="feed__confirmed alert-mock__card">
           <div class="alert-mock__head"><strong>{{ .title }}</strong><time>{{ .time }}</time></div>
           <p>{{ .label }}</p>
           <ul>
-            {{- range $i, $unit := .units }}
-            <li style="--i: {{ $i }}">{{ partial "icon.html" "truck" }}{{ $unit }}<em>{{ $status }}</em></li>
-            {{- end }}
+            <li style="--i: 0">{{ partial "icon.html" "pin" }}{{ (index $alert.steps 2).value }}</li>
+            <li style="--i: 1">{{ partial "icon.html" "camera" }}{{ .images }}</li>
           </ul>
         </div>
         {{- end }}

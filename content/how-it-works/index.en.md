@@ -2,7 +2,7 @@
 title: How it works
 slug: how-it-works
 description: Stations on high points, frugal AI and an alert platform for firefighters.
-# The opening: four steps played over a camera feed; step 3 (the operator takes the camera by hand) and step 4 (the engines leave)
+# The opening: four steps played over a camera feed; step 3 (the operator takes the camera by hand) and step 4 (the confirmed alert, with its position and images)
 feed:
   steps:
     - title: "Detect"
@@ -11,15 +11,14 @@ feed:
       text: "Images and an approximate position reach the dispatch centre."
     - title: "Check"
       text: "An operator confirms remotely, with a live, zoomed view."
-    - title: "Respond earlier"
-      text: "Crews often leave before the first emergency calls."
+    - title: "Gain time"
+      text: "The confirmed alert often arrives before the first emergency calls."
   manual: "Manual control"
-  dispatch:
+  confirmed:
     title: "Fire confirmed"
     time: "07:47"
-    label: "Resources dispatched"
-    units: ["Engine 1", "Engine 2"]
-    status: "En route"
+    label: "Sent to the dispatch centre"
+    images: "Image sequence"
 station:
   title: "The detection station"
   parts:

@@ -2,7 +2,7 @@
 title: Cómo funciona
 slug: como-funciona
 description: Estaciones en puntos altos, una IA sobria y una plataforma de alertas para los bomberos.
-# The opening: four steps played over a camera feed; step 3 (the operator takes the camera by hand) and step 4 (the engines leave)
+# The opening: four steps played over a camera feed; step 3 (the operator takes the camera by hand) and step 4 (the confirmed alert, with its position and images)
 feed:
   steps:
     - title: "Detectar"
@@ -11,15 +11,14 @@ feed:
       text: "Imágenes y posición aproximada llegan a la central."
     - title: "Verificar"
       text: "Un operador confirma a distancia, en directo y con zoom."
-    - title: "Intervenir antes"
-      text: "Los medios salen a menudo antes de las primeras llamadas de emergencia."
+    - title: "Ganar tiempo"
+      text: "La alerta confirmada llega a menudo antes de las primeras llamadas de emergencia."
   manual: "Control manual"
-  dispatch:
+  confirmed:
     title: "Incendio confirmado"
     time: "07:47"
-    label: "Medios movilizados"
-    units: ["Autobomba 1", "Autobomba 2"]
-    status: "En camino"
+    label: "Enviado a la central"
+    images: "Secuencia de imágenes"
 station:
   title: "La estación de detección"
   parts:

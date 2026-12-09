@@ -1644,10 +1644,10 @@ h3 {
   }
 }
 
-/* Step 2: the alert card; step 3: the operator's controls and a chip; step 4: the dispatch card and a chip.
+/* Step 2: the alert card; step 3: the operator's controls and a chip; step 4: the confirmed alert and a chip.
    Hidden ones slide a little and fade. */
 .feed__alert,
-.feed__dispatch,
+.feed__confirmed,
 .feed__aim,
 .feed__manual,
 .feed__pad,
@@ -1661,7 +1661,7 @@ h3 {
 
 .feed[data-step="2"] .feed__alert,
 .feed[data-step="3"] :is(.feed__aim, .feed__manual, .feed__pad, .feed__chip--live),
-.feed[data-step="4"] :is(.feed__dispatch, .feed__chip--gain) {
+.feed[data-step="4"] :is(.feed__confirmed, .feed__chip--gain) {
   opacity: 1;
   visibility: visible;
   transform: none;
@@ -1670,7 +1670,7 @@ h3 {
 
 /* On the left, clear of the smoke */
 .feed__alert,
-.feed__dispatch {
+.feed__confirmed {
   top: 3rem;
   left: 0.75rem;
   width: min(15.5rem, 52%);
@@ -1849,20 +1849,20 @@ h3 {
   }
 }
 
-/* Step 4: the confirmed fire and the engines on their way, one after the other */
-.feed__dispatch p {
+/* Step 4: the confirmed alert, its position then its images */
+.feed__confirmed p {
   margin: 0;
   padding: 0.5rem 0.9rem 0.1rem;
   color: rgb(255 255 255 / 64%);
 }
 
-.feed__dispatch ul {
+.feed__confirmed ul {
   margin: 0;
   padding: 0 0.9rem 0.4rem;
   list-style: none;
 }
 
-.feed__dispatch li {
+.feed__confirmed li {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -1870,25 +1870,18 @@ h3 {
   font-weight: 600;
 }
 
-.feed__dispatch li + li {
+.feed__confirmed li + li {
   border-top: 1px solid rgb(255 255 255 / 8%);
 }
 
-.feed[data-step="4"] .feed__dispatch li {
+.feed[data-step="4"] .feed__confirmed li {
   animation: fade-up 0.4s calc(0.7s + var(--i) * 0.5s) ease-out backwards;
 }
 
-.feed__dispatch .icon {
+.feed__confirmed .icon {
   width: 1.2rem;
   height: 1.2rem;
   color: var(--amber);
-}
-
-.feed__dispatch em {
-  margin-left: auto;
-  color: var(--amber);
-  font-style: normal;
-  font-weight: 400;
 }
 
 .feed__chip {
@@ -1951,10 +1944,10 @@ h3 {
   }
 }
 
-/* A phone-sized feed keeps the card short: a smaller map, and only the dispatch line */
+/* A phone-sized feed keeps the card short: a smaller map, and only the alert lines */
 @media (max-width: 600px) {
   .feed__alert,
-  .feed__dispatch {
+  .feed__confirmed {
     top: 2.6rem;
     width: 50%;
     font-size: 0.7rem;
@@ -1964,7 +1957,7 @@ h3 {
     width: 5rem;
   }
 
-  :is(.feed__alert, .feed__dispatch) .alert-mock__head {
+  :is(.feed__alert, .feed__confirmed) .alert-mock__head {
     padding: 0.4rem 0.6rem 0.3rem;
   }
 
@@ -1978,6 +1971,23 @@ h3 {
 
   .feed__alert dl div:first-child {
     display: none;
+  }
+
+  .feed__confirmed {
+    width: auto;
+  }
+
+  .feed__confirmed p {
+    display: none;
+  }
+
+  .feed__confirmed ul {
+    padding: 0 0.6rem 0.3rem;
+  }
+
+  .feed__confirmed li {
+    padding-block: 0.25rem;
+    white-space: nowrap;
   }
 
   .feed__chip {

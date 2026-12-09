@@ -2,7 +2,7 @@
 title: Com funciona
 slug: com-funciona
 description: Estacions en punts alts, una IA sòbria i una plataforma d'alertes per als bombers.
-# The opening: four steps played over a camera feed; step 3 (the operator takes the camera by hand) and step 4 (the engines leave)
+# The opening: four steps played over a camera feed; step 3 (the operator takes the camera by hand) and step 4 (the confirmed alert, with its position and images)
 feed:
   steps:
     - title: "Detectar"
@@ -11,15 +11,14 @@ feed:
       text: "Imatges i posició aproximada arriben a la central."
     - title: "Verificar"
       text: "Un operador ho confirma a distància, en directe i amb zoom."
-    - title: "Intervenir abans"
-      text: "Els mitjans surten sovint abans de les primeres trucades d'emergència."
+    - title: "Guanyar temps"
+      text: "L'alerta confirmada arriba sovint abans de les primeres trucades d'emergència."
   manual: "Control manual"
-  dispatch:
+  confirmed:
     title: "Incendi confirmat"
     time: "07:47"
-    label: "Mitjans mobilitzats"
-    units: ["Autobomba 1", "Autobomba 2"]
-    status: "En camí"
+    label: "Enviat a la central"
+    images: "Seqüència d'imatges"
 station:
   title: "L'estació de detecció"
   parts:
