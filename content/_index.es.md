@@ -34,13 +34,17 @@ steps:
   title: "De la detección a la intervención"
   cta: "Descubre la solución"
   items:
-  - title: "Detectar"
+  - icon: camera
+    title: "Detectar"
     text: "La inteligencia artificial analiza las imágenes de las cámaras para detectar el humo."
-  - title: "Alertar"
+  - icon: bell
+    title: "Alertar"
     text: "Las imágenes y la ubicación estimada del foco de incendio se envían a los operadores."
-  - title: "Verificar"
+  - icon: screen
+    title: "Verificar"
     text: "Los operadores pueden confirmar o descartar la alerta a distancia mediante las imágenes y el vídeo en directo."
-  - title: "Intervenir antes"
+  - icon: clock
+    title: "Intervenir antes"
     text: "Los equipos reciben rápidamente la información necesaria para movilizar los medios adecuados."
 about:
   title: "Una herramienta abierta, con acompañamiento"

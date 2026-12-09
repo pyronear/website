@@ -20,9 +20,9 @@
     <div class="container">
       <h2>{{ .title }}</h2>
       <ol class="steps__list">
-        {{- range $i, $s := .items }}
+        {{- range $s := .items }}
         <li class="steps__item">
-          <span class="steps__icon">{{ partial "icon.html" (index (slice "smoke" "bell" "camera" "clock") $i) }}</span>
+          <span class="steps__icon">{{ partial "icon.html" $s.icon }}</span>
           <h3>{{ $s.title }}</h3>
           <p>{{ $s.text }}</p>
         </li>
@@ -72,7 +72,7 @@
   <section class="section tone-canopy" id="partners">
     <div class="container network">
       <div class="network__map">
-        {{ partial "france-map.html" .title }}
+        {{ partial "deploy-map.html" (dict "cc" "fr") }}
       </div>
       <div class="network__text">
         <h2>{{ .title }}</h2>
@@ -153,4 +153,7 @@
   {{- end }}
 
   {{ partial "contact.html" . }}
+  {{- with resources.Get "js/deploy-map.js" | minify | fingerprint }}
+  <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+  {{- end }}
 {{ end }}

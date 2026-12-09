@@ -34,13 +34,17 @@ steps:
   title: "De la détection à l’intervention"
   cta: "Découvrir la solution"
   items:
-  - title: "Détecter"
+  - icon: camera
+    title: "Détecter"
     text: "Notre IA sobre analyse les images des caméras pour repérer les fumées."
-  - title: "Alerter"
+  - icon: bell
+    title: "Alerter"
     text: "Les images et la localisation estimée du départ de feu sont transmises aux opérateurs."
-  - title: "Vérifier"
+  - icon: screen
+    title: "Vérifier"
     text: "Les opérateurs lèvent le doute à distance grâce aux images et à la vidéo en direct."
-  - title: "Intervenir plus tôt"
+  - icon: clock
+    title: "Intervenir plus tôt"
     text: "Les équipes disposent rapidement des informations nécessaires pour engager les moyens adaptés."
 about:
   title: "Un outil ouvert, un service accompagné"

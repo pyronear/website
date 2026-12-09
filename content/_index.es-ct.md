@@ -34,13 +34,17 @@ steps:
   title: "De la detecció a la intervenció"
   cta: "Descobreix la solució"
   items:
-  - title: "Detectar"
+  - icon: camera
+    title: "Detectar"
     text: "La intel·ligència artificial analitza les imatges de les càmeres per detectar el fum."
-  - title: "Alertar"
+  - icon: bell
+    title: "Alertar"
     text: "Les imatges i la ubicació estimada del focus d’incendi es transmeten als operadors."
-  - title: "Verificar"
+  - icon: screen
+    title: "Verificar"
     text: "Els operadors poden confirmar o descartar l’alerta a distància mitjançant les imatges i el vídeo en directe."
-  - title: "Intervenir abans"
+  - icon: clock
+    title: "Intervenir abans"
     text: "Els equips reben ràpidament la informació necessària per mobilitzar els recursos adequats."
 about:
   title: "Una eina oberta, amb acompanyament"

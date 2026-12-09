@@ -34,13 +34,17 @@ steps:
   title: "From detection to response"
   cta: "Discover the solution"
   items:
-  - title: "Detect"
+  - icon: camera
+    title: "Detect"
     text: "Artificial intelligence analyses camera images to detect smoke."
-  - title: "Alert"
+  - icon: bell
+    title: "Alert"
     text: "Images and the estimated location of the fire are sent to operators."
-  - title: "Verify"
+  - icon: screen
+    title: "Verify"
     text: "Operators can verify alerts remotely using images and live video."
-  - title: "Respond earlier"
+  - icon: clock
+    title: "Respond earlier"
     text: "Teams quickly receive the information they need to deploy the appropriate resources."
 about:
   title: "An open tool, with ongoing support"
