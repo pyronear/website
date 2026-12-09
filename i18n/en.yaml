@@ -39,6 +39,7 @@ linkedinText: "News from the field, deployments and the project are posted regul
 linkedinButton: "Follow on LinkedIn"
 tryDemo: "Launch the demo"
 openDemo: "Open the demo on Hugging Face"
+beforeFirstCall: "before the first emergency call"
 sending: "Sending…"
 sendingNote: "Please wait while we send your message."
 seeHowItWorks: "See how it works"

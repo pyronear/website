@@ -2,8 +2,25 @@
 title: How it works
 slug: how-it-works
 description: Stations on high points, frugal AI and an alert platform for firefighters.
-solution:
-  title: "A complete solution"
+# The opening: four steps played over a camera feed; step 3 (the operator takes the camera by hand) and step 4 (the confirmed alert, then the dispatch centre's own decision to send crews)
+feed:
+  steps:
+    - title: "Detect"
+      text: "The station's AI spots smoke in the images, on site."
+    - title: "Alert"
+      text: "Images and an approximate position reach the dispatch centre."
+    - title: "Check"
+      text: "An operator confirms remotely, with a live, zoomed view."
+    - title: "Respond earlier"
+      text: "The dispatch centre sends crews, often before the first emergency calls."
+  manual: "Manual control"
+  confirmed:
+    title: "Fire confirmed"
+    time: "07:47"
+    label: "Sent to the dispatch centre"
+    images: "Image sequence"
+    engaged: "Crews sent by the dispatch centre"
+    engagedTime: "07:48"
 station:
   title: "The detection station"
   parts:
@@ -54,8 +71,6 @@ alert:
     text: "In April 2026, a station spotted the first fire of the year in the Fontainebleau forest, twenty minutes before the first emergency call. A time gain we see regularly."
 ---
 
-{{< solution >}}
-
 {{< youtube id="f2z8mvvggI0" title="Pyronear mini-documentary" loading="lazy" >}}
 
 *A mini-documentary about Pyronear, made by Fast Forward.*
@@ -68,9 +83,7 @@ alert:
 
 Test our detection model in your browser: give it a video or a sequence of camera images, or failing that a single image, and watch it spot the smoke.
 
-{{< compare before="model-input.jpg" beforeCaption="Camera image" after="model-output.jpg" afterCaption="Detection" >}}
-
-{{< hf-space "pyronear/Pyronear-Wildfire-Detection" "https://pyronear-pyronear-wildfire-detection.hf.space" >}}
+{{< hf-space space="pyronear/Pyronear-Wildfire-Detection" src="https://pyronear-pyronear-wildfire-detection.hf.space" image="model-input.jpg" camera="Nemours camera" label="Smoke" box="33.3 37.4 6.4 15.9" caption="A real frame from the Nemours camera, in the Fontainebleau forest: the model spots a small smoke on the horizon, about 2.5 minutes after it appears." >}}
 
 ## An open approach
 
