@@ -1,53 +1,51 @@
 ---
 title: Actua amb nosaltres
 slug: actua-amb-nosaltres
-description: "Voluntaris, socis, finançadors, universitats: tria la teva manera d'actuar."
+description: "Pyronear detecta el fum dels incendis forestals amb càmeres i una IA oberta, construïdes entre tots. Hi ha un lloc per a tu."
 sponsors:
   eyebrow: Suport i Compromís
   title: Els Nostres Partidaris
 cta:
   title: "Preparat per actuar amb nosaltres?"
   text: "Una pregunta, una idea, una proposta de suport: escriu-nos."
+photo: "Instal·lació d'una estació a dalt d'un dipòsit d'aigua"
+territory:
+  title: "Un municipi, un servei de bombers, un bosc per protegir?"
+  text: "Mira on vigila ja Pyronear i com es desenvolupa un desplegament."
+  link: "Descobrir els desplegaments"
+paths:
+- icon: people
+  title: "Donar el teu temps i les teves competències"
+  who: "Voluntaris, treballadors en mecenatge de competències"
+  text: "Desenvolupadors, científics de dades, dissenyadors o sense coneixements tècnics: anotar imatges de càmeres ja ajuda el model a detectar millor el fum."
+  roles: ["IA i dades", "Desenvolupament", "Anotació d'imatges", "Terreny", "Comunicació i disseny", "Recerca de finançament"]
+  note: "El mecenatge de competències permet als equips d'una empresa dedicar jornades de feina al projecte."
+  action: { label: "Oferir la teva ajuda", url: contact }
+  also: { label: "El codi a GitHub", url: https://github.com/pyronear }
+- icon: heart
+  title: "Finançar el projecte"
+  who: "Fundacions, fons de dotació, empreses, administracions locals"
+  text: "El teu suport finança estacions per a serveis de bombers amb mitjans limitats, la recerca oberta que beneficia totes les estacions i el seu seguiment temporada rere temporada."
+  figure: sdis
+  note: "Pyronear és una associació d'interès general: les donacions donen dret a una reducció d'impostos a França, amb rebuts fiscals."
+  action: { label: "Parlar del teu suport", url: contact }
+- icon: book
+  title: "Ensenyar i investigar junts"
+  who: "Escoles, universitats, laboratoris"
+  text: "Temes concrets en IA, dades, programari i terreny per als teus estudiants i els teus equips, amb models i dades oberts."
+  with:
+    label: "Ja amb nosaltres:"
+    links:
+    - label: "Mines Paris"
+    - label: "CentraleSupélec · Latitudes"
+  proof: "Les nostres dades són obertes: un [conjunt d'imatges anotades](https://huggingface.co/datasets/pyronear/pyro-sdis) amb llicència Apache 2.0, i una [publicació conjunta amb el CENIA](https://www.mdpi.com/2079-9292/15/12/2652), a Xile."
+  action: { label: "Proposar un projecte", url: contact }
+- icon: share
+  title: "Donar a conèixer Pyronear"
+  who: "Càrrecs electes, bombers, forestals, ciutadans"
+  text: "Parla de Pyronear al teu servei de bombers, al teu municipi o a la teva empresa. Aquest missatge està a punt per enviar:"
+  pitch: "Pyronear detecta el fum dels incendis forestals amb càmeres en punts alts i una IA de codi obert, i alerta els serveis de bombers. Un projecte associatiu impulsat per voluntaris:"
+  copy: { label: "Copiar el missatge", done: "Missatge copiat" }
+  action: { label: "Segueix-nos a LinkedIn", url: https://www.linkedin.com/company/pyronearfr }
+  also: { label: "Les nostres notícies", page: /news }
 ---
-
-Pyronear és una associació sense ànim de lucre que anima una comunitat de col·laboradors. Siguis voluntari, empresa, fundació, administració local, universitat o servei de bombers, hi ha una manera d'actuar amb nosaltres.
-
-Obre el bloc que et correspongui:
-
-{{< fold title="Dedicar el teu temps i les teves competències" for="Voluntaris, treballadors amb mecenatge de competències" >}}
-Siguis voluntari o treballador d'una empresa que fa mecenatge de competències, hi ha un lloc per a tu:
-
-- **Intel·ligència artificial i dades**: millorar els nostres models de detecció, reduir les falses alarmes, ampliar els nostres conjunts de dades.
-- **Desenvolupament**: fer evolucionar la plataforma d'alertes i el programari de les estacions. Tot és de codi obert a [GitHub](https://github.com/pyronear).
-- **Anotació d'imatges**: localitzar el fum a les imatges de les nostres càmeres per entrenar el model. No cal cap coneixement tècnic.
-- **Terreny**: bombers, forestals, administracions locals, instal·ladors, la vostra experiència ens ajuda a triar els punts alts, instal·lar les estacions i adaptar l'eina a les necessitats reals.
-- **Comunicació i disseny**: crear imatges, animacions i vídeos, dinamitzar les nostres xarxes i explicar el projecte.
-- **Recerca de finançament**: preparar dossiers, identificar fundacions i socis, donar al projecte els mitjans per créixer.
-
-Més de 150 voluntaris hi han contribuït des del 2020. Per a una empresa, el mecenatge de competències permet als seus equips dedicar jornades de feina al projecte.
-
-Vols contribuir? [Contacta'ns](../#contact-form).
-{{< /fold >}}
-
-{{< fold title="Finançar el projecte" for="Fundacions, fons de dotació, empreses, administracions locals" >}}
-Fundacions, fons de dotació, empreses i administracions locals poden:
-
-- **Finançar estacions** per a serveis de bombers amb mitjans limitats.
-- **Donar suport a la recerca oberta**: cada millora dels nostres models beneficia immediatament totes les estacions, a França i a l'estranger.
-- **Acompanyar-nos a llarg termini**: permetre acompanyar el desplegament de la solució amb altres organitzacions sense ànim de lucre, assegurar-ne el manteniment i el seguiment de les estacions, temporada rere temporada.
-
-Pyronear és una associació d'interès general: les donacions donen dret a una reducció d'impostos a França i emetem rebuts fiscals.
-
-Per parlar-ne, [contacta'ns](../#contact-form): construïm cada col·laboració amb tu.
-{{< /fold >}}
-
-{{< fold title="Col·laborar en ensenyament i recerca" for="Escoles, universitats, laboratoris: avancem junts en formacions i temes de recerca sobre la detecció precoç" >}}
-Pyronear és un ecosistema obert: practiquem la ciència oberta amb el món acadèmic i oferim oportunitats concretes als estudiants (intel·ligència artificial, dades, programari, terreny). Ja treballem amb Mines Paris, i amb CentraleSupélec a través de l'associació [Latitudes](https://www.latitudes.cc/).
-
-Ensenyes, dirigeixes projectes o dirigeixes un laboratori? [Contacta'ns](../#contact-form).
-{{< /fold >}}
-
-{{< fold title="Donar a conèixer Pyronear" for="Tothom" >}}
-- Parla de nosaltres a qualsevol actor que es preocupi per la protecció dels espais naturals i la prevenció d'incendis: serveis de bombers, municipis i administracions locals, gestors d'espais, empreses, associacions.
-- Segueix i comparteix les nostres novetats a [LinkedIn](https://www.linkedin.com/company/pyronearfr).
-{{< /fold >}}

@@ -1118,6 +1118,280 @@ h3 {
   }
 }
 
+/* Get involved opens straight onto the ways in: no treeline, their section's own edge rises into the opening */
+.page-hero:has(+ .tone-canopy > .ways) {
+  padding-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+.page-hero:has(+ .tone-canopy > .ways)::after {
+  content: none;
+}
+
+/* Sponsors: logos in grey until hovered, so no brand colour competes with the page */
+.logo-strip--muted img {
+  filter: grayscale(1);
+  mix-blend-mode: multiply;
+  opacity: 0.7;
+  transition: filter 0.15s, opacity 0.15s;
+}
+
+.logo-strip--muted a:hover img,
+.logo-strip--muted a:focus-visible img {
+  filter: none;
+  opacity: 1;
+}
+
+/* Get involved opening: a team at work on a site, the number of volunteers so far on it */
+.join-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: 0 30px 60px -30px rgb(14 46 42 / 45%);
+}
+
+.join-photo__count {
+  position: absolute;
+  bottom: 0.9rem;
+  left: 0.9rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: rgb(6 46 44 / 88%);
+  color: #fff;
+  font-weight: 600;
+}
+
+.join-photo__count strong {
+  color: var(--amber);
+  font-size: 1.35rem;
+}
+
+/* Four ways in, side by side: who, what it changes, a proof or the roles, then where to start, kept at the bottom */
+.ways {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-m);
+}
+
+.way {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: var(--space-l);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.way > p {
+  margin: 0;
+}
+
+.way__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+}
+
+.way h2 {
+  margin: 0 0 0.15rem;
+  font-size: clamp(1.3rem, 2.4vw, 1.6rem);
+}
+
+.section .way h2::after {
+  content: none;
+}
+
+.path__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--teal);
+  color: #fff;
+}
+
+.path__icon svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.path__who {
+  margin: 0;
+  color: var(--muted);
+}
+
+.way__roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.way__roles li {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: rgb(5 69 70 / 8%);
+  color: var(--teal);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.way__figure {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  color: var(--muted);
+}
+
+.way__figure strong {
+  color: var(--teal);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.way__with {
+  color: var(--muted);
+}
+
+.way__with a {
+  color: var(--teal);
+  font-weight: 600;
+}
+
+.path__note {
+  padding: var(--space-s) var(--space-m);
+  border-left: 3px solid var(--amber);
+  background: rgb(251 180 0 / 10%);
+  font-size: 0.95rem;
+}
+
+.way > .way__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  margin-top: auto;
+  padding-top: var(--space-s);
+}
+
+.way__also {
+  color: var(--teal);
+  font-weight: 600;
+  text-decoration: underline 1px rgb(5 69 70 / 35%);
+  text-underline-offset: 4px;
+}
+
+.way__also:hover {
+  text-decoration-color: var(--teal);
+}
+
+/* "Spread the word": the message to send, quoted, and a button to copy it */
+.way__pitch {
+  margin: 0;
+  padding: var(--space-s) var(--space-m);
+  border-left: 3px solid var(--teal);
+  border-radius: 0 6px 6px 0;
+  background: rgb(5 69 70 / 6%);
+  font-size: 0.95rem;
+}
+
+.way__pitch p {
+  margin: 0;
+}
+
+.way__copy {
+  align-self: flex-start;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--teal);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--teal);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.way__copy:hover {
+  background: var(--teal);
+  color: #fff;
+}
+
+/* For a territory: the deployments, across both columns */
+.way-territory {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: var(--space-m);
+  padding: var(--space-m) var(--space-l);
+  border-radius: var(--radius);
+  background: var(--teal);
+  color: rgb(255 255 255 / 80%);
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.way-territory:hover {
+  background: var(--deep);
+}
+
+.way-territory strong {
+  color: #fff;
+}
+
+.way-territory .path__icon {
+  background: rgb(255 255 255 / 12%);
+  color: var(--amber);
+}
+
+.way-territory__go {
+  flex: none;
+  margin-left: auto;
+  color: #fff;
+  font-weight: 600;
+}
+
+.way-territory__go::after {
+  content: " →";
+  color: var(--amber);
+}
+
+@media (max-width: 900px) {
+  .ways {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .way {
+    padding: var(--space-m);
+  }
+
+  .path__icon {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .way-territory {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: var(--space-m);
+  }
+
+  .way-territory__go {
+    grid-column: 2;
+    margin-left: 0;
+  }
+}
+
 /* Collapsible blocks (fold shortcode) */
 .fold {
   margin: 1rem 0;
