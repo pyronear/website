@@ -20,19 +20,21 @@
     </div>
   </section>
 
-  {{/* Four ways in, side by side: who it is for, what it changes, a proof or the roles, and where to start.
+  {{/* Four ways in, side by side, closed until clicked: who it is for, then what it changes, a proof or the roles, and where to start.
      An action's `url` is "contact" (the contact form), a `page` of the site, or an outside address. */}}
   <section class="section tone-canopy">
     <div class="container ways">
       {{- range $p := .Params.paths }}
-      <article class="way" id="{{ $p.title | anchorize }}">
-        <div class="way__head">
+      <details class="fold way" id="{{ $p.title | anchorize }}">
+        <summary>
           <span class="path__icon">{{ partial "icon.html" $p.icon }}</span>
-          <div>
-            <h2>{{ $p.title }}</h2>
-            <p class="path__who">{{ $p.who }}</p>
-          </div>
-        </div>
+          <span class="fold__head">
+            <span class="fold__title">{{ $p.title }}</span>
+            <span class="fold__for">{{ $p.who }}</span>
+          </span>
+          <span class="way__toggle" aria-hidden="true"><span class="fold__chevron"></span></span>
+        </summary>
+        <div class="way__body">
         <p>{{ $p.text }}</p>
         {{- with $p.roles }}
         <ul class="way__roles">
@@ -61,7 +63,8 @@
           <a class="{{ if eq $i 0 }}text-link{{ else }}way__also{{ end }}" href="{{ $href }}"{{ if $out }} target="_blank" rel="noopener"{{ end }}>{{ .label }}{{ if $out }}<span class="visually-hidden"> {{ i18n "newTab" }}</span>{{ end }}</a>
           {{- end }}{{ end }}
         </p>
-      </article>
+        </div>
+      </details>
       {{- end }}
       {{- with .Params.territory }}{{ $t := . }}{{ with $deployments }}
       <a class="way-territory" href="{{ .RelPermalink }}">
@@ -80,7 +83,11 @@
       <h2>{{ .title }}</h2>
       <div class="logo-strip logo-strip--muted">
         {{- range hugo.Data.sponsors }}
-        <a href="{{ .url }}" target="_blank" rel="noopener" title="{{ .name }}"><img src="{{ .logo | relURL }}" alt="{{ .name }}" loading="lazy"><span class="visually-hidden"> {{ i18n "newTab" }}</span></a>
+        {{- $tip := printf "sponsor-%s" (anchorize .name) }}
+        <div class="logo-tip">
+          <a href="{{ .url }}" target="_blank" rel="noopener" aria-describedby="{{ $tip }}"><img src="{{ .logo | relURL }}" alt="{{ .name }}" loading="lazy"><span class="visually-hidden"> {{ i18n "newTab" }}</span></a>
+          <p class="logo-tip__text"><strong>{{ .name }}</strong> <span id="{{ $tip }}">{{ index .description $lang }}</span></p>
+        </div>
         {{- end }}
       </div>
     </div>

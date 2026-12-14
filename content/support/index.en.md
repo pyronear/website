@@ -25,14 +25,14 @@ paths:
 - icon: heart
   title: "Fund the project"
   who: "Foundations, endowment funds, companies, local authorities"
-  text: "Your support funds stations for fire services with limited means, open research that benefits every station, and their follow-up season after season."
+  text: "Your support funds stations for fire services with limited means, open research that benefits every station and, with other non-profit organisations, their deployment and follow-up season after season."
   figure: sdis
   note: "Pyronear is a non-profit of general interest: donations qualify for a tax reduction in France, with tax receipts issued."
   action: { label: "Talk about your support", url: contact }
 - icon: book
   title: "Teach and research together"
   who: "Schools, universities, labs"
-  text: "Real-world topics in AI, data, software and field work for your students and teams, on open models and data."
+  text: "Do you teach, supervise projects or run a lab? Real-world topics in AI, data, software and field work for your students and teams, on open models and data."
   with:
     label: "Already with us:"
     links:

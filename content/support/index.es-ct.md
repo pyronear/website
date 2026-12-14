@@ -25,14 +25,14 @@ paths:
 - icon: heart
   title: "Finançar el projecte"
   who: "Fundacions, fons de dotació, empreses, administracions locals"
-  text: "El teu suport finança estacions per a serveis de bombers amb mitjans limitats, la recerca oberta que beneficia totes les estacions i el seu seguiment temporada rere temporada."
+  text: "El teu suport finança estacions per a serveis de bombers amb mitjans limitats, la recerca oberta que beneficia totes les estacions i, amb altres organitzacions sense ànim de lucre, el seu desplegament i el seu seguiment temporada rere temporada."
   figure: sdis
   note: "Pyronear és una associació d'interès general: les donacions donen dret a una reducció d'impostos a França, amb rebuts fiscals."
   action: { label: "Parlar del teu suport", url: contact }
 - icon: book
   title: "Ensenyar i investigar junts"
   who: "Escoles, universitats, laboratoris"
-  text: "Temes concrets en IA, dades, programari i terreny per als teus estudiants i els teus equips, amb models i dades oberts."
+  text: "Ensenyes, supervises projectes o dirigeixes un laboratori? Temes concrets en IA, dades, programari i terreny per als teus estudiants i els teus equips, amb models i dades oberts."
   with:
     label: "Ja amb nosaltres:"
     links:

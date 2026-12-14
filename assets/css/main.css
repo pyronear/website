@@ -1141,6 +1141,66 @@ h3 {
   opacity: 1;
 }
 
+/* What each sponsor brings, above its logo on hover or keyboard focus. The pointer goes through it, so it never blocks the logo it covers */
+.logo-tip {
+  position: relative;
+}
+
+.logo-tip__text {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  z-index: 2;
+  display: none;
+  width: 16rem;
+  margin: 0 0 0.5rem;
+  padding: var(--space-s) var(--space-m);
+  border-radius: var(--radius);
+  background: var(--deep);
+  color: rgb(255 255 255 / 85%);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.logo-tip__text strong {
+  display: block;
+  color: #fff;
+}
+
+.logo-tip:has(a:focus-visible) .logo-tip__text {
+  display: block;
+}
+
+@media (hover: hover) {
+  .logo-tip:hover .logo-tip__text {
+    display: block;
+  }
+}
+
+/* Where supported, centred on the logo but kept inside the strip, so it never leaves a narrow window */
+@supports (anchor-scope: all) {
+  .logo-strip--muted {
+    position: relative;
+  }
+
+  .logo-tip {
+    position: static;
+    anchor-name: --logo;
+    anchor-scope: --logo;
+  }
+
+  .logo-tip__text {
+    right: 0;
+    bottom: anchor(top);
+    left: 0;
+    justify-self: anchor-center;
+    position-anchor: --logo;
+    transform: none;
+  }
+}
+
 /* Get involved opening: a team at work on a site, the number of volunteers so far on it */
 .join-photo img {
   display: block;
@@ -1170,40 +1230,89 @@ h3 {
   font-size: 1.35rem;
 }
 
-/* Four ways in, side by side: who, what it changes, a proof or the roles, then where to start, kept at the bottom */
+/* Four ways in, side by side: who each is for and a chevron to open it, then what it changes, a proof or the roles, and where to start */
 .ways {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-m);
+  align-items: start;
+  gap: calc(var(--space-m) + 1rem) var(--space-m);
 }
 
-.way {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-s);
-  padding: var(--space-l);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: #fff;
-}
-
-.way > p {
+.fold.way {
+  position: relative;
   margin: 0;
 }
 
-.way__head {
-  display: flex;
-  align-items: center;
-  gap: var(--space-m);
+/* The focus ring goes around the whole card, open or closed, not only its header */
+.way summary:focus-visible {
+  outline: none;
 }
 
-.way h2 {
-  margin: 0 0 0.15rem;
+.way:has(summary:focus-visible) {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+/* Room for a title on two lines, so closed cards are all the same height and opening one never resizes the others */
+.fold.way summary {
+  justify-content: start;
+  gap: var(--space-m);
+  min-height: 11.25rem;
+  padding: var(--space-l);
+}
+
+.way .fold__title {
   font-size: clamp(1.3rem, 2.4vw, 1.6rem);
 }
 
-.section .way h2::after {
-  content: none;
+.way .fold__for {
+  font-size: 1rem;
+}
+
+/* The cue that the card unfolds: a round handle on its bottom edge, which follows the edge down and turns over once open */
+.way__toggle {
+  position: absolute;
+  bottom: -1.375rem;
+  left: calc(50% - 1.375rem);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 0 4px var(--canopy);
+  color: var(--ink);
+  transition: transform 0.15s;
+}
+
+.way summary:hover .way__toggle {
+  transform: translateY(4px);
+}
+
+.way[open] summary:hover .way__toggle {
+  transform: translateY(-4px);
+}
+
+.way__toggle .fold__chevron {
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-top: -0.3rem;
+  border-color: currentcolor;
+}
+
+.way[open] .way__toggle .fold__chevron {
+  margin-top: 0.3rem;
+}
+
+.way__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: 0 var(--space-l) var(--space-l);
+}
+
+.way__body > p {
+  margin: 0;
 }
 
 .path__icon {
@@ -1220,11 +1329,6 @@ h3 {
 .path__icon svg {
   width: 1.6rem;
   height: 1.6rem;
-}
-
-.path__who {
-  margin: 0;
-  color: var(--muted);
 }
 
 .way__roles {
@@ -1275,12 +1379,11 @@ h3 {
   font-size: 0.95rem;
 }
 
-.way > .way__actions {
+.way__body > .way__actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 1.5rem;
-  margin-top: auto;
   padding-top: var(--space-s);
 }
 
@@ -1327,6 +1430,13 @@ h3 {
   color: #fff;
 }
 
+/* Narrower columns: the line under the title can wrap as well */
+@media (max-width: 1279px) {
+  .fold.way summary {
+    min-height: 12.75rem;
+  }
+}
+
 /* For a territory: the deployments, across both columns */
 .way-territory {
   display: flex;
@@ -1371,8 +1481,14 @@ h3 {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .way {
-    padding: var(--space-m);
+  /* Keeps the handle clear of the last line */
+  .fold.way summary {
+    min-height: 0;
+    padding: var(--space-m) var(--space-m) 2.25rem;
+  }
+
+  .way__body {
+    padding: 0 var(--space-m) 2.75rem;
   }
 
   .path__icon {
@@ -1392,7 +1508,7 @@ h3 {
   }
 }
 
-/* Collapsible blocks (fold shortcode) */
+/* Collapsible blocks */
 .fold {
   margin: 1rem 0;
   background: #fff;

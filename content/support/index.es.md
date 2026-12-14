@@ -25,14 +25,14 @@ paths:
 - icon: heart
   title: "Financiar el proyecto"
   who: "Fundaciones, fondos de dotación, empresas, administraciones locales"
-  text: "Tu apoyo financia estaciones para servicios de bomberos con medios limitados, la investigación abierta que beneficia a todas las estaciones y su seguimiento temporada tras temporada."
+  text: "Tu apoyo financia estaciones para servicios de bomberos con medios limitados, la investigación abierta que beneficia a todas las estaciones y, con otras organizaciones sin ánimo de lucro, su despliegue y su seguimiento temporada tras temporada."
   figure: sdis
   note: "Pyronear es una asociación de interés general: las donaciones dan derecho a una reducción de impuestos en Francia, con recibos fiscales."
   action: { label: "Hablar de tu apoyo", url: contact }
 - icon: book
   title: "Enseñar e investigar juntos"
   who: "Escuelas, universidades, laboratorios"
-  text: "Temas concretos en IA, datos, software y terreno para tus estudiantes y tus equipos, con modelos y datos abiertos."
+  text: "¿Enseñas, diriges proyectos o un laboratorio? Temas concretos en IA, datos, software y terreno para tus estudiantes y tus equipos, con modelos y datos abiertos."
   with:
     label: "Ya con nosotros:"
     links:

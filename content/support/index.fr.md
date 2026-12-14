@@ -25,14 +25,14 @@ paths:
 - icon: heart
   title: "Financer le projet"
   who: "Fondations, fonds de dotation, entreprises, collectivités"
-  text: "Votre soutien finance des stations pour des services d'incendie aux moyens limités, la recherche ouverte dont profitent toutes les stations, et leur suivi saison après saison."
+  text: "Votre soutien finance des stations pour des services d'incendie aux moyens limités, la recherche ouverte dont profitent toutes les stations et, avec d'autres structures à but non lucratif, leur déploiement et leur suivi saison après saison."
   figure: sdis
   note: "Pyronear est une association d'intérêt général : les dons ouvrent droit à une réduction d'impôt, avec reçus fiscaux."
   action: { label: "Parler de votre soutien", url: contact }
 - icon: book
   title: "Enseigner et chercher ensemble"
   who: "Écoles, universités, laboratoires"
-  text: "Des sujets concrets en IA, données, logiciel et terrain pour vos étudiants et vos équipes, sur des modèles et des données ouverts."
+  text: "Vous enseignez, encadrez des projets ou dirigez un laboratoire ? Des sujets concrets en IA, données, logiciel et terrain pour vos étudiants et vos équipes, sur des modèles et des données ouverts."
   with:
     label: "Déjà avec nous :"
     links:
