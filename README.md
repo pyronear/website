@@ -21,6 +21,7 @@ hugo --gc --minify
 | --- | --- |
 | Home page copy (hero, intro, contact form) | `content/_index.<lang>.md` |
 | Other pages (About, How it works, Deployments, Support us, News, FAQ) | `content/<page>/index.<lang>.md` |
+| How it works opening (four steps played over a camera feed) | `feed` in `content/how-it-works/index.<lang>.md` (the steps, the manual-control label, the confirmed-alert card), `layouts/_partials/chain.html`, `assets/js/chain.js`; the alert figures come from the home `hero.alert`. `content/how-it-works/feed.jpg` is the view from the Fontainebleau mast with a smoke plume added by an AI edit; if it changes, update the smoke box (`--x --y --w --h`, percent of the image) |
 | Buttons, form labels, short UI text | `i18n/<lang>.yaml` (`i18n/ca.yaml` for Catalan) |
 | Key figures (home and About) | `data/figures.yaml` |
 | Deployments map: shaded departments, regions and countries | `data/deployments.yaml` |
@@ -53,7 +54,7 @@ Languages: French (default, served at `/`), English (`/en/`), Spanish (`/es/`) a
 - Put photos in the page folder (for example `content/how-it-works/`) and reference them by file name: `![Alt text](photo.jpg)`. They are converted to WebP at several sizes. Strip location metadata (GPS) before adding a photo.
 - `{{< gallery >}} ... {{< /gallery >}}` shows the images inside as a grid.
 - `{{< youtube id="VIDEO_ID" title="..." loading="lazy" >}}` embeds a video from youtube-nocookie.com.
-- `{{< hf-space "owner/name" "https://owner-name.hf.space" >}}` embeds a Hugging Face demo that only loads when opened.
+- `{{< hf-space space="owner/name" src="https://owner-name.hf.space" image="frame.jpg" camera="…" label="…" box="left top width height" caption="…" >}}` shows a camera frame with the detection drawn over it (box in percent of the image); clicking it loads the Hugging Face demo in its place.
 
 ### Deployment map
 
