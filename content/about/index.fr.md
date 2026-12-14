@@ -1,16 +1,13 @@
 ---
 title: À propos
 slug: a-propos
-description: Une association d'intérêt général qui développe des outils ouverts pour détecter les feux de forêt.
+description: Une association d'intérêt général qui construit un commun numérique pour détecter les feux de forêt.
 story:
   title: "Notre histoire"
-  beats:
-  - label: "Mars 2020"
-    text: "Pyronear est née de la rencontre d'ingénieurs et de data scientists bénévoles, lors d'une saison de Data for Good. Ils étaient convaincus que l'intelligence artificielle pouvait aider les pompiers à repérer les départs de feu avant qu'ils ne deviennent incontrôlables."
-  - label: "Dès le départ"
-    text: "Face à des solutions propriétaires coûteuses, inaccessibles aux petits services d'incendie, ils ont choisi de bâtir une solution de détection précoce ouverte, sobre en énergie et en coût, co-construite avec les sapeurs-pompiers."
-  - label: "Aujourd'hui"
-    text: "Les caméras Pyronear veillent sur les forêts aux côtés des sapeurs-pompiers, en France et au-delà. Une quinzaine de contributeurs réguliers, des projets étudiants, des hackathons et du mécénat de compétences font avancer le projet toute l'année."
+  text:
+  - "Pyronear est née en mars 2020 de la rencontre d'ingénieurs et de data scientists bénévoles, lors d'une saison de Data for Good. Ils étaient convaincus que l'intelligence artificielle pouvait aider les pompiers à repérer les départs de feu avant qu'ils ne deviennent incontrôlables."
+  - "Face à des solutions propriétaires coûteuses, inaccessibles aux petits services d'incendie, ils ont choisi de bâtir une solution de détection précoce ouverte, sobre en énergie et en coût, co-construite avec les sapeurs-pompiers."
+  - "Les caméras Pyronear veillent sur les forêts aux côtés des sapeurs-pompiers, en France et au-delà. Une quinzaine de contributeurs réguliers, des projets étudiants, des hackathons et du mécénat de compétences font avancer le projet toute l'année."
   legal: "Pyronear est une association loi 1901 à but non lucratif et d'intérêt général, basée à Paris."
 mission:
   title: "Notre mission"
@@ -37,10 +34,10 @@ values:
     items:
     - icon: code
       title: "Open source"
-      text: "Tout notre code est libre et co-développé par nos bénévoles."
+      text: "Tout notre code est libre et co-développé par nos bénévoles : l'intelligence collective est la meilleure façon de résoudre un problème complexe."
     - icon: share
       title: "Open data"
-      text: "Les images collectées et annotées avec nos partenaires sont partagées en open data, pour servir au plus grand nombre."
+      text: "Les images collectées et annotées avec nos partenaires et bénévoles sont partagées en open data, pour servir au plus grand nombre."
     - icon: grid
       title: "Modulable"
       text: "Un système de détection complet, pensé pour fonctionner avec les caméras et logiciels déjà en place, dont nexSIS."
@@ -64,19 +61,8 @@ values:
       title: "Performance"
       text: "Nos experts en IA intègrent les dernières avancées."
     - icon: flame
-      title: "Avec les pompiers"
-      text: "Chaque déploiement est co-construit avec les équipes locales."
-community:
-  text: "**Plus de 150 bénévoles** font avancer Pyronear depuis 2020, convaincus que l'intelligence collective est la meilleure façon de résoudre un problème complexe."
-  roles:
-  - icon: chart
-    label: "Data scientists"
-  - icon: code
-    label: "Développeurs"
-  - icon: pen
-    label: "Designers"
-  - icon: flame
-    label: "Sapeurs-pompiers"
+      title: "Co-construit avec les utilisateurs"
+      text: "Chaque déploiement est co-construit avec les équipes locales : pompiers, forestiers, collectivités…"
 join:
   title: "Vous avez sûrement votre place parmi nous"
   link: "Voir comment aider"

@@ -2250,16 +2250,16 @@ h3 {
   margin-top: 2rem;
 }
 
-/* About opens straight onto the story: no treeline, the story's own edge rises into the opening */
-.page-hero:has(.community) {
-  padding-bottom: clamp(3rem, 6vw, 4.5rem);
+/* About opens on text alone: the lead takes the full width, and the story starts flat under the treeline */
+.page-header:has(+ .tone-haze) .lead {
+  max-width: none;
 }
 
-.page-hero:has(.community)::after {
+.page-header + .tone-haze::after {
   content: none;
 }
 
-/* About: the community, the story, the figures, the mission and the values */
+/* About: the story, the figures, the mission and the values */
 .mission__list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2355,21 +2355,7 @@ h3 {
   font-size: 0.95rem;
 }
 
-/* The community, one line under the opening's lead, its figure underlined with the hand-drawn stroke */
-.community {
-  max-width: 40ch;
-  margin: var(--space-m) 0 0;
-  color: var(--muted);
-  font-size: 1.1rem;
-}
-
-.community strong {
-  padding-bottom: 0.2em;
-  background: var(--stroke) left bottom / 100% 0.4em no-repeat;
-  color: var(--ink);
-}
-
-/* The story: three beats on a vertical line, an amber dot on each */
+/* The story: its title beside the text */
 .story {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
@@ -2377,82 +2363,14 @@ h3 {
   align-items: start;
 }
 
-.timeline {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.timeline li {
-  position: relative;
-  padding: 0 0 var(--space-l) var(--space-l);
-  border-left: 2px solid var(--line);
-}
-
-.timeline li:last-child {
-  padding-bottom: 0;
-  border-left-color: transparent;
-}
-
-.timeline li::before {
-  content: "";
-  position: absolute;
-  top: 0.2rem;
-  left: calc(-0.4rem - 1px);
-  width: 0.8rem;
-  height: 0.8rem;
-  border-radius: 50%;
-  background: var(--amber);
-  box-shadow: 0 0 0 4px var(--bg);
-}
-
-.timeline h3 {
-  margin: 0 0 0.4rem;
-  color: var(--amber-ink);
-  font-size: 0.9rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.timeline p {
+.story__text p {
   max-width: 58ch;
-  margin: 0;
+  margin: 0 0 var(--space-m);
   font-size: 1.1rem;
 }
 
-.roles {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-s) var(--space-m);
-  margin: var(--space-m) 0;
-  padding: 0;
-  list-style: none;
-}
-
-.roles li {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-weight: 600;
-}
-
-.roles__icon {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 50%;
-  background: rgb(5 69 70 / 8%);
-  color: var(--teal);
-}
-
-.roles__icon svg {
-  width: 1.2rem;
-  height: 1.2rem;
-}
-
-.story__legal {
+.story__text .story__legal {
+  max-width: none;
   margin: var(--space-l) 0 0;
   padding-top: var(--space-s);
   border-top: 1px solid var(--line);
@@ -2514,32 +2432,9 @@ h3 {
 }
 
 @media (max-width: 560px) {
-  .mission__list,
-  .roles {
+  .mission__list {
     grid-template-columns: 1fr;
   }
-}
-
-/* The roles under the community line, each with its icon */
-.community__roles {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.25rem;
-  margin: var(--space-m) 0 0;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
-.community__roles span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.community__roles .icon {
-  width: 1rem;
-  height: 1rem;
-  color: var(--teal);
 }
 
 
