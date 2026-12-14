@@ -2,8 +2,25 @@
 title: Com funciona
 slug: com-funciona
 description: Estacions en punts alts, una IA sòbria i una plataforma d'alertes per als bombers.
-solution:
-  title: "Una solució completa"
+# The opening: four steps played over a camera feed; step 3 (the operator takes the camera by hand) and step 4 (the confirmed alert, then the dispatch centre's own decision to send crews)
+feed:
+  steps:
+    - title: "Detectar"
+      text: "La IA de l'estació detecta el fum a les imatges, in situ."
+    - title: "Alertar"
+      text: "Imatges i posició aproximada arriben a la central."
+    - title: "Verificar"
+      text: "Un operador ho confirma a distància, en directe i amb zoom."
+    - title: "Intervenir abans"
+      text: "La central mobilitza els mitjans, sovint abans de les primeres trucades d'emergència."
+  manual: "Control manual"
+  confirmed:
+    title: "Incendi confirmat"
+    time: "07:47"
+    label: "Enviat a la central"
+    images: "Seqüència d'imatges"
+    engaged: "Mitjans mobilitzats per la central"
+    engagedTime: "07:48"
 station:
   title: "L'estació de detecció"
   parts:
@@ -54,8 +71,6 @@ alert:
     text: "L'abril del 2026, una estació va detectar el primer incendi de l'any al bosc de Fontainebleau, vint minuts abans de la primera trucada d'emergència. Un guany de temps que constatem regularment."
 ---
 
-{{< solution >}}
-
 {{< youtube id="f2z8mvvggI0" title="Minidocumental sobre Pyronear" loading="lazy" >}}
 
 *Un minidocumental sobre Pyronear, realitzat per Fast Forward.*
@@ -68,9 +83,7 @@ alert:
 
 Prova el nostre model de detecció al navegador: dona-li un vídeo o una seqüència d'imatges de càmera, o si no una sola imatge, i mira com detecta el fum.
 
-{{< compare before="model-input.jpg" beforeCaption="Imatge de la càmera" after="model-output.jpg" afterCaption="Detecció" >}}
-
-{{< hf-space "pyronear/Pyronear-Wildfire-Detection" "https://pyronear-pyronear-wildfire-detection.hf.space" >}}
+{{< hf-space space="pyronear/Pyronear-Wildfire-Detection" src="https://pyronear-pyronear-wildfire-detection.hf.space" image="model-input.jpg" camera="Càmera de Nemours" label="Fum" box="33.3 37.4 6.4 15.9" caption="Imatge real de la càmera de Nemours, al bosc de Fontainebleau: el model detecta un petit fum a l'horitzó, uns 2 min 30 després que aparegui." >}}
 
 ## Un enfocament obert
 
