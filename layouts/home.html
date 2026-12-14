@@ -4,7 +4,7 @@
 
   {{/* Proof right under the hero, on the hero's own deep colour so the photo hands over without a seam */}}
   <section class="proof">
-    <dl class="container proof__figures">
+    <dl class="container proof__figures proof__figures--three">
       {{- range .Params.figures }}
       {{- $label := .label }}
       {{- range where hugo.Data.figures "id" .id }}
@@ -67,42 +67,26 @@
   </section>
   {{- end }}
 
-  {{/* Where the cameras watch: a map, the reach of a camera and the countries instead of a list */}}
+  {{/* Where it runs, at a glance: the map of Deployments on the same dark band, France only. The rest is one click away. */}}
   {{- with .Params.network }}
-  <section class="section tone-canopy" id="partners">
-    <div class="container network">
-      <div class="network__map">
-        {{ partial "deploy-map.html" (dict "cc" "fr") }}
-      </div>
-      <div class="network__text">
+  <section class="deploy-where" id="deployments">
+    <div class="container deploy-glance">
+      <div>
         <h2>{{ .title }}</h2>
-        <p class="intro">{{ .intro }}</p>
-        <dl class="network__figures">
-          {{- range .figures }}
-          {{- $label := .label }}
-          {{- range where hugo.Data.figures "id" .id }}
-          <div><dt>{{ .value }}</dt><dd>{{ $label }}</dd></div>
-          {{- end }}
-          {{- end }}
-        </dl>
-        <div class="network__also">
-          <p>{{ .also }}</p>
-          <ul>
-            {{- $countries := slice }}
-            {{- range hugo.Data.deployments }}{{ with .country }}{{ $countries = $countries | append . }}{{ end }}{{ end }}
-            {{- range uniq $countries }}
-            <li>{{ i18n (printf "country_%s" .) }}</li>
-            {{- end }}
-          </ul>
-        </div>
+        <p class="deploy-glance__intro">{{ .intro }}</p>
+        {{- $countries := slice }}
+        {{- range hugo.Data.deployments }}{{ with .country }}{{ $countries = $countries | append (i18n (printf "country_%s" .)) }}{{ end }}{{ end }}
+        <p class="deploy-glance__also">{{ .also }} <strong>{{ delimit (uniq $countries) " · " }}</strong></p>
         {{- with $deployments }}
         <a class="text-link" href="{{ .RelPermalink }}">{{ $.Params.network.cta }}</a>
         {{- end }}
       </div>
+      {{ partial "deploy-map.html" (dict "cc" "fr") }}
     </div>
-    {{- with $deployments }}
+  </section>
+  <section class="section tone-haze" id="partners">
     <div class="container">
-      <h3 class="logo-strip__title">{{ $.Params.network.partners }}</h3>
+      <h2>{{ .partners }}</h2>
       <div class="logo-strip">
         {{- range hugo.Data.partners }}
         <a href="{{ .url }}" target="_blank" rel="noopener"><img src="{{ .logo | relURL }}" alt="{{ .name }}" loading="lazy"><span class="visually-hidden"> {{ i18n "newTab" }}</span></a>
@@ -112,7 +96,6 @@
         {{- end }}
       </div>
     </div>
-    {{- end }}
   </section>
   {{- end }}
 

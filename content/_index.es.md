@@ -24,8 +24,6 @@ hero:
 figures:
 - id: cameras
   label: "cámaras desplegadas"
-- id: fires
-  label: "focos de incendio detectados"
 - id: sdis
   label: "servicios de bomberos colaboradores en Francia"
 - id: countries
@@ -61,9 +59,6 @@ about:
 network:
   title: "Territorios equipados en Francia y en el extranjero"
   intro: "Servicios de bomberos, administraciones locales y gestores forestales utilizan Pyronear para proteger sus territorios."
-  figures:
-  - id: range
-    label: "de alcance de detección"
   also: "También vigilando:"
   cta: "Descubre nuestros despliegues"
   partners: "Nuestros socios"

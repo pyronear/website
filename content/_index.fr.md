@@ -24,8 +24,6 @@ hero:
 figures:
 - id: cameras
   label: "caméras déployées"
-- id: fires
-  label: "départs de feu détectés"
 - id: sdis
   label: "SDIS partenaires en France"
 - id: countries
@@ -61,9 +59,6 @@ about:
 network:
   title: "Des territoires équipés en France et à l’étranger"
   intro: "Des services d’incendie, collectivités et gestionnaires forestiers utilisent Pyronear pour protéger leurs territoires."
-  figures:
-  - id: range
-    label: "de portée de détection"
   also: "Aussi en veille :"
   cta: "Découvrir les déploiements"
   partners: "Nos partenaires"

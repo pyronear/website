@@ -24,8 +24,6 @@ hero:
 figures:
 - id: cameras
   label: "cameras deployed"
-- id: fires
-  label: "early-stage fires detected"
 - id: sdis
   label: "partner fire and rescue services in France"
 - id: countries
@@ -61,9 +59,6 @@ about:
 network:
   title: "Deployments in France and internationally"
   intro: "Fire services, local authorities and forest managers use Pyronear to protect their communities."
-  figures:
-  - id: range
-    label: "detection range"
   also: "Also on watch:"
   cta: "Explore our deployments"
   partners: "Our partners"

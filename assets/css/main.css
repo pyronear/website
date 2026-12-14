@@ -884,15 +884,13 @@ h3 {
   }
 }
 
-/* Below 1180px the scene is too small for text and tracker to share it: headline, then the scene, then the tracker */
+/* Below 1180px the scene is too small for text and tracker to share it: headline, then the scene with the tracker low in it,
+   so the photo still meets the figures at the treeline */
 @media (max-width: 1180px) {
   .hero__stage {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     height: auto;
-    padding-bottom: var(--space-m);
-    overflow: visible;
     container-type: normal;
   }
 
@@ -902,7 +900,7 @@ h3 {
 
   /* The text gets its own band in the site's haze tone; the deep forest colour only starts with the scene */
   .hero__text {
-    order: 1;
+    grid-row: 1;
     max-width: none;
     padding: var(--space-l) var(--gutter);
     border: 0;
@@ -915,10 +913,11 @@ h3 {
 
   .hero__visual {
     position: relative;
-    order: 2;
+    grid-area: 2 / 1;
     /* 1px under the headline band, so no fractional-pixel gap shows the stage's green between them */
     margin-top: -1px;
-    height: max(300px, 56.25vw);
+    height: max(34rem, 56.25vw);
+    overflow: hidden;
   }
 
   .hero__stage::before {
@@ -929,9 +928,18 @@ h3 {
     position: relative;
     top: auto;
     left: auto;
-    order: 3;
+    grid-area: 2 / 1;
+    align-self: end;
     width: min(340px, 100% - 2 * var(--gutter));
-    margin: -6rem var(--gutter) 0 auto;
+    /* Clear of the treeline, which the figures band draws over the photo */
+    margin: 0 var(--gutter) calc(clamp(46px, 6vw, 84px) + 0.75rem);
+  }
+}
+
+/* On a phone the photo is cut on both sides, not only on the left, or the smoke would leave the frame */
+@media (max-width: 560px) {
+  .scene {
+    width: calc(100% + 6rem);
   }
 }
 
@@ -3218,6 +3226,7 @@ h3 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 1.5rem 2.5rem;
   margin-top: 2rem;
 }
@@ -3641,106 +3650,42 @@ h3 {
   color: var(--muted);
 }
 
-/* Where the cameras watch: France as a dot matrix, quiet, so the pins carry the message */
-.network {
+/* Deployments at a glance: the words and the map of France, small, beside them */
+.deploy-glance {
   display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 25rem);
   align-items: center;
   gap: var(--space-l) var(--space-xl);
 }
 
-.network__map {
-  max-width: 540px;
+.deploy-glance__intro {
+  max-width: 52ch;
+  margin: var(--space-m) 0;
+  color: rgb(255 255 255 / 80%);
+  font-size: 1.1rem;
 }
 
-/* The map of Deployments, on a light band */
-.network .deploy-map figcaption {
+.deploy-glance__also {
+  margin: 0 0 var(--space-l);
+  color: rgb(255 255 255 / 70%);
+}
+
+.deploy-glance__also strong,
+.deploy-glance .text-link {
+  color: #fff;
+}
+
+.deploy-glance .deploy-map figcaption {
   display: none;
 }
 
-.network .deploy-map path {
-  stroke: var(--canopy);
+/* The photo's height is rarely a whole number of pixels: the trees overlap the band by 1px, or a hairline shows between them */
+.home-hero + .proof::after {
+  bottom: calc(100% - 1px);
 }
 
-.network .deploy-map path:not(.is-on) {
-  fill: rgb(5 69 70 / 10%);
-}
-
-.network .deploy-map path.is-on:hover {
-  fill: var(--deep);
-}
-
-.network__figures {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem 2rem;
-  margin: var(--space-l) 0;
-}
-
-.network__figures div {
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--line);
-}
-
-.network__figures dt {
-  color: var(--teal);
-  font-size: clamp(2rem, 3.4vw, 2.75rem);
-  font-weight: 600;
-  line-height: 1.05;
-}
-
-.network__figures dd {
-  margin: 0.25rem 0 0;
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-
-/* The other countries: a plain list, each marked with the amber pin of the map, so it reads as places, not buttons */
-.network__also {
-  margin: 0 0 var(--space-l);
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--line);
-}
-
-.network__also p {
-  margin: 0 0 0.75rem;
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-
-.network__also ul {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
-  gap: 0.6rem 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.network__also li {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.network__also li::before {
-  content: "";
-  flex: none;
-  width: 0.7rem;
-  height: 0.7rem;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  background: var(--amber);
-  box-shadow: 0 0 0 3px rgb(251 180 0 / 30%);
-}
-
-.logo-strip__title {
-  margin: var(--section) 0 0;
-  color: var(--muted);
-  font-size: 1rem;
-  font-weight: 700;
+.proof__figures--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 /* Three ways to take part, on the deep forest under the conifer skyline; the first (the main action) in amber */
@@ -3882,18 +3827,8 @@ h3 {
 }
 
 @media (max-width: 900px) {
-  .proof__figures,
   .steps__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .proof__figures {
-    row-gap: var(--space-m);
-  }
-
-  .proof__figures > div:nth-child(odd) {
-    padding-left: 0;
-    border-left: 0;
   }
 
   .steps__item::after {
@@ -3901,7 +3836,7 @@ h3 {
   }
 
   .commons__inner,
-  .network,
+  .deploy-glance,
   .join {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -3910,6 +3845,24 @@ h3 {
 @media (max-width: 560px) {
   .steps__list {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* One figure per row, its label beside it: the longest words do not fit three columns */
+  .proof__figures--three {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-s);
+  }
+
+  .proof__figures--three > div {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    align-items: center;
+    padding: 0;
+    border-left: 0;
+  }
+
+  .proof__figures--three dd {
+    margin: 0;
   }
 }
 
