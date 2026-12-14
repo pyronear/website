@@ -6,10 +6,10 @@
     <div class="logos">
       {{- range .items }}
       <a class="logo-card" href="{{ .url }}" target="_blank" rel="noopener">
-        <span class="logo-card__img"><img src="{{ .logo | relURL }}" alt="{{ .name }}" loading="lazy"></span>
-        <h3>{{ .name }}</h3>
-        <p>{{ index .description $lang }}</p>
-      </a>
+        {{/* The name is written next to the logo, so the logo itself is decorative */}}
+        <span class="logo-card__img"><img src="{{ .logo | relURL }}" alt="" loading="lazy"></span>
+        <div><h3>{{ .name }}</h3><p>{{ index .description $lang }}</p></div>
+      <span class="visually-hidden"> {{ i18n "newTab" }}</span></a>
       {{- end }}
     </div>
   </div>
