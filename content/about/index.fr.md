@@ -27,6 +27,22 @@ mission:
   - icon: people
     title: "Fédérer"
     text: "Réunir bénévoles, chercheurs et pompiers autour d'un commun numérique utile à l'adaptation au changement climatique."
+sdgs:
+  title: "Pour un monde plus durable"
+  text: "Lutter contre les feux de forêt, c'est aussi lutter contre le changement climatique : chaque feu détecté tôt, ce sont moins d'émissions et moins de biodiversité perdue. Notre action contribue à six des Objectifs de développement durable des Nations unies."
+  goals:
+  - number: 13
+    name: "Mesures relatives à la lutte contre les changements climatiques"
+  - number: 15
+    name: "Vie terrestre"
+  - number: 9
+    name: "Industrie, innovation et infrastructure"
+  - number: 3
+    name: "Bonne santé et bien-être"
+  - number: 11
+    name: "Villes et communautés durables"
+  - number: 17
+    name: "Partenariats pour la réalisation des objectifs"
 values:
   title: "Nos valeurs"
   groups:

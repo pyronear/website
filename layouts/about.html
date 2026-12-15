@@ -50,6 +50,25 @@
   </section>
   {{- end }}
 
+  {{/* Our part in a more sustainable world: the UN goals we contribute to, as the official icons (English only, so the
+     localized name is the alt text), each linking to its UN page */}}
+  {{- with .Params.sdgs }}
+  <section class="section tone-haze" id="sdgs">
+    <div class="container">
+      <h2>{{ .title }}</h2>
+      <p class="intro">{{ .text }}</p>
+      <ul class="sdgs">
+        {{- range .goals }}
+        {{- $number := .number }}{{ $name := .name }}
+        {{- with resources.Get (printf "img/sdg/goal-%d.jpg" $number) }}{{ $img := .Resize "240x webp q80" }}
+        <li><a href="https://sdgs.un.org/goals/goal{{ $number }}" target="_blank" rel="noopener"><img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $number }}. {{ $name }}" loading="lazy" decoding="async"><span class="visually-hidden"> {{ i18n "newTab" }}</span></a></li>
+        {{- end }}
+        {{- end }}
+      </ul>
+    </div>
+  </section>
+  {{- end }}
+
   {{/* The values: nine ruled rows in three themes instead of eight cards */}}
   {{- with .Params.values }}
   <section class="section tone-canopy" id="values">

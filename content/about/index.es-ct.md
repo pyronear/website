@@ -27,6 +27,22 @@ mission:
   - icon: people
     title: "Aplegar"
     text: "Unir voluntaris, investigadors i bombers al voltant d'un bé comú digital útil per adaptar-se al canvi climàtic."
+sdgs:
+  title: "Per un món més sostenible"
+  text: "Lluitar contra els incendis forestals també és lluitar contra el canvi climàtic: cada incendi detectat a temps vol dir menys emissions i menys biodiversitat perduda. La nostra feina contribueix a sis dels Objectius de Desenvolupament Sostenible de les Nacions Unides."
+  goals:
+  - number: 13
+    name: "Acció climàtica"
+  - number: 15
+    name: "Vida terrestre"
+  - number: 9
+    name: "Indústria, innovació i infraestructures"
+  - number: 3
+    name: "Salut i benestar"
+  - number: 11
+    name: "Ciutats i comunitats sostenibles"
+  - number: 17
+    name: "Aliança pels objectius"
 values:
   title: "Els nostres valors"
   groups:
