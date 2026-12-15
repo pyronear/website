@@ -3132,6 +3132,88 @@ h3 {
   font-size: 0.92rem;
 }
 
+/* Proof: key figures on the deep forest colour, under a conifer skyline */
+.proof {
+  background: var(--deep);
+  color: #fff;
+}
+
+.proof__figures {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-block: 0;
+  padding-block: var(--space-l) var(--space-xl);
+}
+
+.proof__figures > div {
+  padding: 0 var(--space-m);
+  border-left: 1px solid rgb(255 255 255 / 16%);
+}
+
+.proof__figures > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.proof__figures dt {
+  font-size: clamp(2.1rem, 3.6vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.proof__figures dd {
+  max-width: 22ch;
+  margin: 0.6rem 0 0;
+  color: rgb(255 255 255 / 70%);
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.proof {
+  position: relative;
+  isolation: isolate;
+}
+
+.proof::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: clamp(46px, 6vw, 84px);
+  background: var(--deep);
+  pointer-events: none;
+  -webkit-mask: var(--treeline) repeat-x left bottom / auto 100%;
+  mask: var(--treeline) repeat-x left bottom / auto 100%;
+}
+
+/* Two portrait photos from install days, the second set lower */
+.snapshots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-s);
+  margin: 0;
+}
+
+.snapshots img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 7 / 9;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.snapshots img + img {
+  margin-top: var(--space-xl);
+}
+
+.snapshots figcaption {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+
 .logo-strip {
   display: flex;
   flex-wrap: wrap;
@@ -3139,6 +3221,194 @@ h3 {
   gap: 1.5rem 2.5rem;
   margin-top: 2rem;
 }
+
+/* About opens on text alone: the lead takes the full width, and the story starts flat under the treeline */
+.page-header:has(+ .tone-haze) .lead {
+  max-width: none;
+}
+
+.page-header + .tone-haze::after {
+  content: none;
+}
+
+/* About: the story, the figures, the mission and the values */
+.mission__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-l);
+  margin: var(--space-xl) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mission__item {
+  padding-top: var(--space-m);
+  border-top: 3px solid var(--teal);
+}
+
+.mission__icon {
+  display: block;
+  margin-bottom: var(--space-s);
+  color: var(--teal);
+}
+
+.mission__icon svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.mission__item h3 {
+  margin: 0 0 var(--space-xs);
+  font-size: 1.6rem;
+}
+
+.mission__item p {
+  margin: 0 0 var(--space-s);
+  color: var(--muted);
+}
+
+.vgroups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xl);
+  margin-top: var(--space-xl);
+}
+
+.vgroup__title {
+  margin: 0;
+  padding-bottom: var(--space-s);
+  border-bottom: 2px solid var(--teal);
+  font-size: 2rem;
+}
+
+.vgroup ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vgroup li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 0 var(--space-s);
+  padding: var(--space-s) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.vgroup li:last-child {
+  border-bottom: 0;
+}
+
+.vgroup__icon {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line);
+  color: var(--teal);
+}
+
+.vgroup__icon svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.vgroup li h4 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.vgroup li p {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* The story: its title beside the text */
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.story__text p {
+  max-width: 58ch;
+  margin: 0 0 var(--space-m);
+  font-size: 1.1rem;
+}
+
+.story__text .story__legal {
+  max-width: none;
+  margin: var(--space-l) 0 0;
+  padding-top: var(--space-s);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.band__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.proof__figures--five {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+@media (max-width: 1100px) {
+  .proof__figures--five {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: var(--space-m);
+  }
+
+  .proof__figures--five > div:nth-child(3n + 1) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .mission__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .story {
+    grid-template-columns: 1fr;
+    gap: var(--space-l);
+  }
+
+  .vgroups {
+    grid-template-columns: 1fr;
+    gap: var(--space-l);
+  }
+
+  .proof__figures--five {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .proof__figures--five > div:nth-child(3n + 1) {
+    padding-left: var(--space-m);
+    border-left: 1px solid rgb(255 255 255 / 16%);
+  }
+
+  .proof__figures--five > div:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .mission__list {
+    grid-template-columns: 1fr;
+  }
+}
+
 
 /* Fixed boxes so logos without intrinsic size (some SVGs) still show */
 .logo-strip a {
