@@ -19,6 +19,8 @@ description: "Notre code, nos modèles, nos données et notre matériel sont ouv
 
 En clair : une ressource que tout le monde peut utiliser et enrichir, sans dépendre d'un fournisseur, comme Wikipédia ou OpenStreetMap. Pyronear applique cette idée à la détection précoce des feux : chaque amélioration, chaque image annotée et chaque retour du terrain profite à tous les territoires.
 
+Cette démarche est reconnue au niveau européen : Pyronear fait partie des 30 bonnes pratiques du [Code de conduite européen pour le partage de données dans l'économie sociale](https://social-economy-gateway.ec.europa.eu/eu-initiatives/code-conduct-data-sharing-social-economy_en) (en anglais), publié en novembre 2024. Le code rattache notre démarche à trois de ses valeurs : le respect du vivant, car détecter les feux tôt protège les milieux naturels ; la confiance, car les images viennent de sources vérifiées comme les pompiers ; et la démocratie, car les règles de partage des données sont construites ensemble, comme un commun numérique.
+
 ## Ce qui est ouvert
 
 - **Le code** : le logiciel des stations, la plateforme d'alerte et les outils sont publiés sous licence libre (Apache 2.0). Tout service d'incendie, collectivité ou chercheur peut les réutiliser. [Voir sur GitHub](https://github.com/pyronear)

@@ -19,6 +19,8 @@ description: "El nostre codi, models, dades i maquinari són oberts: un bé com�
 
 En poques paraules: un recurs que tothom pot fer servir i enriquir, sense dependre d'un proveïdor, com la Viquipèdia o l'OpenStreetMap. Pyronear aplica aquesta idea a la detecció precoç d'incendis: cada millora, cada imatge anotada i cada aportació del terreny beneficia tots els territoris.
 
+Aquest enfocament està reconegut a escala europea: Pyronear és una de les 30 bones pràctiques del [Codi de conducta europeu per a l'intercanvi de dades en l'economia social](https://social-economy-gateway.ec.europa.eu/eu-initiatives/code-conduct-data-sharing-social-economy_en) (en anglès), publicat el novembre del 2024. El codi vincula el nostre enfocament amb tres dels seus valors: el respecte per la vida, perquè detectar els incendis aviat protegeix els entorns naturals; la confiança, perquè les imatges provenen de fonts verificades com els bombers; i la democràcia, perquè les regles per compartir les dades es construeixen conjuntament, com un comú digital.
+
 ## Què és obert
 
 - **El codi**: el programari de les estacions, la plataforma d'alertes i les eines es publiquen amb llicència lliure (Apache 2.0). Qualsevol servei de bombers, administració local o investigador els pot reutilitzar. [Veure a GitHub](https://github.com/pyronear)
