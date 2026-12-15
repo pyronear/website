@@ -24,23 +24,7 @@
         <div class="deploy-where__map">
           {{- /* One map per country; deploy-map.js shows the one picked in the list beside it (France without JS) */ -}}
           {{- range $i, $cc := $countries }}
-          {{- $name := i18n (printf "country_%s" $cc) }}
-          {{- $on := index $shaded $cc | default dict }}
-          {{- with index hugo.Data.maps $cc }}
-          <figure class="deploy-map" data-country="{{ $cc }}"{{ if ne $i 0 }} hidden{{ end }}>
-            <figcaption>{{ $name }}</figcaption>
-            <svg viewBox="-1 -1 {{ .width }} {{ .height }}" role="img" aria-label="{{ $name }}{{ range $on }}, {{ . }}{{ end }}">
-              {{- range $code, $d := .paths }}
-              {{- with index $on $code }}
-              <path class="is-on" d="{{ $d }}" data-label="{{ . }}"/>
-              {{- else }}
-              <path d="{{ $d }}"/>
-              {{- end }}
-              {{- end }}
-            </svg>
-            <span class="deploy-map__tip" hidden></span>
-          </figure>
-          {{- end }}
+          {{ partial "deploy-map.html" (dict "cc" $cc "hidden" (ne $i 0)) }}
           {{- end }}
           <p class="deploy-maps__legend">{{ .legend }} <a href="#partners">{{ .legendLink }}</a></p>
         </div>

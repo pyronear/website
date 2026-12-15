@@ -19,7 +19,7 @@ hugo --gc --minify
 
 | What | File |
 | --- | --- |
-| Home page copy (hero, intro, contact form) | `content/_index.<lang>.md` |
+| Home page (hero, the four steps, the open tool, the map, the ways to join, contact form; `hero.emph` is the phrase of the title that gets the amber stroke) | copy in `content/_index.<lang>.md`, markup in `layouts/home.html`; the map of France is the one of Deployments (`layouts/_partials/deploy-map.html`); the figures take their values from `data/figures.yaml` by `id`, and their labels from the copy |
 | Other pages (About, How it works, Deployments, Support us, News, FAQ) | `content/<page>/index.<lang>.md` |
 | How it works opening (four steps played over a camera feed) | `feed` in `content/how-it-works/index.<lang>.md` (the steps, the manual-control label, the confirmed-alert card), `layouts/_partials/chain.html`, `assets/js/chain.js`; the alert figures come from the home `hero.alert`. `content/how-it-works/feed.jpg` is the view from the Fontainebleau mast with a smoke plume added by an AI edit; if it changes, update the smoke box (`--x --y --w --h`, percent of the image) |
 | Buttons, form labels, short UI text | `i18n/<lang>.yaml` (`i18n/ca.yaml` for Catalan) |

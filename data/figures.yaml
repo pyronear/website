@@ -6,13 +6,6 @@
     en: detection cameras deployed
     es: cámaras de detección desplegadas
     es-ct: càmeres de detecció desplegades
-- id: fires
-  value: "500+"
-  label:
-    fr: départs de feu détectés
-    en: fire starts detected
-    es: inicios de incendio detectados
-    es-ct: inicis d'incendi detectats
 - id: sdis
   value: "9"
   label:
