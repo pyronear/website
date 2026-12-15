@@ -27,6 +27,22 @@ mission:
   - icon: people
     title: "Unite"
     text: "Bring volunteers, researchers and firefighters together around a digital commons that helps regions adapt to climate change."
+sdgs:
+  title: "For a more sustainable world"
+  text: "Fighting wildfires is also fighting climate change: every fire caught early means fewer emissions and less biodiversity lost. Our work contributes to six of the United Nations Sustainable Development Goals."
+  goals:
+  - number: 13
+    name: "Climate action"
+  - number: 15
+    name: "Life on land"
+  - number: 9
+    name: "Industry, innovation and infrastructure"
+  - number: 3
+    name: "Good health and well-being"
+  - number: 11
+    name: "Sustainable cities and communities"
+  - number: 17
+    name: "Partnerships for the goals"
 values:
   title: "Our values"
   groups:

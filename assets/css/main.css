@@ -3726,6 +3726,26 @@ h3 {
   font-size: 0.95rem;
 }
 
+.sdgs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-s);
+  max-width: 54rem;
+  margin: var(--space-l) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sdgs a,
+.sdgs img {
+  display: block;
+}
+
+.sdgs img {
+  width: 100%;
+  height: auto;
+}
+
 /* The story: its title beside the text */
 .story {
   display: grid;
@@ -3805,6 +3825,10 @@ h3 {
 @media (max-width: 560px) {
   .mission__list {
     grid-template-columns: 1fr;
+  }
+
+  .sdgs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

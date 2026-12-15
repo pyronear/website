@@ -27,6 +27,22 @@ mission:
   - icon: people
     title: "Reunir"
     text: "Unir a voluntarios, investigadores y bomberos en torno a un bien común digital útil para adaptarse al cambio climático."
+sdgs:
+  title: "Por un mundo más sostenible"
+  text: "Luchar contra los incendios forestales también es luchar contra el cambio climático: cada incendio detectado a tiempo significa menos emisiones y menos biodiversidad perdida. Nuestro trabajo contribuye a seis de los Objetivos de Desarrollo Sostenible de las Naciones Unidas."
+  goals:
+  - number: 13
+    name: "Acción por el clima"
+  - number: 15
+    name: "Vida de ecosistemas terrestres"
+  - number: 9
+    name: "Industria, innovación e infraestructura"
+  - number: 3
+    name: "Salud y bienestar"
+  - number: 11
+    name: "Ciudades y comunidades sostenibles"
+  - number: 17
+    name: "Alianzas para lograr los objetivos"
 values:
   title: "Nuestros valores"
   groups:
