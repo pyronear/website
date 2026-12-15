@@ -4,6 +4,13 @@ slug: open-approach
 description: "Our code, models, data and hardware are open: a common good to detect fires."
 ---
 
+## What openness means for you
+
+- **Autonomy**: you can use, adapt and improve the solution without depending on a single vendor.
+- **Transparency**: your IT department or experts of your choice can examine the code, models and hardware.
+- **Continuity**: access to these resources allows others to maintain and further develop the solution.
+- **Shared benefits**: improvements shared by one community benefit all users.
+
 ## A digital commons
 
 > A commons is a resource produced collectively by a community of diverse actors and governed by rules that ensure its survival and guarantee its open and shared nature.

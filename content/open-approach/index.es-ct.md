@@ -4,6 +4,13 @@ slug: enfocament-obert
 description: "El nostre codi, models, dades i maquinari són oberts: un bé comú per detectar incendis."
 ---
 
+## Què aporta l'obertura
+
+- **Autonomia**: pots utilitzar, adaptar i millorar la solució sense dependre d'un únic proveïdor.
+- **Transparència**: el teu departament d'informàtica o els experts que triïs poden examinar el codi, els models i el maquinari.
+- **Continuïtat**: l'accés als recursos permet que altres actors mantinguin i continuïn desenvolupant la solució.
+- **Benefici compartit**: les millores que comparteix un territori beneficien tots els usuaris.
+
 ## Un comú digital
 
 > Un comú és un recurs produït col·lectivament per una comunitat d'actors heterogenis i governat per regles que n'asseguren la supervivència i en garanteixen el caràcter obert i compartit.

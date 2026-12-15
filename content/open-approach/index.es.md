@@ -4,6 +4,13 @@ slug: enfoque-abierto
 description: "Nuestro código, modelos, datos y hardware son abiertos: un bien común para detectar incendios."
 ---
 
+## Qué aporta la apertura
+
+- **Autonomía**: puedes utilizar, adaptar y mejorar la solución sin depender de un único proveedor.
+- **Transparencia**: tu departamento de informática o los expertos que elijas pueden examinar el código, los modelos y el hardware.
+- **Continuidad**: el acceso a los recursos permite que otros actores mantengan y sigan desarrollando la solución.
+- **Beneficio compartido**: las mejoras que comparte un territorio benefician a todos los usuarios.
+
 ## Un común digital
 
 > Un común es un recurso producido colectivamente por una comunidad de actores heterogéneos y gobernado por reglas que garantizan su supervivencia y su carácter abierto y compartido.

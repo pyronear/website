@@ -4,6 +4,13 @@ slug: demarche-ouverte
 description: "Notre code, nos modèles, nos données et notre matériel sont ouverts : un bien commun pour détecter les feux."
 ---
 
+## Ce que l'ouverture change pour vous
+
+- **Autonomie** : vous pouvez utiliser, adapter et faire évoluer la solution sans dépendre d'un fournisseur unique.
+- **Transparence** : votre DSI ou les experts de votre choix peuvent examiner le code, les modèles et le matériel.
+- **Pérennité** : l'accès aux ressources permet à d'autres acteurs de reprendre et de faire évoluer la solution.
+- **Mutualisation** : les améliorations partagées par un territoire bénéficient à l'ensemble des utilisateurs.
+
 ## Un commun numérique
 
 > Un commun, c'est une ressource produite collectivement par une communauté d'acteurs hétérogènes et gouvernée par des règles qui assurent sa survie et garantissent son caractère ouvert et partagé.
