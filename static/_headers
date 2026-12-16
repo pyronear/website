@@ -1,3 +1,9 @@
-# Cloudflare static assets response headers. Link (RFC 8288) points agents at the sitemap; translations are declared with absolute hreflang links in each page's head.
+# Cloudflare static assets response headers. Link (RFC 8288) points agents at the FAQ of each language's home page and at the sitemap; translations are declared with absolute hreflang links in each page's head.
 /
-  Link: </sitemap.xml>; rel="sitemap"; type="application/xml"
+  Link: </questions-frequentes/>; rel="help", </sitemap.xml>; rel="sitemap"; type="application/xml"
+/en/
+  Link: </en/faq/>; rel="help", </sitemap.xml>; rel="sitemap"; type="application/xml"
+/es/
+  Link: </es/preguntas-frecuentes/>; rel="help", </sitemap.xml>; rel="sitemap"; type="application/xml"
+/es-ct/
+  Link: </es-ct/preguntes-frequents/>; rel="help", </sitemap.xml>; rel="sitemap"; type="application/xml"
