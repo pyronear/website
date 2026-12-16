@@ -25,13 +25,12 @@
       {{- with $page.Site.GetPage "/deployments" }} <a class="text-link" href="{{ .RelPermalink }}#installation">{{ $page.Params.station.install }}</a>{{ end }}</span>
   </p>
   <ul class="photo-row">
-    {{- range .photos }}
-    {{- $caption := .caption }}
-    {{- with $page.Resources.Get .file }}
+    {{- range $photo := .photos }}
+    {{- with $page.Resources.Get $photo.file }}
     {{- $img := .Fill "600x800 webp q75 Center" }}
     <li>
-      <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="" loading="lazy">
-      <span>{{ $caption }}</span>
+      <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $photo.alt }}" loading="lazy">
+      <span>{{ $photo.caption }}</span>
     </li>
     {{- end }}
     {{- end }}

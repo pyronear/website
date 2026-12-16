@@ -18,11 +18,11 @@
       </ol>
     </div>
 
-    <div class="frame">
+    <div class="frame" role="img" aria-label="{{ .Params.feed.alt }}">
       <div class="feed" data-step="1" style="--x: 63.4; --y: 42.9; --w: 4.4; --h: 9.8" aria-hidden="true">
         {{- with .Resources.Get "feed.jpg" }}
         {{- $img := .Resize "1600x webp q72" }}
-        <img class="feed__view" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="">
+        <img class="feed__view" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $.Params.feed.alt }}">
         {{- end }}
         <span class="feed__box"><span>{{ $alert.tag }}</span></span>
         <p class="feed__hud"><span class="feed__rec"></span>{{ (index $alert.steps 1).value }}</p>

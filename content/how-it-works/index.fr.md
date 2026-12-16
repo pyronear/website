@@ -4,6 +4,7 @@ slug: comment-ca-marche
 description: Des stations sur des points hauts, une IA sobre et une plateforme d'alerte pour les pompiers.
 # The opening: four steps played over a camera feed; step 3 (the operator takes the camera by hand) and step 4 (the confirmed alert, then the dispatch centre's own decision to send crews)
 feed:
+  alt: "Un panache de fumée simulé s’élève au-dessus de la forêt de Fontainebleau, à droite du centre de l’image"
   steps:
     - title: "Détecter"
       text: "L'IA de la station repère la fumée sur les images, sur place."
@@ -47,10 +48,13 @@ station:
   install: "Voir comment s'installe une station"
   photos:
   - file: antenna.jpg
+    alt: "Un pylône en treillis métallique dépasse la cime des arbres"
     caption: "Pylône équipé d'une station Pyronear en forêt de Fontainebleau"
   - file: cameras.jpg
+    alt: "Une caméra dôme orientée vers l’extérieur au bout d’un bras métallique"
     caption: "Caméras installées en haut du pylône"
   - file: hardware.jpg
+    alt: "Un coffret blanc fixé au mur à côté d’un faisceau de câbles"
     caption: "Le boîtier de la station : micro-ordinateur, alimentation et connexion 4G"
 alert:
   title: "Alerter et analyser"

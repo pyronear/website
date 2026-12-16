@@ -4,6 +4,7 @@ slug: como-funciona
 description: Estaciones en puntos altos, una IA sobria y una plataforma de alertas para los bomberos.
 # The opening: four steps played over a camera feed; step 3 (the operator takes the camera by hand) and step 4 (the confirmed alert, then the dispatch centre's own decision to send crews)
 feed:
+  alt: "Una columna de humo simulada se eleva sobre el bosque de Fontainebleau, a la derecha del centro de la imagen"
   steps:
     - title: "Detectar"
       text: "La IA de la estación detecta el humo en las imágenes, in situ."
@@ -47,10 +48,13 @@ station:
   install: "Ver cómo se instala una estación"
   photos:
   - file: antenna.jpg
+    alt: "Una torre de celosía metálica sobresale por encima de los árboles"
     caption: "Torre equipada con una estación Pyronear en el bosque de Fontainebleau"
   - file: cameras.jpg
+    alt: "Una cámara domo apunta hacia fuera desde un soporte metálico"
     caption: "Cámaras instaladas en lo alto de la torre"
   - file: hardware.jpg
+    alt: "Una caja blanca fijada a la pared junto a un haz de cables"
     caption: "La caja de la estación: microordenador, alimentación y conexión 4G"
 alert:
   title: "Alertar y analizar"

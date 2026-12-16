@@ -7,7 +7,7 @@
     <span class="demo__poster" style="--x: {{ index $box 0 }}; --y: {{ index $box 1 }}; --w: {{ index $box 2 }}; --h: {{ index $box 3 }}">
       {{- with .Page.Resources.Get (.Get "image") }}
       {{- $img := .Resize (printf "%dx webp q80" .Width) }}
-      <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="" loading="lazy" decoding="async">
+      <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $.Get "caption" }}" aria-hidden="true" loading="lazy" decoding="async">
       {{- end }}
       <span class="feed__hud demo__hud" aria-hidden="true"><span class="feed__rec"></span>{{ .Get "camera" }}</span>
       <span class="feed__box" aria-hidden="true"><span>{{ .Get "label" }}</span></span>

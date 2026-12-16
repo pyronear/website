@@ -6,8 +6,8 @@
     <div class="logos">
       {{- range .items }}
       <a class="logo-card" href="{{ .url }}" target="_blank" rel="noopener">
-        {{/* The name is written next to the logo, so the logo itself is decorative */}}
-        <span class="logo-card__img"><img src="{{ .logo | relURL }}" alt="" loading="lazy"></span>
+        {{/* The heading already names the partner for screen readers. */}}
+        <span class="logo-card__img" aria-hidden="true"><img src="{{ .logo | relURL }}" alt="{{ .name }}" loading="lazy"></span>
         <div><h3>{{ .name }}</h3><p>{{ index .description $lang }}</p></div>
       <span class="visually-hidden"> {{ i18n "newTab" }}</span></a>
       {{- end }}
