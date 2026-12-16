@@ -1,0 +1,1 @@
+{{- /* Renders nothing, so Hugo writes no per-language sitemaps: /sitemap.xml (layouts/sitemapindex.xml) lists every language */ -}}

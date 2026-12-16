@@ -1,3 +1,8 @@
 /fr / 301
 /fr/ / 301
 /fr/index.html / 301
+# Former per-language sitemaps: /sitemap.xml (layouts/sitemapindex.xml) now lists every language
+/fr/sitemap.xml /sitemap.xml 301
+/en/sitemap.xml /sitemap.xml 301
+/es/sitemap.xml /sitemap.xml 301
+/es-ct/sitemap.xml /sitemap.xml 301
