@@ -1,7 +1,7 @@
 /fr / 301
 /fr/ / 301
 /fr/index.html / 301
-# Hugo still builds per-language sitemaps; /sitemap.xml (layouts/sitemapindex.xml) lists every language
+# Former per-language sitemaps: /sitemap.xml (layouts/sitemapindex.xml) now lists every language
 /fr/sitemap.xml /sitemap.xml 301
 /en/sitemap.xml /sitemap.xml 301
 /es/sitemap.xml /sitemap.xml 301
