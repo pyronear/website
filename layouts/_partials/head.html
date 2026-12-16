@@ -14,7 +14,7 @@
   <link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
   {{- end }}
   {{- /* Fallback for visitors in none of our languages; keep in step with layouts/sitemapindex.xml */}}
-  {{- range first 1 (where .AllTranslations "Language.Lang" "en") }}
+  {{- range first 1 (where .AllTranslations "Language.Lang" "fr") }}
   <link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
   {{- end }}
   {{ partial "social.html" (dict "page" . "title" $title "description" $summary) }}
