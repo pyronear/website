@@ -5,9 +5,9 @@
   {{- $large := .Resize "1672x webp q72" }}
   {{- $small := .Fill "752x940 webp q70 Center" }}
   {{/* The aerial forest from the pyronear.org hero (Unsplash photo 1476231682828-37e571bc172f, Unsplash licence) */}}
-  <picture class="contact-section__bg">
+  <picture class="contact-section__bg" aria-hidden="true">
     <source media="(max-width: 640px)" srcset="{{ $small.RelPermalink }}">
-    <img src="{{ $large.RelPermalink }}" width="{{ $large.Width }}" height="{{ $large.Height }}" alt="" loading="lazy">
+    <img src="{{ $large.RelPermalink }}" width="{{ $large.Width }}" height="{{ $large.Height }}" alt="{{ i18n "contactForestAlt" }}" loading="lazy">
   </picture>
   {{- end }}
   <div class="container">

@@ -4,6 +4,7 @@ slug: com-funciona
 description: Estacions en punts alts, una IA sòbria i una plataforma d'alertes per als bombers.
 # The opening: four steps played over a camera feed; step 3 (the operator takes the camera by hand) and step 4 (the confirmed alert, then the dispatch centre's own decision to send crews)
 feed:
+  alt: "Una columna de fum simulada s’eleva sobre el bosc de Fontainebleau, a la dreta del centre de la imatge"
   steps:
     - title: "Detectar"
       text: "La IA de l'estació detecta el fum a les imatges, in situ."
@@ -47,10 +48,13 @@ station:
   install: "Veure com s'instal·la una estació"
   photos:
   - file: antenna.jpg
+    alt: "Una torre de gelosia metàl·lica sobresurt per damunt dels arbres"
     caption: "Torre equipada amb una estació Pyronear al bosc de Fontainebleau"
   - file: cameras.jpg
+    alt: "Una càmera de cúpula apunta cap enfora des d’un suport metàl·lic"
     caption: "Càmeres instal·lades a dalt de la torre"
   - file: hardware.jpg
+    alt: "Una caixa blanca fixada a la paret al costat d’un feix de cables"
     caption: "La caixa de l'estació: microordinador, alimentació i connexió 4G"
 alert:
   title: "Alertar i analitzar"

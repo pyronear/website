@@ -1,5 +1,5 @@
 # Newest first, every item dated "MM.YYYY" (or "YYYY"). Items with `featured: true` (keep it to 3) appear on the home page and
-# at the top of the News page, each with the outlet's own share image (`image`, in assets/img/, cropped 16:9) and an optional
+# at the top of the News page, each with the outlet's own share image (`image`, in assets/img/, cropped 16:9), translated `alt` text and an optional
 # `duration`; the News page lists all items by year. `format` is one of article, radio, video, podcast, talk, report.
 # Set `lang` on an item whose headline is not in French.
 - outlet: CENIA
@@ -41,6 +41,11 @@
   duration: 2 min
   featured: true
   image: news/france-inter-2026-05.jpg
+  alt:
+    fr: Des pompiers déploient des tuyaux entre deux camions en forêt
+    en: Firefighters lay out hoses between two fire engines in the woods
+    es: Bomberos despliegan mangueras entre dos camiones en el bosque
+    es-ct: Bombers despleguen mànegues entre dos camions al bosc
 - outlet: franceinfo
   title: "Incendie en forêt de Fontainebleau : comment l'IA veille sur nos forêts"
   url: https://www.franceinfo.fr/faits-divers/incendie/incendie-en-foret-de-fontainebleau-comment-l-ia-veille-sur-nos-forets_7959368.html
@@ -48,6 +53,11 @@
   format: article
   featured: true
   image: news/franceinfo-2026-04.jpg
+  alt:
+    fr: Une main désigne une zone boisée sur un écran de contrôle
+    en: A hand points to a wooded area on a monitor
+    es: Una mano señala una zona boscosa en un monitor
+    es-ct: Una mà assenyala una zona boscosa en un monitor
 - outlet: Europe 1
   title: "Pyronear, pour détecter les feux de forêts précoces"
   url: https://www.europe1.fr/emissions/ledito-de-marie-estelle-dupont/pyronear-pour-detecter-les-feux-de-forets-precoces-879602
@@ -56,6 +66,11 @@
   duration: 10 min
   featured: true
   image: news/europe1-2026-01.jpg
+  alt:
+    fr: Les intervenants autour des micros dans le studio d’Europe 1
+    en: Speakers seated around microphones in the Europe 1 radio studio
+    es: Los participantes frente a los micrófonos en el estudio de Europe 1
+    es-ct: Els participants davant dels micròfons a l’estudi d’Europe 1
 - outlet: Sciences et Avenir
   title: À Fontainebleau, une IA sobre en énergie s'entraîne à détecter les feux de forêt
   url: https://www.sciencesetavenir.fr/nature-environnement/a-fontainebleau-une-ia-sobre-en-energie-s-entraine-a-detecter-les-feux-de-foret_188336

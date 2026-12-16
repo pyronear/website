@@ -4,20 +4,21 @@
    Illustrative terrain, but computed like a real study: scripts/coverage-study.mjs writes the images in this bundle and
    data/coverage.json (points in a 600 x 450 space, the 20 km range in the same units, coverage after each point). */ -}}
 {{- $study := hugo.Data.coverage -}}
+{{- $percent := lang.FormatPercent 0 (index (last 1 $study.steps) 0) -}}
 {{- $range := index (where hugo.Data.figures "id" "range") 0 -}}
 <figure class="frame visual">
-  <div class="coverage" aria-hidden="true">
+  <div class="coverage">
     {{- with .Resources.Get "coverage-terrain.webp" }}
-    <img class="coverage__terrain" src="{{ .RelPermalink }}" width="1200" height="900" alt="">
+    <img class="coverage__terrain" src="{{ .RelPermalink }}" width="1200" height="900" alt="{{ i18n "coverageMapAlt" (dict "percent" $percent) }}">
     {{- end }}
-    <div class="coverage__seen">
+    <div class="coverage__seen" aria-hidden="true">
       {{- range $i, $p := $study.kept }}
       {{- with $.Resources.Get (printf "coverage-%d.webp" (add $i 1)) }}
-      <img src="{{ .RelPermalink }}" style="--i: {{ $i }}; --x: {{ div (mul $p.x 100.0) 600 }}%; --y: {{ div (mul $p.y 100.0) 450 }}%" width="1200" height="900" alt="">
+      <img src="{{ .RelPermalink }}" style="--i: {{ $i }}; --x: {{ div (mul $p.x 100.0) 600 }}%; --y: {{ div (mul $p.y 100.0) 450 }}%" width="1200" height="900" alt="{{ i18n "coverageLayerAlt" $p }}">
       {{- end }}
       {{- end }}
     </div>
-    <svg viewBox="0 0 600 450">
+    <svg viewBox="0 0 600 450" aria-hidden="true">
       {{- range $i, $p := $study.kept }}
       <line class="coverage__sweep" style="--i: {{ $i }}; transform-origin: {{ $p.x }}px {{ $p.y }}px" x1="{{ $p.x }}" y1="{{ $p.y }}" x2="{{ $p.x }}" y2="{{ sub $p.y $study.range }}"/>
       {{- end }}
@@ -36,7 +37,7 @@
         <text x="{{ add 24 $study.range }}" y="414">{{ $range.value }}</text>
       </g>
     </svg>
-    <div class="coverage__readout">
+    <div class="coverage__readout" aria-hidden="true">
       <p>{{ (index .Params.cobuilt.steps 0).title }}</p>
       <p class="coverage__pct">
         <span style="--j: 0">{{ lang.FormatPercent 0 0 }}</span>

@@ -4,6 +4,7 @@ slug: how-it-works
 description: Stations on high points, frugal AI and an alert platform for firefighters.
 # The opening: four steps played over a camera feed; step 3 (the operator takes the camera by hand) and step 4 (the confirmed alert, then the dispatch centre's own decision to send crews)
 feed:
+  alt: "A simulated smoke plume rises above the Fontainebleau forest, to the right of centre"
   steps:
     - title: "Detect"
       text: "The station's AI spots smoke in the images, on site."
@@ -47,10 +48,13 @@ station:
   install: "See how installation works"
   photos:
   - file: antenna.jpg
+    alt: "A steel lattice tower rises above the surrounding trees"
     caption: "Pylon fitted with a Pyronear station in the Fontainebleau forest"
   - file: cameras.jpg
+    alt: "A dome camera points outwards from a metal bracket"
     caption: "Cameras installed at the top of the pylon"
   - file: hardware.jpg
+    alt: "A white enclosure is mounted on the wall beside a bundle of cables"
     caption: "The station box: micro-computer, power supply and 4G"
 alert:
   title: "Alert and analyse"

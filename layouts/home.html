@@ -55,10 +55,10 @@
         {{- end }}
       </div>
       <figure class="snapshots">
-        {{- range slice "install-camera.jpg" "install-truck.jpg" }}
-        {{- with $deployments.Resources.Get . }}
+        {{- range $photo := first 2 $deployments.Params.install.example.photos }}
+        {{- with $deployments.Resources.Get $photo.file }}
         {{- $img := .Fill "560x720 webp q75 Center" }}
-        <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="" loading="lazy">
+        <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $photo.alt }}" loading="lazy">
         {{- end }}
         {{- end }}
         <figcaption>{{ .photoCaption }}</figcaption>
